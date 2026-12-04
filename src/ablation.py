@@ -6,13 +6,16 @@ Tech4Aqua - Asama 2: artimli ozellik ablasyonu altyapisi.
   G5 bolge bellegi.
 * Modeller: LR, LightGBM, XGBoost, TabPFN, 1D-CNN. Her modele AYNI ayar
   butcesi verilir: 4 aday ayar; ayar egitim verisi icindeki tek bir ic
-  dogrulama bolmesinde PR-AUC ile secilir, sonra tum egitim verisiyle
-  yeniden egitilir. Ic bolme dis rejimi taklit eder (tabakali / ZAPE gruplu
-  / son egitim yili).
+  dogrulamada (3 katli ic CV) PR-AUC ile secilir, sonra tum egitim
+  verisiyle yeniden egitilir. Ic CV dis rejimi taklit eder (tabakali /
+  ZAPE gruplu + arindirma / son uc egitim yili ileri zincirleme).
 * Rejimler: tabakali 5 kat (gozetim), ZAPE gruplu 5 kat + ayni belediye-gun
   arindirma (yeni yer), ileri zincirleme yillik test 2015-2025 (gelecek).
 * F1 ve Recall icin esik, secilen ayarin ic dogrulama tahminlerinde F1'i
   en buyuten deger olarak secilir (test verisine bakilmaz).
+* GRU: bolgenin son k bilinen numunesini (laboratuvar gecikmesiyle) dizi
+  olarak okur; bugunku numune icin G5 statik ozelliklerini kullanir
+  (src/sequence.py). Yalnizca G5 grubunda calistirilir.
 """
 
 import os
@@ -107,7 +110,9 @@ def candidate_configs(name):
                 for n in (2, 4) for t in (0.9, 0.75)]
     if name == "CNN1D":
         return [{"epochs": e, "weight_decay": wd}
-                for e in (100, 300) for wd in (1e-3, 1e-2)]
+                for e in (50, 150) for wd in (1e-3, 1e-2)]
+    if name == "GRU":
+        return [{"max_len": L, "epochs": e} for L in (4, 16) for e in (100, 200)]
     if name == "WCNN":
         return [{"window": w, "weight_decay": wd}
                 for w in (14, 30) for wd in (1e-3, 1e-2)]
@@ -144,10 +149,34 @@ def make(name, cfg, seed, y_train, n_static=None):
     if name == "CNN1D":
         from src.deep import TorchTabularClassifier
         return TorchTabularClassifier(method="cnn1d", seed=seed, **cfg)
+    if name == "GRU":
+        return _GRUWrapper(cfg, seed)
     if name == "WCNN":
         from src.weather_cnn import WeatherCNNClassifier
         return WeatherCNNClassifier(n_static=n_static, seed=seed, **cfg)
     raise ValueError(name)
+
+
+GRU_STORE = None
+
+
+class _GRUWrapper:
+    """X: tek sutun = satir numarasi; diziler GRU_STORE'dan okunur."""
+
+    def __init__(self, cfg, seed):
+        from src.sequence import SequenceClassifier
+        self.m = SequenceClassifier(kind="gru", store=GRU_STORE, seed=seed,
+                                    **cfg)
+
+    def _df(self, X):
+        return pd.DataFrame({"_row": np.asarray(X)[:, 0].astype(int)})
+
+    def fit(self, X, y):
+        self.m.fit(self._df(X), y)
+        return self
+
+    def predict_proba(self, X):
+        return self.m.predict_proba(self._df(X))
 
 
 def _fit_predict(name, cfg, seed, X, y, tr, te, n_static=None):
@@ -185,39 +214,53 @@ def outer_splits(df, regime, seed):
     raise ValueError(regime)
 
 
-def inner_split(df, regime, tr, seed):
-    """Egitim icinde tek dogrulama bolmesi (rejimi taklit eder)."""
+INNER_FOLDS = 3
+
+
+def inner_folds(df, regime, tr, seed, k=INNER_FOLDS):
+    """Egitim icinde k katli ic dogrulama (dis rejimi taklit eder)."""
     y = df["y"].values
     if regime == "ileri_zincir":
         yrs = df["year"].values[tr]
-        last = yrs.max()
-        va = tr[yrs == last]
-        if y[va].sum() >= 3 and y[tr[yrs < last]].sum() >= 5:
-            return tr[yrs < last], va
+        out = []
+        for last in sorted(np.unique(yrs))[::-1]:
+            va, itr = tr[yrs == last], tr[yrs < last]
+            if y[va].sum() >= 3 and y[itr].sum() >= 5:
+                out.append((itr, va))
+            if len(out) == k:
+                break
+        if len(out) >= 2:
+            return out
         regime = "tabakali"
     if regime == "tabakali":
-        cv = StratifiedKFold(4, shuffle=True, random_state=seed + 100)
-        a, b = next(cv.split(tr, y[tr]))
-        return tr[a], tr[b]
-    cv = StratifiedGroupKFold(4, shuffle=True, random_state=seed + 100)
-    a, b = next(cv.split(tr, y[tr], df["zape"].values[tr]))
-    inner_tr, va = tr[a], tr[b]
-    return purge_same_day(df, inner_tr, va), va
+        cv = StratifiedKFold(k, shuffle=True, random_state=seed + 100)
+        return [(tr[a], tr[b]) for a, b in cv.split(tr, y[tr])]
+    cv = StratifiedGroupKFold(k, shuffle=True, random_state=seed + 100)
+    return [(purge_same_day(df, tr[a], tr[b]), tr[b])
+            for a, b in cv.split(tr, y[tr], df["zape"].values[tr])]
 
 
 def run(df, group, model, regime, seeds=SEEDS):
     feats = GROUPS[group] if group in GROUPS else GROUPS_W[group]
     n_static = N_STATIC.get(group)
     X = df[feats].to_numpy(dtype=float)
+    if model == "GRU":
+        global GRU_STORE
+        from src.sequence import build_store
+        GRU_STORE = build_store(df, GROUPS["G5_bolge_bellegi"])
+        X = np.arange(len(df), dtype=float)[:, None]
     y = df["y"].values
     rows, chosen = [], []
     seed_list = seeds if regime != "ileri_zincir" else (seeds[0],)
     for seed in seed_list:
         for label, tr, te in outer_splits(df, regime, seed):
-            itr, iva = inner_split(df, regime, tr, seed)
+            folds = inner_folds(df, regime, tr, seed)
+            iva = np.concatenate([va for _, va in folds])
             best, best_s, best_p = None, -1, None
             for cfg in candidate_configs(model):
-                p = _fit_predict(model, cfg, seed, X, y, itr, iva, n_static)
+                p = np.concatenate([
+                    _fit_predict(model, cfg, seed, X, y, a, b, n_static)
+                    for a, b in folds])
                 s = (average_precision_score(y[iva], p)
                      if y[iva].sum() else 0)
                 if s > best_s:

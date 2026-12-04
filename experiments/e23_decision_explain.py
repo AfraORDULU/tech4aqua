@@ -32,7 +32,8 @@ ABL = RESULTS_DIR / "e20_feature_ablation"
 OUT = RESULTS_DIR / "e23_decision_explain"
 SELECTED = [("LR", "G5_bolge_bellegi"), ("LGBM", "G5_bolge_bellegi"),
             ("XGB", "G5_bolge_bellegi"), ("TABPFN", "G5_bolge_bellegi"),
-            ("CNN1D", "G5_bolge_bellegi"), ("WCNN", "W5_pencere_bellek"),
+            ("CNN1D", "G5_bolge_bellegi"), ("GRU", "G5_bolge_bellegi"),
+            ("WCNN", "W5_pencere_bellek"),
             ("LGBM", "G1_temel5"), ("TABPFN", "G1_temel5")]
 REGIMES = ("tabakali", "zape_gruplu", "ileri_zincir")
 BUDGETS = (0.05, 0.10, 0.20)

@@ -9,6 +9,7 @@ Ciktilar: results/e20_feature_ablation/oof/*.csv, secilen_ayarlar/*.csv
 Ozet ve bootstrap: python -m experiments.e20_summarize
 """
 
+import os
 import sys
 import time
 
@@ -25,19 +26,26 @@ def main(models):
     df[["zape", "date", "municipality", "year", "y", "is_investigation"]
        ].to_csv(OUT / "satirlar.csv", index_label="row")
     for model in models:
-        for regime in REGIMES:
+        regimes = os.environ.get("ABL_REGIMES", ",".join(REGIMES)).split(",")
+        for regime in regimes:
             for group in GROUPS:
+                if model == "GRU" and group != "G5_bolge_bellegi":
+                    continue
                 tag = f"{model}__{regime}__{group}"
                 f = OUT / "oof" / f"{tag}.csv"
-                if f.exists():
+                lock = f.with_suffix(".lock")
+                own = os.environ.get("OWN_LOCKS") == model
+                if f.exists() or (lock.exists() and not own):
                     continue
+                lock.touch()
                 t = time.time()
                 oof, chosen = run(df, group, model, regime)
                 oof.to_csv(f, index=False)
                 chosen.to_csv(OUT / "secilen_ayarlar" / f"{tag}.csv",
                               index=False)
+                lock.unlink()
                 print(f"{tag:45s} {time.time() - t:6.0f} sn", flush=True)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or list(MODELS))
+    main(sys.argv[1:] or list(MODELS) + ["GRU"])

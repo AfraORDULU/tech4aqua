@@ -31,12 +31,15 @@ def main(models):
             for group in GROUPS_W:
                 tag = f"{model}__{regime}__{group}"
                 f = OUT / "oof" / f"{tag}.csv"
-                if f.exists():
+                lock = f.with_suffix(".lock")
+                if f.exists() or lock.exists():
                     continue
+                lock.touch()
                 t = time.time()
                 oof, chosen = run(df, group, model, regime)
                 oof.to_csv(f, index=False)
                 chosen.to_csv(OUT / "secilen_ayarlar" / f"{tag}.csv", index=False)
+                lock.unlink()
                 print(f"{tag:45s} {time.time() - t:6.0f} sn", flush=True)
 
 

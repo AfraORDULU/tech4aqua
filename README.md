@@ -124,4 +124,6 @@ Rapor: `docs/Tech4Aqua_Uc_Asamali_Deney_Raporu.docx`
 | `python -m experiments.e22_weather_window_cnn` | Aşama 3: 30 günlük günlük hava serisi üzerinde 1D-CNN | `results/e20_feature_ablation/oof/` (W* grupları) |
 | `TABPFN_MODEL_PATH=... python -m experiments.e23_decision_explain` | Kalibrasyon, %5/%10/%20 uyarı bütçesi, SHAP ve permütasyon önemi | `results/e23_decision_explain/` |
 
+Ayar seçimi: her modele 4 aday ayar, dış rejimi taklit eden 3 katlı iç doğrulama (ilk sürümün tek iç bölmeli sonuçları `results/e20_tek_ic_bolme_arsiv/`). GRU (bölgenin son k numunesi) aynı çerçevede G5'te çalışır: `python -m experiments.e20_feature_ablation GRU`.
+
 Veri sürümü: Mendeley sürüm 2'nin 10 dosyası sürüm 1 ile MD5 olarak aynıdır (`results/e19_reproduce_authors/NOTLAR.md`).

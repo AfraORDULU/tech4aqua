@@ -44,6 +44,9 @@ for ax, reg in zip(axs, REG):
     for i, m in enumerate(MOD):
         v = [d[(d.grup == g) & (d.model == m)].PR_AUC.values[0] for g in GL]
         ax.plot(range(5), v, "-o", color=C[i], lw=2, ms=4, label=MOD[m])
+    gru = d[(d.grup == "G5_bolge_bellegi") & (d.model == "GRU")].PR_AUC
+    if len(gru):
+        ax.plot([4], [gru.values[0]], marker="*", ms=10, color=INK, ls="none", label="GRU (bölge dizisi)")
     base = d.pozitif_orani.iloc[0]
     ax.axhline(base, ls="--", color=INK2, lw=1)
     ax.text(0, base - .045, f"pozitif oranı {base:.3f}".replace(".", ","), ha="left", fontsize=6.5, color=INK2)

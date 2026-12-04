@@ -19,9 +19,9 @@ for reg in REG:
         rows.append([REG[reg] if g=="G1_temel5" else "", GN[g]]+[("**"+f(v)+"**" if i==best else f(v)) for i,v in enumerate(vals)])
 J["t_pr"]=rows
 rows=[]
-MNM={"LR":"Lojistik R.","LGBM":"LightGBM","XGB":"XGBoost","TABPFN":"TabPFN","CNN1D":"1D-CNN"}
+MNM={"LR":"Lojistik R.","LGBM":"LightGBM","XGB":"XGBoost","TABPFN":"TabPFN","CNN1D":"1D-CNN","GRU":"GRU (bölge dizisi)"}
 for reg in REG:
-    for m in M:
+    for m in M+["GRU"]:
         r=o[(o.rejim==reg)&(o.grup=="G5_bolge_bellegi")&(o.model==m)].iloc[0]
         rows.append([REG[reg] if m=="LR" else "", MNM[m], f(r.ROC_AUC), f"{f(r.PR_AUC)} [{f(r.PR_AUC_lo,2)}–{f(r.PR_AUC_hi,2)}]", f(r.F1), f(r.Recall), f(r.Brier)])
 J["t_g5"]=rows
@@ -55,16 +55,16 @@ for reg in REG:
 J["t_wcnn"]=rows
 v=pd.read_csv(R+"e20_feature_ablation/model_vs_agac.csv")
 v=v[(v.metrik=="PR_AUC")&v.grup.str.contains(" vs ")]
-J["t_wvs"]=[[REG[r.rejim], r.karsilastirma.replace("WCNN","1D-CNN (pencere)").replace("TABPFN","TabPFN").replace("XGB","XGBoost").replace("LGBM","LightGBM"), r.grup.replace("_pencere_bellek","").replace("_bolge_bellegi","").replace("_hava_pencere","").replace("_pencere",""), ("+" if r.point>0 else "")+f(r.point), f"{f(r.ci_low)} / {f(r.ci_high)}"] for r in v.itertuples()]
+J["t_wvs"]=[[REG[r.rejim], r.karsilastirma.replace("WCNN","1D-CNN (pencere)").replace("GRU","GRU (dizi)").replace("TABPFN","TabPFN").replace("XGB","XGBoost").replace("LGBM","LightGBM"), r.grup.replace("_pencere_bellek","").replace("_bolge_bellegi","").replace("_hava_pencere","").replace("_pencere",""), ("+" if r.point>0 else "")+f(r.point), f"{f(r.ci_low)} / {f(r.ci_high)}"] for r in v.itertuples()]
 cal=pd.read_csv(R+"e23_decision_explain/kalibrasyon.csv")
 GG={"G5_bolge_bellegi":"G5","W5_pencere_bellek":"W5","G1_temel5":"G1"}
 MNM["WCNN"]="1D-CNN (pencere)"
-J["t_cal"]=[[REG[r.rejim] if i%8==0 else "", f"{MNM[r.model]} ({GG[r.grup]})", f(r.ECE), f(r.Brier), f(r.ort_tahmin), f(r.gercek_oran)] for i,r in enumerate(cal.itertuples())]
+J["t_cal"]=[[REG[r.rejim] if (i==0 or cal.rejim.iloc[i-1]!=r.rejim) else "", f"{MNM[r.model]} ({GG[r.grup]})", f(r.ECE), f(r.Brier), f(r.ort_tahmin), f(r.gercek_oran)] for i,r in enumerate(cal.itertuples())]
 al=pd.read_csv(R+"e23_decision_explain/uyari_butcesi.csv"); al=al[al.butce==0.2]
 rows=[]
 for reg in REG:
     d=al[al.rejim==reg]
-    for i,(m,g) in enumerate([("Egitimsiz klor",None),("LR","G5_bolge_bellegi"),("LGBM","G5_bolge_bellegi"),("XGB","G5_bolge_bellegi"),("TABPFN","G5_bolge_bellegi"),("CNN1D","G5_bolge_bellegi"),("WCNN","W5_pencere_bellek")]):
+    for i,(m,g) in enumerate([("Egitimsiz klor",None),("LR","G5_bolge_bellegi"),("LGBM","G5_bolge_bellegi"),("XGB","G5_bolge_bellegi"),("TABPFN","G5_bolge_bellegi"),("CNN1D","G5_bolge_bellegi"),("GRU","G5_bolge_bellegi"),("WCNN","W5_pencere_bellek")]):
         t=d[(d.model==m)&(d.alt_kume=="Tumu")]; t=t[t.grup.isna()] if g is None else t[t.grup==g]
         u=d[(d.model==m)&(d.alt_kume=="Rutin")]; u=u[u.grup.isna()] if g is None else u[u.grup==g]
         t,u=t.iloc[0],u.iloc[0]

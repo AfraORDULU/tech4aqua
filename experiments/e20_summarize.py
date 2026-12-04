@@ -18,7 +18,7 @@ from sklearn.metrics import (average_precision_score, brier_score_loss,
 from src.ablation import GROUPS, GROUPS_W, MODELS, REGIMES
 
 ALL_GROUPS = list(GROUPS) + list(GROUPS_W)
-ALL_MODELS = list(MODELS) + ["WCNN"]
+ALL_MODELS = list(MODELS) + ["GRU", "WCNN"]
 from src.config import RESULTS_DIR
 from src.evaluation import zape_bootstrap
 
@@ -103,7 +103,9 @@ def main():
                      (("WCNN", "W3_pencere"), ("XGB", "G3_hava_pencere")),
                      (("WCNN", "W5_pencere_bellek"), ("LGBM", "G5_bolge_bellegi")),
                      (("WCNN", "W5_pencere_bellek"), ("XGB", "G5_bolge_bellegi")),
-                     (("TABPFN", "G5_bolge_bellegi"), ("XGB", "G5_bolge_bellegi"))):
+                     (("TABPFN", "G5_bolge_bellegi"), ("XGB", "G5_bolge_bellegi")),
+                     (("GRU", "G5_bolge_bellegi"), ("LGBM", "G5_bolge_bellegi")),
+                     (("GRU", "G5_bolge_bellegi"), ("XGB", "G5_bolge_bellegi"))):
             pa, pb = probs.get((regime, a[1], a[0])), probs.get((regime, b[1], b[0]))
             if pa is None or pb is None:
                 continue

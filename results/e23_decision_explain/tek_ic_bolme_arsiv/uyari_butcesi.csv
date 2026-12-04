@@ -1,0 +1,163 @@
+rejim,model,grup,alt_kume,butce,uyari,yakalanan,toplam_uygunsuz,yakalama_orani
+tabakali,Egitimsiz klor,,Tumu,0.05,27,4,82,0.0488
+tabakali,Egitimsiz klor,,Tumu,0.1,53,14,82,0.1707
+tabakali,Egitimsiz klor,,Tumu,0.2,105,27,82,0.3293
+tabakali,Egitimsiz klor,,Rutin,0.05,20,4,25,0.16
+tabakali,Egitimsiz klor,,Rutin,0.1,39,9,25,0.36
+tabakali,Egitimsiz klor,,Rutin,0.2,78,16,25,0.64
+tabakali,LR,G5_bolge_bellegi,Tumu,0.05,27,16,82,0.1951
+tabakali,LR,G5_bolge_bellegi,Tumu,0.1,53,33,82,0.4024
+tabakali,LR,G5_bolge_bellegi,Tumu,0.2,105,50,82,0.6098
+tabakali,LR,G5_bolge_bellegi,Rutin,0.05,20,7,25,0.28
+tabakali,LR,G5_bolge_bellegi,Rutin,0.1,39,10,25,0.4
+tabakali,LR,G5_bolge_bellegi,Rutin,0.2,78,14,25,0.56
+tabakali,LGBM,G5_bolge_bellegi,Tumu,0.05,27,22,82,0.2683
+tabakali,LGBM,G5_bolge_bellegi,Tumu,0.1,53,39,82,0.4756
+tabakali,LGBM,G5_bolge_bellegi,Tumu,0.2,105,61,82,0.7439
+tabakali,LGBM,G5_bolge_bellegi,Rutin,0.05,20,7,25,0.28
+tabakali,LGBM,G5_bolge_bellegi,Rutin,0.1,39,14,25,0.56
+tabakali,LGBM,G5_bolge_bellegi,Rutin,0.2,78,16,25,0.64
+tabakali,XGB,G5_bolge_bellegi,Tumu,0.05,27,22,82,0.2683
+tabakali,XGB,G5_bolge_bellegi,Tumu,0.1,53,40,82,0.4878
+tabakali,XGB,G5_bolge_bellegi,Tumu,0.2,105,63,82,0.7683
+tabakali,XGB,G5_bolge_bellegi,Rutin,0.05,20,8,25,0.32
+tabakali,XGB,G5_bolge_bellegi,Rutin,0.1,39,13,25,0.52
+tabakali,XGB,G5_bolge_bellegi,Rutin,0.2,78,16,25,0.64
+tabakali,TABPFN,G5_bolge_bellegi,Tumu,0.05,27,21,82,0.2561
+tabakali,TABPFN,G5_bolge_bellegi,Tumu,0.1,53,40,82,0.4878
+tabakali,TABPFN,G5_bolge_bellegi,Tumu,0.2,105,63,82,0.7683
+tabakali,TABPFN,G5_bolge_bellegi,Rutin,0.05,20,9,25,0.36
+tabakali,TABPFN,G5_bolge_bellegi,Rutin,0.1,39,15,25,0.6
+tabakali,TABPFN,G5_bolge_bellegi,Rutin,0.2,78,17,25,0.68
+tabakali,CNN1D,G5_bolge_bellegi,Tumu,0.05,27,20,82,0.2439
+tabakali,CNN1D,G5_bolge_bellegi,Tumu,0.1,53,39,82,0.4756
+tabakali,CNN1D,G5_bolge_bellegi,Tumu,0.2,105,58,82,0.7073
+tabakali,CNN1D,G5_bolge_bellegi,Rutin,0.05,20,4,25,0.16
+tabakali,CNN1D,G5_bolge_bellegi,Rutin,0.1,39,10,25,0.4
+tabakali,CNN1D,G5_bolge_bellegi,Rutin,0.2,78,15,25,0.6
+tabakali,WCNN,W5_pencere_bellek,Tumu,0.05,27,22,82,0.2683
+tabakali,WCNN,W5_pencere_bellek,Tumu,0.1,53,38,82,0.4634
+tabakali,WCNN,W5_pencere_bellek,Tumu,0.2,105,56,82,0.6829
+tabakali,WCNN,W5_pencere_bellek,Rutin,0.05,20,7,25,0.28
+tabakali,WCNN,W5_pencere_bellek,Rutin,0.1,39,10,25,0.4
+tabakali,WCNN,W5_pencere_bellek,Rutin,0.2,78,14,25,0.56
+tabakali,LGBM,G1_temel5,Tumu,0.05,27,22,82,0.2683
+tabakali,LGBM,G1_temel5,Tumu,0.1,53,30,82,0.3659
+tabakali,LGBM,G1_temel5,Tumu,0.2,105,41,82,0.5
+tabakali,LGBM,G1_temel5,Rutin,0.05,20,4,25,0.16
+tabakali,LGBM,G1_temel5,Rutin,0.1,39,4,25,0.16
+tabakali,LGBM,G1_temel5,Rutin,0.2,78,11,25,0.44
+tabakali,TABPFN,G1_temel5,Tumu,0.05,27,19,82,0.2317
+tabakali,TABPFN,G1_temel5,Tumu,0.1,53,33,82,0.4024
+tabakali,TABPFN,G1_temel5,Tumu,0.2,105,47,82,0.5732
+tabakali,TABPFN,G1_temel5,Rutin,0.05,20,4,25,0.16
+tabakali,TABPFN,G1_temel5,Rutin,0.1,39,6,25,0.24
+tabakali,TABPFN,G1_temel5,Rutin,0.2,78,14,25,0.56
+zape_gruplu,Egitimsiz klor,,Tumu,0.05,27,4,82,0.0488
+zape_gruplu,Egitimsiz klor,,Tumu,0.1,53,14,82,0.1707
+zape_gruplu,Egitimsiz klor,,Tumu,0.2,105,27,82,0.3293
+zape_gruplu,Egitimsiz klor,,Rutin,0.05,20,4,25,0.16
+zape_gruplu,Egitimsiz klor,,Rutin,0.1,39,9,25,0.36
+zape_gruplu,Egitimsiz klor,,Rutin,0.2,78,16,25,0.64
+zape_gruplu,LR,G5_bolge_bellegi,Tumu,0.05,27,13,82,0.1585
+zape_gruplu,LR,G5_bolge_bellegi,Tumu,0.1,53,26,82,0.3171
+zape_gruplu,LR,G5_bolge_bellegi,Tumu,0.2,105,49,82,0.5976
+zape_gruplu,LR,G5_bolge_bellegi,Rutin,0.05,20,5,25,0.2
+zape_gruplu,LR,G5_bolge_bellegi,Rutin,0.1,39,9,25,0.36
+zape_gruplu,LR,G5_bolge_bellegi,Rutin,0.2,78,15,25,0.6
+zape_gruplu,LGBM,G5_bolge_bellegi,Tumu,0.05,27,20,82,0.2439
+zape_gruplu,LGBM,G5_bolge_bellegi,Tumu,0.1,53,36,82,0.439
+zape_gruplu,LGBM,G5_bolge_bellegi,Tumu,0.2,105,57,82,0.6951
+zape_gruplu,LGBM,G5_bolge_bellegi,Rutin,0.05,20,8,25,0.32
+zape_gruplu,LGBM,G5_bolge_bellegi,Rutin,0.1,39,10,25,0.4
+zape_gruplu,LGBM,G5_bolge_bellegi,Rutin,0.2,78,15,25,0.6
+zape_gruplu,XGB,G5_bolge_bellegi,Tumu,0.05,27,21,82,0.2561
+zape_gruplu,XGB,G5_bolge_bellegi,Tumu,0.1,53,37,82,0.4512
+zape_gruplu,XGB,G5_bolge_bellegi,Tumu,0.2,105,62,82,0.7561
+zape_gruplu,XGB,G5_bolge_bellegi,Rutin,0.05,20,8,25,0.32
+zape_gruplu,XGB,G5_bolge_bellegi,Rutin,0.1,39,13,25,0.52
+zape_gruplu,XGB,G5_bolge_bellegi,Rutin,0.2,78,15,25,0.6
+zape_gruplu,TABPFN,G5_bolge_bellegi,Tumu,0.05,27,21,82,0.2561
+zape_gruplu,TABPFN,G5_bolge_bellegi,Tumu,0.1,53,38,82,0.4634
+zape_gruplu,TABPFN,G5_bolge_bellegi,Tumu,0.2,105,61,82,0.7439
+zape_gruplu,TABPFN,G5_bolge_bellegi,Rutin,0.05,20,6,25,0.24
+zape_gruplu,TABPFN,G5_bolge_bellegi,Rutin,0.1,39,13,25,0.52
+zape_gruplu,TABPFN,G5_bolge_bellegi,Rutin,0.2,78,14,25,0.56
+zape_gruplu,CNN1D,G5_bolge_bellegi,Tumu,0.05,27,2,82,0.0244
+zape_gruplu,CNN1D,G5_bolge_bellegi,Tumu,0.1,53,12,82,0.1463
+zape_gruplu,CNN1D,G5_bolge_bellegi,Tumu,0.2,105,33,82,0.4024
+zape_gruplu,CNN1D,G5_bolge_bellegi,Rutin,0.05,20,0,25,0.0
+zape_gruplu,CNN1D,G5_bolge_bellegi,Rutin,0.1,39,1,25,0.04
+zape_gruplu,CNN1D,G5_bolge_bellegi,Rutin,0.2,78,5,25,0.2
+zape_gruplu,WCNN,W5_pencere_bellek,Tumu,0.05,27,18,82,0.2195
+zape_gruplu,WCNN,W5_pencere_bellek,Tumu,0.1,53,37,82,0.4512
+zape_gruplu,WCNN,W5_pencere_bellek,Tumu,0.2,105,55,82,0.6707
+zape_gruplu,WCNN,W5_pencere_bellek,Rutin,0.05,20,8,25,0.32
+zape_gruplu,WCNN,W5_pencere_bellek,Rutin,0.1,39,13,25,0.52
+zape_gruplu,WCNN,W5_pencere_bellek,Rutin,0.2,78,15,25,0.6
+zape_gruplu,LGBM,G1_temel5,Tumu,0.05,27,16,82,0.1951
+zape_gruplu,LGBM,G1_temel5,Tumu,0.1,53,22,82,0.2683
+zape_gruplu,LGBM,G1_temel5,Tumu,0.2,105,41,82,0.5
+zape_gruplu,LGBM,G1_temel5,Rutin,0.05,20,1,25,0.04
+zape_gruplu,LGBM,G1_temel5,Rutin,0.1,39,3,25,0.12
+zape_gruplu,LGBM,G1_temel5,Rutin,0.2,78,10,25,0.4
+zape_gruplu,TABPFN,G1_temel5,Tumu,0.05,27,17,82,0.2073
+zape_gruplu,TABPFN,G1_temel5,Tumu,0.1,53,29,82,0.3537
+zape_gruplu,TABPFN,G1_temel5,Tumu,0.2,105,40,82,0.4878
+zape_gruplu,TABPFN,G1_temel5,Rutin,0.05,20,1,25,0.04
+zape_gruplu,TABPFN,G1_temel5,Rutin,0.1,39,3,25,0.12
+zape_gruplu,TABPFN,G1_temel5,Rutin,0.2,78,11,25,0.44
+ileri_zincir,Egitimsiz klor,,Tumu,0.05,19,0,64,0.0
+ileri_zincir,Egitimsiz klor,,Tumu,0.1,38,6,64,0.0938
+ileri_zincir,Egitimsiz klor,,Tumu,0.2,75,16,64,0.25
+ileri_zincir,Egitimsiz klor,,Rutin,0.05,12,0,7,0.0
+ileri_zincir,Egitimsiz klor,,Rutin,0.1,24,1,7,0.1429
+ileri_zincir,Egitimsiz klor,,Rutin,0.2,48,4,7,0.5714
+ileri_zincir,LR,G5_bolge_bellegi,Tumu,0.05,19,8,64,0.125
+ileri_zincir,LR,G5_bolge_bellegi,Tumu,0.1,38,21,64,0.3281
+ileri_zincir,LR,G5_bolge_bellegi,Tumu,0.2,75,35,64,0.5469
+ileri_zincir,LR,G5_bolge_bellegi,Rutin,0.05,12,0,7,0.0
+ileri_zincir,LR,G5_bolge_bellegi,Rutin,0.1,24,2,7,0.2857
+ileri_zincir,LR,G5_bolge_bellegi,Rutin,0.2,48,3,7,0.4286
+ileri_zincir,LGBM,G5_bolge_bellegi,Tumu,0.05,19,8,64,0.125
+ileri_zincir,LGBM,G5_bolge_bellegi,Tumu,0.1,38,19,64,0.2969
+ileri_zincir,LGBM,G5_bolge_bellegi,Tumu,0.2,75,33,64,0.5156
+ileri_zincir,LGBM,G5_bolge_bellegi,Rutin,0.05,12,0,7,0.0
+ileri_zincir,LGBM,G5_bolge_bellegi,Rutin,0.1,24,1,7,0.1429
+ileri_zincir,LGBM,G5_bolge_bellegi,Rutin,0.2,48,3,7,0.4286
+ileri_zincir,XGB,G5_bolge_bellegi,Tumu,0.05,19,7,64,0.1094
+ileri_zincir,XGB,G5_bolge_bellegi,Tumu,0.1,38,17,64,0.2656
+ileri_zincir,XGB,G5_bolge_bellegi,Tumu,0.2,75,38,64,0.5938
+ileri_zincir,XGB,G5_bolge_bellegi,Rutin,0.05,12,0,7,0.0
+ileri_zincir,XGB,G5_bolge_bellegi,Rutin,0.1,24,1,7,0.1429
+ileri_zincir,XGB,G5_bolge_bellegi,Rutin,0.2,48,4,7,0.5714
+ileri_zincir,TABPFN,G5_bolge_bellegi,Tumu,0.05,19,6,64,0.0938
+ileri_zincir,TABPFN,G5_bolge_bellegi,Tumu,0.1,38,13,64,0.2031
+ileri_zincir,TABPFN,G5_bolge_bellegi,Tumu,0.2,75,35,64,0.5469
+ileri_zincir,TABPFN,G5_bolge_bellegi,Rutin,0.05,12,1,7,0.1429
+ileri_zincir,TABPFN,G5_bolge_bellegi,Rutin,0.1,24,1,7,0.1429
+ileri_zincir,TABPFN,G5_bolge_bellegi,Rutin,0.2,48,2,7,0.2857
+ileri_zincir,CNN1D,G5_bolge_bellegi,Tumu,0.05,19,7,64,0.1094
+ileri_zincir,CNN1D,G5_bolge_bellegi,Tumu,0.1,38,16,64,0.25
+ileri_zincir,CNN1D,G5_bolge_bellegi,Tumu,0.2,75,38,64,0.5938
+ileri_zincir,CNN1D,G5_bolge_bellegi,Rutin,0.05,12,0,7,0.0
+ileri_zincir,CNN1D,G5_bolge_bellegi,Rutin,0.1,24,0,7,0.0
+ileri_zincir,CNN1D,G5_bolge_bellegi,Rutin,0.2,48,0,7,0.0
+ileri_zincir,WCNN,W5_pencere_bellek,Tumu,0.05,19,14,64,0.2188
+ileri_zincir,WCNN,W5_pencere_bellek,Tumu,0.1,38,23,64,0.3594
+ileri_zincir,WCNN,W5_pencere_bellek,Tumu,0.2,75,39,64,0.6094
+ileri_zincir,WCNN,W5_pencere_bellek,Rutin,0.05,12,0,7,0.0
+ileri_zincir,WCNN,W5_pencere_bellek,Rutin,0.1,24,0,7,0.0
+ileri_zincir,WCNN,W5_pencere_bellek,Rutin,0.2,48,0,7,0.0
+ileri_zincir,LGBM,G1_temel5,Tumu,0.05,19,8,64,0.125
+ileri_zincir,LGBM,G1_temel5,Tumu,0.1,38,12,64,0.1875
+ileri_zincir,LGBM,G1_temel5,Tumu,0.2,75,25,64,0.3906
+ileri_zincir,LGBM,G1_temel5,Rutin,0.05,12,1,7,0.1429
+ileri_zincir,LGBM,G1_temel5,Rutin,0.1,24,4,7,0.5714
+ileri_zincir,LGBM,G1_temel5,Rutin,0.2,48,4,7,0.5714
+ileri_zincir,TABPFN,G1_temel5,Tumu,0.05,19,7,64,0.1094
+ileri_zincir,TABPFN,G1_temel5,Tumu,0.1,38,10,64,0.1562
+ileri_zincir,TABPFN,G1_temel5,Tumu,0.2,75,16,64,0.25
+ileri_zincir,TABPFN,G1_temel5,Rutin,0.05,12,0,7,0.0
+ileri_zincir,TABPFN,G1_temel5,Rutin,0.1,24,0,7,0.0
+ileri_zincir,TABPFN,G1_temel5,Rutin,0.2,48,4,7,0.5714
