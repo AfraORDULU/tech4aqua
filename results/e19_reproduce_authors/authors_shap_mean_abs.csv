@@ -1,0 +1,104 @@
+,0
+DEGRADACAO_TERMICA_CLORO,1.3406
+TAXA_HISTORICA_FALHAS_ZAPE,0.6092
+DELTA_DIAS_ZAPE,0.3728
+Desinfetante residual,0.3321
+TEMP_EWMA_REGIONAL,0.3265
+CLORO_RESIDUAL_PREV,0.2067
+DECAIMENTO_MICROBIO_PREV,0.1971
+TEMP_LAG1_REGIONAL,0.181
+ZAPE VOLUME,0.1806
+UMIDADE MÉDIA (%),0.1654
+TEMP_DIFF_REGIONAL,0.1329
+PRECIP_EWMA_REGIONAL,0.1263
+Condutividade,0.1125
+TEMP MÁX (ºC),0.1019
+SIN_MES,0.0981
+PRECIP_LAG1_REGIONAL,0.0572
+PRECIP_DIFF_REGIONAL,0.0571
+COS_MES,0.0489
+Cor,0.0479
+PRECIPITAÇÃO (mm),0.0463
+Sabor a 25ºC,0.0455
+MES,0.0401
+DEMANDA_CLORO_PROXY,0.0292
+TURVACAO_PREV,0.0126
+INDICE_ESTRESSE_CONJUNTO,0.0123
+Dureza total,0.0103
+pH,0.0102
+Nitratos,0.0101
+FALHA_MICROBIO_PREV,0.01
+Proxy_Tempo_Retencao,0.01
+STREAK_FALHAS_PREVIAS,0.0066
+Alumínio,0.0066
+Cobre,0.0051
+Benzo(b)fluoranteno,0.0049
+Cianetos,0.0047
+Tetracloroeteno,0.0017
+FLAG_VERAO,0.0016
+Manganês,0.0013
+FLAG_CLORO_CRITICO,0.001
+Turvação,0.0001
+Dimetoato,0.0
+Dibromoclorometano,0.0
+Cálculo da DI (Somatório Diretiva 2013/51/EURATOM),0.0
+Cádmio,0.0
+Cálcio,0.0
+Crómio,0.0
+Cryptosporidium,0.0
+Cloritos,0.0
+Cloro livre,0.0
+Clorofórmio,0.0
+Clortolurão,0.0
+Cheiro a 25ºC,0.0
+Chumbo,0.0
+Cloratos,0.0
+Cloretos,0.0
+Benzo(a)pireno,0.0
+Beta total,0.0
+Benzo(k)fluoranteno,0.0
+Benzo(ghi) perileno,0.0
+Bromodiclorometano,0.0
+Bromofórmio,0.0
+Bromatos,0.0
+Boro,0.0
+Arsénio,0.0
+Benzeno,0.0
+Acrilamida,0.0
+"1,2 – dicloroetano",0.0
+Alacloro,0.0
+Alfa total,0.0
+Amónio,0.0
+Antimónio,0.0
+Dose indicativa,0.0
+Urânio 238,0.0
+Tricloroeteno,0.0
+Urânio 234,0.0
+Rádio 226,0.0
+Selénio,0.0
+Sulfatos,0.0
+Potássio,0.0
+Polónio 210,0.0
+Radão,0.0
+Magnésio,0.0
+MCPA,0.0
+Mercúrio,0.0
+Nitritos,0.0
+Níquel,0.0
+Oxidabilidade,0.0
+Fluoretos,0.0
+Ferro,0.0
+"Indeno(1,2,3-cd)pireno",0.0
+Giardia,0.0
+EPTC,0.0
+Linurão,0.0
+Isoproturão,0.0
+Sódio,0.0
+ZAPE POPULACAO,0.0
+LOG_DELTA_DIAS,0.0
+FLAG_RUNOFF_RISCO,0.0
+FLAG_TURVACAO_ALTA,0.0
+FLAG_CLORO_NULO,0.0
+FLAG_CALOR_EXTREMO,0.0
+FLAG_PH_ANORMAL,0.0
+INDICE_RUNOFF_TURVACAO,0.0

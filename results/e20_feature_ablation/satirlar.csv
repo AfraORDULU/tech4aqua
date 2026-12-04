@@ -1,0 +1,523 @@
+row,zape,date,municipality,year,y,is_investigation
+0,BOTICAS/EIRÓ R42,2014-02-07,BOTICAS,2014,0,False
+1,BOTICAS/EIRÓ R42,2014-04-07,BOTICAS,2014,0,False
+2,BOTICAS/EIRÓ R42,2014-06-06,BOTICAS,2014,0,False
+3,BOTICAS/EIRÓ R42,2014-08-01,BOTICAS,2014,0,False
+4,BOTICAS/EIRÓ R42,2014-10-03,BOTICAS,2014,0,False
+5,BOTICAS/EIRÓ R42,2014-12-05,BOTICAS,2014,0,False
+6,BOTICAS/EIRÓ R42,2015-02-20,BOTICAS,2015,0,False
+7,BOTICAS/EIRÓ R42,2015-04-10,BOTICAS,2015,0,False
+8,BOTICAS/EIRÓ R42,2015-06-12,BOTICAS,2015,0,False
+9,BOTICAS/EIRÓ R42,2015-08-21,BOTICAS,2015,0,False
+10,BOTICAS/EIRÓ R42,2015-10-09,BOTICAS,2015,0,False
+11,BOTICAS/EIRÓ R42,2015-12-14,BOTICAS,2015,0,False
+12,BOTICAS/EIRÓ R42,2016-02-12,BOTICAS,2016,0,False
+13,BOTICAS/EIRÓ R42,2016-04-12,BOTICAS,2016,0,False
+14,BOTICAS/EIRÓ R42,2016-06-14,BOTICAS,2016,0,False
+15,BOTICAS/EIRÓ R42,2016-08-12,BOTICAS,2016,0,False
+16,BOTICAS/EIRÓ R42,2016-10-11,BOTICAS,2016,0,False
+17,BOTICAS/EIRÓ R42,2016-12-20,BOTICAS,2016,0,False
+18,BOTICAS/EIRÓ R42,2017-01-13,BOTICAS,2017,0,False
+19,BOTICAS/EIRÓ R42,2017-03-10,BOTICAS,2017,0,False
+20,BOTICAS/EIRÓ R42,2017-05-09,BOTICAS,2017,0,False
+21,BOTICAS/EIRÓ R42,2017-07-25,BOTICAS,2017,0,False
+22,BOTICAS/EIRÓ R42,2017-09-15,BOTICAS,2017,0,False
+23,BOTICAS/EIRÓ R42,2017-11-10,BOTICAS,2017,0,False
+24,BOTICAS/EIRÓ R42,2018-02-02,BOTICAS,2018,0,False
+25,BOTICAS/EIRÓ R42,2018-04-06,BOTICAS,2018,0,False
+26,BOTICAS/EIRÓ R42,2018-06-01,BOTICAS,2018,0,False
+27,BOTICAS/EIRÓ R42,2018-08-03,BOTICAS,2018,0,False
+28,BOTICAS/EIRÓ R42,2018-10-12,BOTICAS,2018,0,False
+29,BOTICAS/EIRÓ R42,2018-12-07,BOTICAS,2018,0,False
+30,BOTICAS/EIRÓ R42,2019-02-08,BOTICAS,2019,0,False
+31,BOTICAS/EIRÓ R42,2019-04-05,BOTICAS,2019,0,False
+32,BOTICAS/EIRÓ R42,2019-06-07,BOTICAS,2019,0,False
+33,BOTICAS/EIRÓ R42,2019-08-02,BOTICAS,2019,0,False
+34,BOTICAS/EIRÓ R42,2019-10-04,BOTICAS,2019,0,False
+35,BOTICAS/EIRÓ R42,2019-12-06,BOTICAS,2019,0,False
+36,BOTICAS/EIRÓ R42,2020-02-07,BOTICAS,2020,0,False
+37,BOTICAS/EIRÓ R42,2020-04-03,BOTICAS,2020,0,False
+38,BOTICAS/EIRÓ R42,2020-06-05,BOTICAS,2020,0,False
+39,BOTICAS/EIRÓ R42,2020-08-07,BOTICAS,2020,0,False
+40,BOTICAS/EIRÓ R42,2020-10-02,BOTICAS,2020,0,False
+41,BOTICAS/EIRÓ R42,2020-12-18,BOTICAS,2020,0,False
+42,BOTICAS/EIRÓ R42,2021-01-08,BOTICAS,2021,0,False
+43,BOTICAS/EIRÓ R42,2021-03-05,BOTICAS,2021,0,False
+44,BOTICAS/EIRÓ R42,2021-05-07,BOTICAS,2021,0,False
+45,BOTICAS/EIRÓ R42,2021-07-02,BOTICAS,2021,0,False
+46,BOTICAS/EIRÓ R42,2021-09-03,BOTICAS,2021,0,False
+47,BOTICAS/EIRÓ R42,2021-11-05,BOTICAS,2021,0,False
+48,BOTICAS/EIRÓ R42,2022-01-03,BOTICAS,2022,0,False
+49,BOTICAS/EIRÓ R42,2022-03-04,BOTICAS,2022,0,False
+50,BOTICAS/EIRÓ R42,2022-05-03,BOTICAS,2022,0,False
+51,BOTICAS/EIRÓ R42,2022-07-01,BOTICAS,2022,0,False
+52,BOTICAS/EIRÓ R42,2022-09-09,BOTICAS,2022,0,False
+53,BOTICAS/EIRÓ R42,2022-11-03,BOTICAS,2022,0,False
+54,BOTICAS/EIRÓ R42,2023-02-03,BOTICAS,2023,0,False
+55,BOTICAS/EIRÓ R42,2023-04-10,BOTICAS,2023,0,False
+56,BOTICAS/EIRÓ R42,2023-06-02,BOTICAS,2023,0,False
+57,BOTICAS/EIRÓ R42,2023-08-04,BOTICAS,2023,0,False
+58,BOTICAS/EIRÓ R42,2023-10-06,BOTICAS,2023,0,False
+59,BOTICAS/EIRÓ R42,2023-12-07,BOTICAS,2023,0,False
+60,BOTICAS/EIRÓ R42,2024-02-02,BOTICAS,2024,0,False
+61,BOTICAS/EIRÓ R42,2024-04-05,BOTICAS,2024,0,False
+62,BOTICAS/EIRÓ R42,2024-06-07,BOTICAS,2024,0,False
+63,BOTICAS/EIRÓ R42,2024-08-02,BOTICAS,2024,0,False
+64,BOTICAS/EIRÓ R42,2024-10-04,BOTICAS,2024,0,False
+65,BOTICAS/EIRÓ R42,2024-12-06,BOTICAS,2024,0,False
+66,Cabril+Cavalos,2008-02-26,MONTALEGRE,2008,0,False
+67,Cabril+Cavalos,2008-04-22,MONTALEGRE,2008,1,False
+68,Cabril+Cavalos,2008-06-24,MONTALEGRE,2008,1,False
+69,Cabril+Cavalos,2008-08-26,MONTALEGRE,2008,1,False
+70,Cabril+Cavalos,2008-10-28,MONTALEGRE,2008,0,False
+71,Cabril+Cavalos,2008-12-23,MONTALEGRE,2008,0,False
+72,Cabril+Cavalos,2009-02-25,MONTALEGRE,2009,1,False
+73,Cabril+Cavalos,2009-04-28,MONTALEGRE,2009,1,False
+74,Cabril+Cavalos,2009-06-30,MONTALEGRE,2009,0,False
+75,Cabril+Cavalos,2009-08-25,MONTALEGRE,2009,1,False
+76,Cabril+Cavalos,2009-10-27,MONTALEGRE,2009,1,False
+77,Cabril+Cavalos,2009-12-22,MONTALEGRE,2009,1,False
+78,Cabril+Cavalos+Chãos,2010-02-24,MONTALEGRE,2010,1,False
+79,Cabril+Cavalos+Chãos,2010-04-28,MONTALEGRE,2010,1,False
+80,Cabril+Cavalos+Chãos,2010-06-30,MONTALEGRE,2010,0,False
+81,Cabril+Cavalos+Chãos,2010-08-25,MONTALEGRE,2010,1,False
+82,Cabril+Cavalos+Chãos,2010-10-27,MONTALEGRE,2010,1,False
+83,Cabril+Cavalos+Chãos,2010-12-22,MONTALEGRE,2010,0,False
+84,Cabril+Cavalos+Chãos,2011-02-23,MONTALEGRE,2011,0,False
+85,Cabril+Cavalos+Chãos,2011-04-27,MONTALEGRE,2011,0,False
+86,Cabril+Cavalos+Chãos,2011-06-29,MONTALEGRE,2011,0,False
+87,Cabril+Cavalos+Chãos,2011-08-24,MONTALEGRE,2011,1,False
+88,Cabril+Cavalos+Chãos,2011-10-26,MONTALEGRE,2011,1,False
+89,Cabril+Cavalos+Chãos,2011-12-28,MONTALEGRE,2011,0,False
+90,Cabril+Cavalos+Chãos,2012-02-22,MONTALEGRE,2012,0,False
+91,Cabril+Cavalos+Chãos,2012-04-24,MONTALEGRE,2012,0,False
+92,Cabril+Cavalos+Chãos,2012-06-20,MONTALEGRE,2012,0,False
+93,Cabril+Cavalos+Chãos,2012-08-22,MONTALEGRE,2012,0,False
+94,Cabril+Cavalos+Chãos,2012-10-24,MONTALEGRE,2012,0,False
+95,Cabril+Cavalos+Chãos,2012-12-21,MONTALEGRE,2012,0,False
+96,Cabril+Cavalos+Chãos,2013-03-07,MONTALEGRE,2013,0,False
+97,Cabril+Cavalos+Chãos,2013-04-23,MONTALEGRE,2013,0,False
+98,Cabril+Cavalos+Chãos,2013-06-19,MONTALEGRE,2013,0,False
+99,Cabril+Cavalos+Chãos,2013-08-28,MONTALEGRE,2013,0,False
+100,Cabril+Cavalos+Chãos,2013-10-23,MONTALEGRE,2013,0,False
+101,Cabril+Cavalos+Chãos,2013-12-30,MONTALEGRE,2013,0,False
+102,Cabril+Cavalos+Chãos,2014-02-26,MONTALEGRE,2014,0,False
+103,Cabril+Cavalos+Chãos,2014-04-23,MONTALEGRE,2014,0,False
+104,Cabril+Cavalos+Chãos,2014-06-25,MONTALEGRE,2014,0,False
+105,Cabril+Cavalos+Chãos,2014-08-27,MONTALEGRE,2014,1,False
+106,Cabril+Cavalos+Chãos,2014-10-29,MONTALEGRE,2014,0,False
+107,Cabril+Cavalos+Chãos,2014-12-30,MONTALEGRE,2014,0,False
+108,Cabril+Cavalos+Chãos,2015-02-25,MONTALEGRE,2015,0,False
+109,Cabril+Cavalos+Chãos,2015-04-29,MONTALEGRE,2015,0,False
+110,Cabril+Cavalos+Chãos,2015-06-25,MONTALEGRE,2015,0,False
+111,Cabril+Cavalos+Chãos,2015-08-26,MONTALEGRE,2015,0,False
+112,Cabril+Cavalos+Chãos,2015-10-28,MONTALEGRE,2015,0,False
+113,Cabril+Cavalos+Chãos,2015-12-23,MONTALEGRE,2015,0,False
+114,Cabril+Cavalos+Chãos,2016-02-24,MONTALEGRE,2016,0,False
+115,Cabril+Cavalos+Chãos,2016-04-20,MONTALEGRE,2016,0,False
+116,Cabril+Cavalos+Chãos,2016-06-22,MONTALEGRE,2016,0,False
+117,Cabril+Cavalos+Chãos,2016-08-24,MONTALEGRE,2016,0,False
+118,Cabril+Cavalos+Chãos,2016-10-26,MONTALEGRE,2016,0,False
+119,Cabril+Cavalos+Chãos,2016-12-21,MONTALEGRE,2016,0,False
+120,Cabril+Cavalos+Chãos,2017-02-22,MONTALEGRE,2017,0,False
+121,Cabril+Cavalos+Chãos,2017-05-03,MONTALEGRE,2017,0,False
+122,Cabril+Cavalos+Chãos,2017-06-28,MONTALEGRE,2017,0,False
+123,Cabril+Cavalos+Chãos,2017-08-23,MONTALEGRE,2017,0,False
+124,Cabril+Cavalos+Chãos,2017-10-25,MONTALEGRE,2017,0,False
+125,Cabril+Cavalos+Chãos,2017-12-27,MONTALEGRE,2017,0,False
+126,Cabril+Cavalos+Chãos,2018-02-21,MONTALEGRE,2018,0,False
+127,Cabril+Cavalos+Chãos,2018-04-18,MONTALEGRE,2018,0,False
+128,Cabril+Cavalos+Chãos,2018-06-20,MONTALEGRE,2018,0,False
+129,Cabril+Cavalos+Chãos,2018-08-29,MONTALEGRE,2018,0,False
+130,Cabril+Cavalos+Chãos,2018-10-24,MONTALEGRE,2018,0,False
+131,Cabril+Cavalos+Chãos,2018-12-19,MONTALEGRE,2018,0,False
+132,Cabril+Cavalos+Chãos,2019-02-27,MONTALEGRE,2019,0,False
+133,Cabril+Cavalos+Chãos,2019-05-02,MONTALEGRE,2019,0,False
+134,Cabril+Cavalos+Chãos,2019-06-26,MONTALEGRE,2019,0,False
+135,Cabril+Cavalos+Chãos,2019-08-21,MONTALEGRE,2019,0,False
+136,Cabril+Cavalos+Chãos,2019-10-23,MONTALEGRE,2019,0,False
+137,Cabril+Cavalos+Chãos,2019-12-18,MONTALEGRE,2019,0,False
+138,Cabril+Cavalos+Chãos,2020-02-26,MONTALEGRE,2020,0,False
+139,Cabril+Cavalos+Chãos,2020-04-29,MONTALEGRE,2020,0,False
+140,Cabril+Cavalos+Chãos,2020-06-25,MONTALEGRE,2020,0,False
+141,Cabril+Cavalos+Chãos,2020-08-26,MONTALEGRE,2020,0,False
+142,Cabril+Cavalos+Chãos,2020-10-28,MONTALEGRE,2020,0,False
+143,Cabril+Cavalos+Chãos,2020-12-22,MONTALEGRE,2020,0,False
+144,Cabril+Cavalos+Chãos,2021-02-24,MONTALEGRE,2021,0,False
+145,Cabril+Cavalos+Chãos,2021-04-28,MONTALEGRE,2021,0,False
+146,Cabril+Cavalos+Chãos,2021-06-23,MONTALEGRE,2021,0,False
+147,Cabril+Cavalos+Chãos,2021-08-18,MONTALEGRE,2021,0,False
+148,Cabril+Cavalos+Chãos,2021-10-20,MONTALEGRE,2021,0,False
+149,Cabril+Cavalos+Chãos,2021-12-15,MONTALEGRE,2021,0,False
+150,Cabril+Cavalos+Chãos,2022-03-23,MONTALEGRE,2022,0,False
+151,Cabril+Cavalos+Chãos,2022-04-27,MONTALEGRE,2022,0,False
+152,Cabril+Cavalos+Chãos,2022-06-22,MONTALEGRE,2022,0,False
+153,Cabril+Cavalos+Chãos,2022-09-29,MONTALEGRE,2022,0,False
+154,Cabril+Cavalos+Chãos,2022-10-26,MONTALEGRE,2022,0,False
+155,Cabril+Cavalos+Chãos,2022-12-28,MONTALEGRE,2022,0,False
+156,Cabril+Cavalos+Chãos,2023-04-24,MONTALEGRE,2023,0,False
+157,Cabril+Cavalos+Chãos,2023-04-26,MONTALEGRE,2023,0,False
+158,Cabril+Cavalos+Chãos,2023-06-28,MONTALEGRE,2023,0,False
+159,Cabril+Cavalos+Chãos,2023-08-23,MONTALEGRE,2023,0,False
+160,Cabril+Cavalos+Chãos,2023-10-25,MONTALEGRE,2023,0,False
+161,Cabril+Cavalos+Chãos,2023-12-27,MONTALEGRE,2023,0,False
+162,Cabril+Cavalos+Chãos,2024-02-28,MONTALEGRE,2024,0,False
+163,Cabril+Cavalos+Chãos,2024-04-24,MONTALEGRE,2024,0,False
+164,Cabril+Cavalos+Chãos,2024-06-26,MONTALEGRE,2024,0,False
+165,Cabril+Cavalos+Chãos,2024-08-28,MONTALEGRE,2024,0,False
+166,Cabril+Cavalos+Chãos,2024-10-31,MONTALEGRE,2024,0,False
+167,Cabril+Cavalos+Chãos,2024-12-30,MONTALEGRE,2024,0,False
+168,Castelões - Vale da Castanheira/Vale da Ortiga,2024-01-30,CHAVES,2024,0,True
+169,Chaves,2018-06-12,CHAVES,2018,1,True
+170,Chaves,2018-06-21,CHAVES,2018,0,True
+171,Chaves,2018-07-05,CHAVES,2018,0,True
+172,Chaves,2019-05-21,CHAVES,2019,0,True
+173,Chaves,2019-11-12,CHAVES,2019,0,True
+174,Chaves,2019-11-19,CHAVES,2019,0,True
+175,Chaves,2019-12-03,CHAVES,2019,0,True
+176,Chaves,2020-08-07,CHAVES,2020,0,True
+177,Chaves,2021-02-18,CHAVES,2021,1,True
+178,Chaves,2025-01-13,CHAVES,2025,0,True
+179,Selhariz - Vale da Touça/Capela,2020-04-16,CHAVES,2020,0,True
+180,Selhariz - Vale da Touça/Capela,2025-05-29,CHAVES,2025,1,True
+181,Selhariz - Vale da Touça/Capela,2025-06-11,CHAVES,2025,1,True
+182,Sistema Novo do Couto,2020-09-10,CHAVES,2020,1,True
+183,Sistema Novo do Couto,2021-11-30,CHAVES,2021,0,True
+184,Sistema Novo do Couto,2024-01-30,CHAVES,2024,0,True
+185,Sistema Principal da Agrela,2024-05-09,CHAVES,2024,0,True
+186,Sistema Secundário da Agrela,2024-01-30,CHAVES,2024,0,True
+187,Sistema da Cela,2025-07-14,CHAVES,2025,1,True
+188,Sistema das Assureiras do Meio,2024-02-07,CHAVES,2024,0,True
+189,Sistema de Abastecimento de Escariz,2023-12-12,CHAVES,2023,1,True
+190,Sistema de Abastecimento de Escariz,2025-03-25,CHAVES,2025,1,True
+191,Sistema de Abastecimento de Escariz,2025-04-24,CHAVES,2025,1,True
+192,Sistema de Abastecimento de Escariz,2025-05-23,CHAVES,2025,1,True
+193,Sistema de Agostém,2015-04-02,CHAVES,2015,1,True
+194,Sistema de Agostém,2015-04-14,CHAVES,2015,1,True
+195,Sistema de Agostém,2020-04-16,CHAVES,2020,0,True
+196,Sistema de Almorfe,2017-07-24,CHAVES,2017,1,True
+197,Sistema de Aveleda,2024-01-18,CHAVES,2024,0,True
+198,Sistema de Aveleda,2024-02-09,CHAVES,2024,0,True
+199,Sistema de Aveleda,2024-02-14,CHAVES,2024,0,True
+200,Sistema de Bobadela - Cruzeiro,2024-02-09,CHAVES,2024,0,True
+201,Sistema de Bobadela - Lama Touça,2024-01-25,CHAVES,2024,0,True
+202,Sistema de Bobadela - Lama Touça,2024-02-09,CHAVES,2024,0,True
+203,Sistema de Bobadela - Lama Touça,2024-02-14,CHAVES,2024,0,True
+204,Sistema de Bóbeda Campo de Futebol,2020-04-16,CHAVES,2020,0,True
+205,Sistema de Bóbeda Campo de Futebol,2025-01-17,CHAVES,2025,0,True
+206,Sistema de Bóbeda Campo de Futebol,2025-01-22,CHAVES,2025,0,True
+207,Sistema de Bóbeda Campo de Futebol,2025-08-07,CHAVES,2025,1,True
+208,Sistema de Bóbeda Campo de Futebol,2025-08-20,CHAVES,2025,1,True
+209,Sistema de Bóbeda Da Salgada,2020-04-16,CHAVES,2020,0,True
+210,Sistema de Calvão,2024-02-21,CHAVES,2024,0,True
+211,Sistema de Calvão - Principal,2024-01-30,CHAVES,2024,0,True
+212,Sistema de Carvela,2018-06-14,CHAVES,2018,1,True
+213,Sistema de Carvela,2024-02-19,CHAVES,2024,0,True
+214,Sistema de Cimo de Vila da Castanheira,2025-06-26,CHAVES,2025,1,True
+215,Sistema de Cimo de Vila da Castanheira,2025-07-10,CHAVES,2025,1,True
+216,Sistema de Dadim,2024-01-23,CHAVES,2024,0,True
+217,Sistema de Escariz,2017-01-05,CHAVES,2017,1,True
+218,Sistema de Escariz,2017-07-24,CHAVES,2017,1,True
+219,Sistema de Fernandinho,2017-10-19,CHAVES,2017,1,True
+220,Sistema de Fornelos,2025-09-18,CHAVES,2025,1,True
+221,Sistema de Fornelos,2025-09-23,CHAVES,2025,1,True
+222,Sistema de Fornos,2015-04-02,CHAVES,2015,1,True
+223,Sistema de Fornos,2024-01-31,CHAVES,2024,0,True
+224,Sistema de Fornos,2024-10-24,CHAVES,2024,0,True
+225,Sistema de France,2008-02-07,CHAVES,2008,0,False
+226,Sistema de France,2008-04-10,CHAVES,2008,0,False
+227,Sistema de France,2008-06-05,CHAVES,2008,0,False
+228,Sistema de France,2008-08-07,CHAVES,2008,0,False
+229,Sistema de France,2008-10-09,CHAVES,2008,0,False
+230,Sistema de France,2008-12-04,CHAVES,2008,0,False
+231,Sistema de France,2009-01-19,CHAVES,2009,0,False
+232,Sistema de France,2009-03-12,CHAVES,2009,1,False
+233,Sistema de France,2009-05-07,CHAVES,2009,0,False
+234,Sistema de France,2009-07-06,CHAVES,2009,0,False
+235,Sistema de France,2009-09-03,CHAVES,2009,0,False
+236,Sistema de France,2009-11-05,CHAVES,2009,0,False
+237,Sistema de France,2010-02-11,CHAVES,2010,0,False
+238,Sistema de France,2010-04-08,CHAVES,2010,0,False
+239,Sistema de France,2010-06-08,CHAVES,2010,0,False
+240,Sistema de France,2010-08-06,CHAVES,2010,0,False
+241,Sistema de France,2010-10-11,CHAVES,2010,0,False
+242,Sistema de France,2010-12-09,CHAVES,2010,0,False
+243,Sistema de France,2011-02-15,CHAVES,2011,0,False
+244,Sistema de France,2011-04-13,CHAVES,2011,0,False
+245,Sistema de France,2011-06-15,CHAVES,2011,0,False
+246,Sistema de France,2011-10-25,CHAVES,2011,0,False
+247,Sistema de France,2012-04-26,CHAVES,2012,0,False
+248,Sistema de France,2012-06-28,CHAVES,2012,0,False
+249,Sistema de France,2012-08-23,CHAVES,2012,0,False
+250,Sistema de France,2012-12-20,CHAVES,2012,0,False
+251,Sistema de France,2013-02-21,CHAVES,2013,0,False
+252,Sistema de France,2013-04-18,CHAVES,2013,0,False
+253,Sistema de France,2013-08-13,CHAVES,2013,0,False
+254,Sistema de France,2013-10-10,CHAVES,2013,0,False
+255,Sistema de France/ Moreiras,2014-01-23,CHAVES,2014,0,False
+256,Sistema de France/ Moreiras,2014-03-18,CHAVES,2014,0,False
+257,Sistema de France/ Moreiras,2014-05-20,CHAVES,2014,0,False
+258,Sistema de France/ Moreiras,2014-07-15,CHAVES,2014,0,False
+259,Sistema de France/ Moreiras,2014-09-25,CHAVES,2014,0,False
+260,Sistema de France/ Moreiras,2014-11-18,CHAVES,2014,0,False
+261,Sistema de France/ Moreiras,2015-01-27,CHAVES,2015,0,False
+262,Sistema de France/ Moreiras,2015-03-24,CHAVES,2015,0,False
+263,Sistema de France/ Moreiras,2015-05-26,CHAVES,2015,0,False
+264,Sistema de France/ Moreiras,2015-07-21,CHAVES,2015,1,False
+265,Sistema de France/ Moreiras,2015-09-15,CHAVES,2015,1,False
+266,Sistema de France/ Moreiras,2015-11-17,CHAVES,2015,0,False
+267,Sistema de France/ Moreiras,2016-02-18,CHAVES,2016,0,False
+268,Sistema de France/ Moreiras,2016-04-21,CHAVES,2016,0,False
+269,Sistema de France/ Moreiras,2016-06-16,CHAVES,2016,0,False
+270,Sistema de France/ Moreiras,2016-08-26,CHAVES,2016,0,False
+271,Sistema de France/ Moreiras,2016-10-20,CHAVES,2016,0,False
+272,Sistema de France/ Moreiras,2016-12-15,CHAVES,2016,0,False
+273,Sistema de France/ Moreiras,2017-01-12,CHAVES,2017,0,False
+274,Sistema de France/ Moreiras,2017-03-07,CHAVES,2017,0,False
+275,Sistema de France/ Moreiras,2017-05-02,CHAVES,2017,0,False
+276,Sistema de France/ Moreiras,2017-07-11,CHAVES,2017,0,False
+277,Sistema de France/ Moreiras,2017-09-19,CHAVES,2017,0,False
+278,Sistema de France/ Moreiras,2017-11-09,CHAVES,2017,0,False
+279,Sistema de France/ Moreiras,2018-02-08,CHAVES,2018,0,False
+280,Sistema de France/ Moreiras,2018-04-03,CHAVES,2018,0,False
+281,Sistema de France/ Moreiras,2018-06-01,CHAVES,2018,0,False
+282,Sistema de France/ Moreiras,2018-08-07,CHAVES,2018,0,False
+283,Sistema de France/ Moreiras,2018-10-09,CHAVES,2018,0,False
+284,Sistema de France/ Moreiras,2018-12-11,CHAVES,2018,0,False
+285,Sistema de France/ Moreiras,2019-01-17,CHAVES,2019,0,False
+286,Sistema de France/ Moreiras,2019-03-14,CHAVES,2019,0,False
+287,Sistema de France/ Moreiras,2019-05-16,CHAVES,2019,0,False
+288,Sistema de France/ Moreiras,2019-07-11,CHAVES,2019,0,False
+289,Sistema de France/ Moreiras,2019-09-12,CHAVES,2019,0,False
+290,Sistema de France/ Moreiras,2019-11-14,CHAVES,2019,0,False
+291,Sistema de France/ Moreiras,2020-02-28,CHAVES,2020,0,False
+292,Sistema de France/ Moreiras,2020-04-30,CHAVES,2020,0,False
+293,Sistema de France/ Moreiras,2020-06-26,CHAVES,2020,0,False
+294,Sistema de France/ Moreiras,2020-08-28,CHAVES,2020,0,False
+295,Sistema de France/ Moreiras,2020-10-29,CHAVES,2020,0,False
+296,Sistema de France/ Moreiras,2020-12-22,CHAVES,2020,0,False
+297,Sistema de France/ Moreiras,2021-01-21,CHAVES,2021,0,False
+298,Sistema de France/ Moreiras,2021-03-23,CHAVES,2021,0,False
+299,Sistema de France/ Moreiras,2021-05-21,CHAVES,2021,0,False
+300,Sistema de France/ Moreiras,2021-07-22,CHAVES,2021,0,False
+301,Sistema de France/ Moreiras,2021-09-21,CHAVES,2021,0,False
+302,Sistema de France/ Moreiras,2021-11-30,CHAVES,2021,0,False
+303,Sistema de France/ Moreiras,2022-01-06,CHAVES,2022,0,False
+304,Sistema de France/ Moreiras,2022-03-03,CHAVES,2022,0,False
+305,Sistema de France/ Moreiras,2022-05-05,CHAVES,2022,0,False
+306,Sistema de France/ Moreiras,2022-07-07,CHAVES,2022,0,False
+307,Sistema de France/ Moreiras,2022-09-01,CHAVES,2022,0,False
+308,Sistema de France/ Moreiras,2022-11-03,CHAVES,2022,0,False
+309,Sistema de France/ Moreiras,2023-02-02,CHAVES,2023,0,False
+310,Sistema de France/ Moreiras,2023-04-06,CHAVES,2023,0,False
+311,Sistema de France/ Moreiras,2023-06-01,CHAVES,2023,0,False
+312,Sistema de France/ Moreiras,2023-08-03,CHAVES,2023,0,False
+313,Sistema de France/ Moreiras,2023-10-03,CHAVES,2023,0,False
+314,Sistema de France/ Moreiras,2023-12-05,CHAVES,2023,0,False
+315,Sistema de France/ Moreiras,2024-02-08,CHAVES,2024,0,False
+316,Sistema de France/ Moreiras,2024-04-11,CHAVES,2024,0,False
+317,Sistema de France/ Moreiras,2024-06-12,CHAVES,2024,1,False
+318,Sistema de France/ Moreiras,2024-08-08,CHAVES,2024,0,False
+319,Sistema de France/ Moreiras,2024-10-10,CHAVES,2024,0,False
+320,Sistema de France/ Moreiras,2024-12-12,CHAVES,2024,0,False
+321,Sistema de Izei,2017-05-11,CHAVES,2017,1,True
+322,Sistema de Izei,2017-05-18,CHAVES,2017,1,True
+323,Sistema de Izei,2018-02-22,CHAVES,2018,1,True
+324,Sistema de Izei 1,2017-01-05,CHAVES,2017,1,True
+325,Sistema de Izei 1,2017-05-11,CHAVES,2017,1,True
+326,Sistema de Izei 1,2017-07-24,CHAVES,2017,1,True
+327,Sistema de Limãos,2022-11-03,CHAVES,2022,0,True
+328,Sistema de Loivos,2020-06-18,CHAVES,2020,1,True
+329,Sistema de Maços,2024-11-27,CHAVES,2024,0,True
+330,Sistema de Maços,2025-02-07,CHAVES,2025,0,True
+331,Sistema de Maços,2025-03-20,CHAVES,2025,0,True
+332,Sistema de Moreiras,2008-02-07,CHAVES,2008,0,False
+333,Sistema de Moreiras,2008-04-10,CHAVES,2008,0,False
+334,Sistema de Moreiras,2008-06-05,CHAVES,2008,0,False
+335,Sistema de Moreiras,2008-08-07,CHAVES,2008,0,False
+336,Sistema de Moreiras,2008-10-09,CHAVES,2008,0,False
+337,Sistema de Moreiras,2008-12-04,CHAVES,2008,0,False
+338,Sistema de Moreiras,2009-01-19,CHAVES,2009,0,False
+339,Sistema de Moreiras,2009-03-12,CHAVES,2009,0,False
+340,Sistema de Moreiras,2009-05-07,CHAVES,2009,0,False
+341,Sistema de Moreiras,2009-07-06,CHAVES,2009,0,False
+342,Sistema de Moreiras,2009-09-03,CHAVES,2009,0,False
+343,Sistema de Moreiras,2009-11-05,CHAVES,2009,0,False
+344,Sistema de Moreiras,2010-02-11,CHAVES,2010,0,False
+345,Sistema de Moreiras,2010-04-08,CHAVES,2010,0,False
+346,Sistema de Moreiras,2010-06-08,CHAVES,2010,0,False
+347,Sistema de Moreiras,2010-08-06,CHAVES,2010,0,False
+348,Sistema de Moreiras,2010-10-11,CHAVES,2010,0,False
+349,Sistema de Moreiras,2010-12-09,CHAVES,2010,0,False
+350,Sistema de Moreiras,2011-08-17,CHAVES,2011,0,False
+351,Sistema de Moreiras,2011-12-06,CHAVES,2011,0,False
+352,Sistema de Moreiras,2012-02-23,CHAVES,2012,0,False
+353,Sistema de Moreiras,2012-10-25,CHAVES,2012,0,False
+354,Sistema de Moreiras,2013-06-18,CHAVES,2013,0,False
+355,Sistema de Moreiras,2013-12-12,CHAVES,2013,0,False
+356,Sistema de Nantes,2024-02-01,CHAVES,2024,0,True
+357,Sistema de Nantes,2024-02-09,CHAVES,2024,0,True
+358,Sistema de Noval,2024-01-30,CHAVES,2024,0,True
+359,Sistema de Oucidres,2024-01-12,CHAVES,2024,1,True
+360,Sistema de Oucidres,2024-01-25,CHAVES,2024,0,True
+361,Sistema de Oucidres,2024-02-23,CHAVES,2024,0,True
+362,Sistema de Oura,2020-04-16,CHAVES,2020,0,True
+363,Sistema de Paradela de Monforte,2024-01-23,CHAVES,2024,0,True
+364,Sistema de Paradela de Monforte,2024-02-07,CHAVES,2024,0,True
+365,Sistema de Paradela de Monforte,2025-05-30,CHAVES,2025,1,True
+366,Sistema de Peto de Lagarelhos,2022-11-17,CHAVES,2022,0,True
+367,Sistema de Polide,2025-07-10,CHAVES,2025,1,True
+368,Sistema de Polide,2025-07-24,CHAVES,2025,0,True
+369,Sistema de Póvoa de Agrações,2018-11-20,CHAVES,2018,1,True
+370,Sistema de Póvoa de Agrações,2022-12-23,CHAVES,2022,0,True
+371,Sistema de Rebordondo,2025-11-13,CHAVES,2025,1,True
+372,Sistema de Redondelo/Casas Novas,2024-01-31,CHAVES,2024,0,True
+373,Sistema de Redondelo/Casas Novas,2024-07-24,CHAVES,2024,0,True
+374,Sistema de Roriz,2025-07-10,CHAVES,2025,1,True
+375,Sistema de Roriz,2025-07-24,CHAVES,2025,1,True
+376,Sistema de Roriz,2025-07-30,CHAVES,2025,1,True
+377,Sistema de Sanfins/Mosteiro,2015-05-21,CHAVES,2015,1,True
+378,Sistema de Santa Cruz,2017-07-27,CHAVES,2017,1,True
+379,Sistema de Santa Ovaia,2025-08-07,CHAVES,2025,1,True
+380,Sistema de Santa Ovaia,2025-08-18,CHAVES,2025,1,True
+381,Sistema de Santa Ovaia,2025-08-26,CHAVES,2025,1,True
+382,Sistema de Santa Ovaia,2025-09-09,CHAVES,2025,1,True
+383,Sistema de Santa Ovaia,2025-09-18,CHAVES,2025,1,True
+384,Sistema de Seara Velha,2008-01-17,CHAVES,2008,0,False
+385,Sistema de Seara Velha,2008-03-17,CHAVES,2008,0,False
+386,Sistema de Seara Velha,2008-05-19,CHAVES,2008,0,False
+387,Sistema de Seara Velha,2008-07-17,CHAVES,2008,0,False
+388,Sistema de Seara Velha,2008-09-15,CHAVES,2008,0,False
+389,Sistema de Seara Velha,2008-11-17,CHAVES,2008,0,False
+390,Sistema de Seara Velha,2009-01-20,CHAVES,2009,0,False
+391,Sistema de Seara Velha,2009-03-20,CHAVES,2009,0,False
+392,Sistema de Seara Velha,2009-05-19,CHAVES,2009,0,False
+393,Sistema de Seara Velha,2009-07-17,CHAVES,2009,0,False
+394,Sistema de Seara Velha,2009-09-18,CHAVES,2009,0,False
+395,Sistema de Seara Velha,2009-11-17,CHAVES,2009,0,False
+396,Sistema de Seara Velha,2010-02-18,CHAVES,2010,0,False
+397,Sistema de Seara Velha,2010-04-15,CHAVES,2010,0,False
+398,Sistema de Seara Velha,2010-06-21,CHAVES,2010,0,False
+399,Sistema de Seara Velha,2010-08-16,CHAVES,2010,0,False
+400,Sistema de Seara Velha,2010-10-21,CHAVES,2010,1,False
+401,Sistema de Seara Velha,2010-12-13,CHAVES,2010,0,False
+402,Sistema de Seara Velha,2011-01-24,CHAVES,2011,0,False
+403,Sistema de Seara Velha,2011-03-21,CHAVES,2011,0,False
+404,Sistema de Seara Velha,2011-05-23,CHAVES,2011,0,False
+405,Sistema de Seara Velha,2011-07-25,CHAVES,2011,1,False
+406,Sistema de Seara Velha,2011-09-19,CHAVES,2011,0,False
+407,Sistema de Seara Velha,2011-11-21,CHAVES,2011,0,False
+408,Sistema de Seara Velha,2012-02-13,CHAVES,2012,0,False
+409,Sistema de Seara Velha,2012-04-17,CHAVES,2012,0,False
+410,Sistema de Seara Velha,2012-06-19,CHAVES,2012,0,False
+411,Sistema de Seara Velha,2012-08-14,CHAVES,2012,0,False
+412,Sistema de Seara Velha,2012-10-16,CHAVES,2012,0,False
+413,Sistema de Seara Velha,2012-12-18,CHAVES,2012,0,False
+414,Sistema de Seara Velha,2013-01-22,CHAVES,2013,0,False
+415,Sistema de Seara Velha,2013-03-19,CHAVES,2013,0,False
+416,Sistema de Seara Velha,2013-05-21,CHAVES,2013,0,False
+417,Sistema de Seara Velha,2013-07-23,CHAVES,2013,0,False
+418,Sistema de Seara Velha,2013-09-17,CHAVES,2013,0,False
+419,Sistema de Seara Velha,2013-11-19,CHAVES,2013,0,False
+420,Sistema de Seara Velha,2014-02-04,CHAVES,2014,0,False
+421,Sistema de Seara Velha,2014-04-01,CHAVES,2014,0,False
+422,Sistema de Seara Velha,2014-06-03,CHAVES,2014,0,False
+423,Sistema de Seara Velha,2014-08-05,CHAVES,2014,0,False
+424,Sistema de Seara Velha,2014-10-07,CHAVES,2014,0,False
+425,Sistema de Seara Velha,2014-12-02,CHAVES,2014,0,False
+426,Sistema de Seara Velha,2015-02-10,CHAVES,2015,0,False
+427,Sistema de Seara Velha,2015-04-14,CHAVES,2015,0,False
+428,Sistema de Seara Velha,2015-06-09,CHAVES,2015,0,False
+429,Sistema de Seara Velha,2015-08-11,CHAVES,2015,0,False
+430,Sistema de Seara Velha,2015-10-13,CHAVES,2015,0,False
+431,Sistema de Seara Velha,2015-12-09,CHAVES,2015,0,False
+432,Sistema de Seara Velha,2016-02-11,CHAVES,2016,0,False
+433,Sistema de Seara Velha,2016-04-14,CHAVES,2016,0,False
+434,Sistema de Seara Velha,2016-06-09,CHAVES,2016,0,False
+435,Sistema de Seara Velha,2016-08-11,CHAVES,2016,0,False
+436,Sistema de Seara Velha,2016-10-13,CHAVES,2016,0,False
+437,Sistema de Seara Velha,2016-12-09,CHAVES,2016,0,False
+438,Sistema de Seara Velha,2017-01-19,CHAVES,2017,0,False
+439,Sistema de Seara Velha,2017-03-02,CHAVES,2017,0,False
+440,Sistema de Seara Velha,2017-05-04,CHAVES,2017,0,False
+441,Sistema de Seara Velha,2017-07-06,CHAVES,2017,0,False
+442,Sistema de Seara Velha,2017-09-14,CHAVES,2017,0,False
+443,Sistema de Seara Velha,2017-11-07,CHAVES,2017,0,False
+444,Sistema de Seara Velha,2018-02-20,CHAVES,2018,0,False
+445,Sistema de Seara Velha,2018-04-17,CHAVES,2018,0,False
+446,Sistema de Seara Velha,2018-06-14,CHAVES,2018,0,False
+447,Sistema de Seara Velha,2018-08-16,CHAVES,2018,0,False
+448,Sistema de Seara Velha,2018-10-18,CHAVES,2018,0,False
+449,Sistema de Seara Velha,2018-12-20,CHAVES,2018,0,False
+450,Sistema de Seara Velha,2019-01-24,CHAVES,2019,0,False
+451,Sistema de Seara Velha,2019-03-21,CHAVES,2019,0,False
+452,Sistema de Seara Velha,2019-05-23,CHAVES,2019,0,False
+453,Sistema de Seara Velha,2019-07-18,CHAVES,2019,0,False
+454,Sistema de Seara Velha,2019-09-19,CHAVES,2019,0,False
+455,Sistema de Seara Velha,2019-11-21,CHAVES,2019,0,False
+456,Sistema de Seara Velha,2020-02-14,CHAVES,2020,0,False
+457,Sistema de Seara Velha,2020-04-09,CHAVES,2020,0,False
+458,Sistema de Seara Velha,2020-06-12,CHAVES,2020,0,False
+459,Sistema de Seara Velha,2020-08-14,CHAVES,2020,0,False
+460,Sistema de Seara Velha,2020-10-08,CHAVES,2020,0,False
+461,Sistema de Seara Velha,2020-12-10,CHAVES,2020,0,False
+462,Sistema de Seara Velha,2021-01-07,CHAVES,2021,0,False
+463,Sistema de Seara Velha,2021-03-09,CHAVES,2021,0,False
+464,Sistema de Seara Velha,2021-05-04,CHAVES,2021,0,False
+465,Sistema de Seara Velha,2021-07-02,CHAVES,2021,0,False
+466,Sistema de Seara Velha,2021-09-07,CHAVES,2021,0,False
+467,Sistema de Seara Velha,2021-11-19,CHAVES,2021,1,False
+468,Sistema de Seara Velha,2022-02-17,CHAVES,2022,0,False
+469,Sistema de Seara Velha,2022-04-21,CHAVES,2022,0,False
+470,Sistema de Seara Velha,2022-06-09,CHAVES,2022,0,False
+471,Sistema de Seara Velha,2022-08-18,CHAVES,2022,0,False
+472,Sistema de Seara Velha,2022-10-20,CHAVES,2022,0,False
+473,Sistema de Seara Velha,2022-12-22,CHAVES,2022,0,False
+474,Sistema de Seara Velha,2023-01-13,CHAVES,2023,0,False
+475,Sistema de Seara Velha,2023-03-09,CHAVES,2023,0,False
+476,Sistema de Seara Velha,2023-05-12,CHAVES,2023,0,False
+477,Sistema de Seara Velha,2023-07-14,CHAVES,2023,0,False
+478,Sistema de Seara Velha,2023-09-14,CHAVES,2023,0,False
+479,Sistema de Seara Velha,2023-11-09,CHAVES,2023,0,False
+480,Sistema de Seara Velha,2024-01-11,CHAVES,2024,1,False
+481,Sistema de Seara Velha,2024-01-30,CHAVES,2024,0,True
+482,Sistema de Seara Velha,2024-03-07,CHAVES,2024,0,False
+483,Sistema de Seara Velha,2024-05-14,CHAVES,2024,0,False
+484,Sistema de Seara Velha,2024-07-16,CHAVES,2024,0,False
+485,Sistema de Seara Velha,2024-09-10,CHAVES,2024,1,False
+486,Sistema de Seara Velha,2024-11-07,CHAVES,2024,1,False
+487,Sistema de Segirei,2024-01-18,CHAVES,2024,0,True
+488,Sistema de Sesmil,2020-04-16,CHAVES,2020,0,True
+489,Sistema de Souto Velho,2023-09-08,CHAVES,2023,0,True
+490,Sistema de Souto Velho,2024-01-31,CHAVES,2024,0,True
+491,Sistema de São Julião de Montenegro,2022-11-03,CHAVES,2022,1,True
+492,Sistema de São Julião de Montenegro,2024-06-04,CHAVES,2024,0,True
+493,Sistema de São Julião de Montenegro,2024-07-23,CHAVES,2024,0,True
+494,Sistema de São Julião de Montenegro,2024-10-18,CHAVES,2024,0,True
+495,Sistema de São Julião de Montenegro,2025-07-14,CHAVES,2025,1,True
+496,Sistema de São Lourenço - do Campo de Futebol,2024-10-10,CHAVES,2024,1,True
+497,Sistema de São Lourenço - do Carrasco,2024-10-29,CHAVES,2024,0,True
+498,Sistema de São Lourenço - do Carrasco,2024-11-08,CHAVES,2024,0,True
+499,Sistema de São Lourenço - do Carrasco,2025-07-14,CHAVES,2025,1,True
+500,Sistema de São Pedro de Agostém,2015-04-02,CHAVES,2015,1,True
+501,Sistema de São Pedro de Agostém,2015-04-14,CHAVES,2015,1,True
+502,Sistema de São Pedro de Agostém,2020-04-16,CHAVES,2020,0,True
+503,Sistema de Tresmundes,2025-07-31,CHAVES,2025,0,True
+504,Sistema de Vale do Galo,2025-08-07,CHAVES,2025,1,True
+505,Sistema de Valverde,2020-04-16,CHAVES,2020,0,True
+506,Sistema de Ventuzelos,2019-12-19,CHAVES,2019,0,True
+507,Sistema de Vilar de Iseu,2024-01-25,CHAVES,2024,0,True
+508,Sistema de Vilar de Nantes,2025-08-13,CHAVES,2025,1,True
+509,Sistema de Vilarinho das Paranheiras,2020-04-16,CHAVES,2020,0,True
+510,Sistema de Vilarinho das Paranheiras,2024-01-31,CHAVES,2024,0,True
+511,Sistema de Vilela do Tãmega - Cós Manecas,2024-01-31,CHAVES,2024,0,True
+512,Sistema de Águas Frias,2024-01-25,CHAVES,2024,0,True
+513,Sistema do Cambêdo,2017-05-25,CHAVES,2017,1,True
+514,Sistema do Cambêdo,2022-11-10,CHAVES,2022,0,True
+515,Sistema do Paço em Soutelo,2016-11-24,CHAVES,2016,0,True
+516,Sistema do Pereiro,2025-01-30,CHAVES,2025,0,True
+517,Sistema do Prumal em Soutelo,2015-02-26,CHAVES,2015,1,True
+518,Sistema do Prumal em Soutelo,2015-04-02,CHAVES,2015,0,True
+519,Sistema do Seixal,2025-04-10,CHAVES,2025,1,True
+520,Sistema do Seixal,2025-04-24,CHAVES,2025,0,True
+521,Sistema do Seixal,2025-06-06,CHAVES,2025,0,True

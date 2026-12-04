@@ -1,0 +1,11 @@
+rejim,adim,n_ozellik,kat_ort_ROC_AUC,kat_ort_PR_AUC,kat_ort_F1,kat_ort_Recall,birlesik_ROC_AUC,birlesik_PR_AUC,birlesik_F1,birlesik_Recall,kat_sd_ROC_AUC,kat_sd_PR_AUC
+stratified,"V0 yazar verisi, etiketi ve CV'si",103,0.8827,0.6685,0.5836,0.6537,0.8754,0.6543,0.5882,0.6548,0.0542,0.0778
+stratified,V1 + duzeltilmis etiket,103,0.8803,0.6695,0.6189,0.6949,0.8785,0.6476,0.6162,0.6951,0.0369,0.1036
+stratified,"V2 + bizim protokol (3 tohum, arindirma)",103,0.873,0.6511,0.5985,0.6838,0.8748,0.6347,0.5999,0.6829,0.0541,0.1215
+stratified,V3 + yalniz numune aninda bilinen ozellikler,31,0.8725,0.6452,0.5915,0.6914,0.8738,0.6212,0.5944,0.6911,0.0539,0.1244
+stratified,V4 + laboratuvar gecikmeli bolge bellegi,31,0.8979,0.6886,0.6586,0.7402,0.896,0.6588,0.6593,0.7398,0.0443,0.1188
+grouped,"V0 yazar verisi, etiketi ve CV'si",103,0.8434,0.6136,0.5029,0.736,0.8264,0.5853,0.502,0.7381,0.0695,0.1626
+grouped,V1 + duzeltilmis etiket,103,0.8484,0.5936,0.4624,0.6838,0.8213,0.5434,0.4628,0.6829,0.0329,0.1253
+grouped,"V2 + bizim protokol (3 tohum, arindirma)",103,0.8179,0.5288,0.4626,0.6985,0.7994,0.4572,0.4623,0.6992,0.0595,0.1645
+grouped,V3 + yalniz numune aninda bilinen ozellikler,31,0.8113,0.5065,0.4462,0.6821,0.7928,0.4478,0.4443,0.6829,0.0531,0.1548
+grouped,V4 + laboratuvar gecikmeli bolge bellegi,31,0.8603,0.6129,0.5992,0.7537,0.8529,0.581,0.5972,0.7561,0.0655,0.1622

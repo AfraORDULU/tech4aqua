@@ -111,3 +111,17 @@ Kaynak: https://github.com/baosenguo/Kaggle-MoA-2nd-Place-Solution (commit bda77
 | A + bölge geçmişi | 0.839 / 0.529 | 0.746 / 0.322 |
 
 Sonuç kendi 1D-CNN'imizle (0.686 / 0.276) neredeyse aynı: düşük sonuç uygulama hatası değil.
+
+## Üç aşamalı deney planı (Aralık 2026, danışman önerisi)
+Rapor: `docs/Tech4Aqua_Uc_Asamali_Deney_Raporu.docx`
+
+| Komut | Ne yapar | Çıktı |
+|---|---|---|
+| `python -m experiments.e19_reproduce_authors` | Aşama 1: yazar betiklerinin yeniden üretimi, V0-V4 adım adım karşılaştırma | `results/e19_reproduce_authors/` |
+| `TABPFN_MODEL_PATH=... python -m experiments.e20_feature_ablation` | Aşama 2: 5 grup × 5 model × 3 rejim, eşit ayar bütçesi | `results/e20_feature_ablation/oof/` |
+| `python -m experiments.e20_summarize` | Özet, ZAPE bootstrap GA, artımlı kazanç, modeller arası farklar | `results/e20_feature_ablation/*.csv` |
+| `python -m experiments.e21_repeat_samples` | Numuneler arası gün farkı, tekrar numune etkisi | `results/e21_repeat_samples/` |
+| `python -m experiments.e22_weather_window_cnn` | Aşama 3: 30 günlük günlük hava serisi üzerinde 1D-CNN | `results/e20_feature_ablation/oof/` (W* grupları) |
+| `TABPFN_MODEL_PATH=... python -m experiments.e23_decision_explain` | Kalibrasyon, %5/%10/%20 uyarı bütçesi, SHAP ve permütasyon önemi | `results/e23_decision_explain/` |
+
+Veri sürümü: Mendeley sürüm 2'nin 10 dosyası sürüm 1 ile MD5 olarak aynıdır (`results/e19_reproduce_authors/NOTLAR.md`).
