@@ -1,0 +1,5009 @@
+{
+ "meta": {
+  "baslik": "Tech4Aqua — Son Aşama Teknik Raporu",
+  "alt": "İçme suyunda koliform uygunsuzluğu tahmini: numune alma yanlılığı, bölge belleği ve değerlendirme protokolü",
+  "yazarlar": "Afra Ordulu, Nilüfer Öden",
+  "danisman": "Danışman: Doç. Dr. Muhammet Emin Şahin",
+  "kurum": "İzmir Bakırçay Üniversitesi, Bilgisayar Mühendisliği Bölümü — Bitirme Projesi",
+  "tarih": "Aralık 2026"
+ },
+ "blocks": [
+  {
+   "t": "h1",
+   "x": "Özet"
+  },
+  {
+   "t": "p",
+   "x": "Bu raporda, son değerlendirmede istenen dokuz noktanın tamamı aynı kod tabanı ve aynı veri ile yeniden çalışılmıştır. Veri 522 numune, 72 ZAPE (dağıtım bölgesi) ve 82 uygunsuz (koliform > 0) sonuçtan oluşur. Numunelerin 390'i rutin izleme, 132'si bir sorun sonrası alınan soruşturma numunesidir; uygunsuzluk oranı rutinde %6.4, soruşturmada %43.2'dir. Bu yedi katlık fark, çalışmanın ana araştırma sorusunu belirlemiştir: modeller su kalitesi riskini mi, yoksa numune alma ve soruşturma politikasını mı öğreniyor?"
+  },
+  {
+   "t": "p",
+   "x": "Ana bulgular:"
+  },
+  {
+   "t": "bullets",
+   "x": [
+    "Numune türü tek başına güçlü bir sinyaldir: yalnızca “soruşturma mı?” bilgisi uygunsuzluğu ROC-AUC 0.76 ile ayırır. Örnekleme davranışı özellikleri (geçmiş numune sayısı, sıklık, son numuneden geçen süre) numune türünü ROC-AUC 0.995 ile neredeyse kusursuz tahmin eder. Yani bellekli modeller numune türünü dolaylı olarak “görebilmektedir”.",
+    "Rutin izleme yalnızca 7 bölgede yapılmaktadır; diğer 65 bölgede yalnızca soruşturma numunesi vardır. Bu nedenle bölgenin kimliği ve geçmişi numune türünü neredeyse belirler.",
+    "Rutin numunelerde (asıl erken uyarı senaryosu) hiçbir model yalnız klor eşiğini anlamlı biçimde geçememiştir: yalnız klor PR-AUC 0.27, en iyi bellekli model (LR) 0.34; güven aralıkları geniş ölçüde örtüşür. Yüksek genel başarının büyük kısmı soruşturma numunelerinden gelir.",
+    "Bölge belleği iki gruba ayrıldığında, ağaç modellerinde kazancın çoğu su kalitesi geçmişinden gelir; örnekleme davranışı, kalite geçmişinin üzerine anlamlı bir katkı yapmaz. Lojistik regresyonda iki grup birlikte en iyidir.",
+    "Soğuk başlangıçta (yeni bölgenin geçmişi hiç bilinmiyorsa) bellekli modellerin PR-AUC'si 0.20 civarında düşer ve bellek hiç kullanmayan modelin seviyesine ya da altına iner. Kazanç yalnızca test bölgesinin kendi geçmiş laboratuvar sonuçları bilindiğinde (ılık başlangıç) ortaya çıkar.",
+    "Tekrarlı numuneler 7/14/30 günlük olaylar hâlinde gruplandığında sonuçlar değişmemiştir; tekrar numunelerinden kaynaklı bir şişme görülmemiştir.",
+    "2024 yılında soruşturma numunesi sayısı 42'ye çıkmış ama bunların yalnızca 2'si uygunsuz çıkmıştır; geçmişte “soruşturma ≈ uygunsuz” örüntüsünü öğrenen modeller bu yıl rastgeleden kötü sıralama yapmıştır (ROC-AUC 0.38–0.44). Bu, politika değişikliğinin performansı doğrudan etkilediğini gösterir.",
+    "Ham ağaç modelleri sınıf ağırlığı nedeniyle olasılıkları abartır; Platt veya izotonik kalibrasyon ZAPE-gruplu testte ECE'yi yaklaşık 0.10'dan 0.03–0.04'e indirir. TabPFN ek kalibrasyon gerektirmeden aynı düzeydedir (ECE 0.03); kalibre ağaçlarla Brier farkı anlamlı değildir.",
+    "TabPFN, ZAPE-gruplu protokolde ağaç modelleriyle aynı düzeydedir; ileri zincirde (gelecek yıllar) ise bellekli LR'nin belirgin biçimde gerisinde kalır."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Sonuç olarak: modeller su kalitesi riskini bir ölçüde öğrenmektedir (klor ve bölgenin geçmiş sonuçları gerçek bilgi taşır), ancak raporlanan genel başarının önemli bir kısmı numune alma ve soruşturma politikasının izlerinden gelmektedir. Bu nedenle sistemin rutin izlemede kullanılacak başarısı, tüm veri üzerinden hesaplanan başarıdan belirgin biçimde düşüktür ve bu rapor bunu açıkça ayırarak sunar."
+  },
+  {
+   "t": "h1",
+   "x": "1. Araştırma sorusu ve bu aşamada yapılanlar"
+  },
+  {
+   "t": "p",
+   "x": "Araştırma sorusu: Modeller gerçekten su kalitesindeki uygunsuzluk riskini mi öğreniyor, yoksa numune alma ve soruşturma politikasını da önemli ölçüde öğreniyor mu? Aşağıdaki tablo, istenen her noktanın raporda nerede yanıtlandığını gösterir."
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 1. İstenen analizler ve rapordaki yerleri",
+   "head": [
+    "İstek",
+    "Yapılan",
+    "Bölüm"
+   ],
+   "rows": [
+    [
+     "Numune alma yanlılığı",
+     "Eğitim ve test rutin/soruşturma olarak ayrıldı; tüm veriyle eğitilip rutinde test edilen model ile yalnız rutinle eğitilen model karşılaştırıldı; çapraz testler (rutin→soruşturma, soruşturma→rutin)",
+     "8.1"
+    ],
+    [
+     "Bölge belleğinin ikiye ayrılması",
+     "KALİTE (geçmiş klor, laboratuvar sonuçları, uygunsuzluk oranı) ve DAVRANIŞ (numune sayısı, sıklık, son numuneden geçen süre) grupları ayrı ayrı ve birlikte",
+     "4, 8.2"
+    ],
+    [
+     "Soğuk ve ılık başlangıç",
+     "Aynı model, test bölgesinin geçmişi gizlenerek (soğuk) ve bilinerek (ılık) değerlendirildi; geçmiş uzunluğuna göre kırılım",
+     "5, 8.3"
+    ],
+    [
+     "Tekrarlı numuneler",
+     "7, 14 ve 30 günlük olay gruplaması; aynı olay hiçbir zaman hem eğitimde hem testte değil; gün farkı dağılımı",
+     "7, 8.4"
+    ],
+    [
+     "Yıllık raporlama",
+     "Her yıl için numune türü, pozitif oran, n, eksik veri, klor dağılımı; yıllık performans ve politika ilişkisi",
+     "8.5"
+    ],
+    [
+     "Kalibrasyon ve alarm bütçeleri",
+     "Kalibre edilmiş ağaç modelleri ve TabPFN; %5/10/15/20/30 alarm bütçeleri, rutin ve soruşturma ayrı",
+     "8.6, 8.7"
+    ],
+    [
+     "Tam tablolar",
+     "Tüm model × özellik × doğrulama kombinasyonları; ROC-AUC, PR-AUC, F1, Recall, %95 güven aralıkları, test pozitif oranı; istatistiksel birimler",
+     "7, Ek A, Excel"
+    ],
+    [
+     "Model kapsamı",
+     "Yalnızca LightGBM, XGBoost, TabPFN, lojistik regresyon (LR) ve yalnız klor",
+     "6"
+    ],
+    [
+     "Teknik ayrıntı",
+     "Veri hazırlığı, özellik tanımları, numune anında erişilebilirlik, hiperparametreler, doğrulama, bellek kuruluşu, kod haritası",
+     "2–7, 11"
+    ]
+   ],
+   "w": [
+    3.2,
+    10.3,
+    2.0
+   ],
+   "note": null,
+   "small": false
+  },
+  {
+   "t": "h1",
+   "x": "2. Veri ve veri hazırlığı"
+  },
+  {
+   "t": "p",
+   "x": "Kaynak: Mendeley Data üzerinde yayımlanan Tech4Aqua veri paketi (de Castro Paula vd., 2026; DOI 10.17632/wsdv84866b; sürüm 1 ve sürüm 2 dosyaları MD5 özetiyle birebir aynıdır). Paket, Portekiz'in Chaves, Montalegre ve Boticas belediyelerinde içme suyu dağıtım bölgelerinden (ZAPE) alınan numunelerin laboratuvar sonuçlarını ve numune günü hava bilgisini içerir."
+  },
+  {
+   "t": "p",
+   "x": "Veri hazırlığında izlenen adımlar (kod: src/build_dataset.py, src/data.py):"
+  },
+  {
+   "t": "bullets",
+   "x": [
+    "Ham laboratuvar kayıtları (Base_Revisada_Tech4Aqua.xlsx) koliform sonucunun yanındaki “<” ve “>” işaretleriyle birlikte yeniden okundu. Yazarların özellik tablosunda “<0.1” (tespit sınırı altında, yani bakteri bulunmadı) değeri 0.1'e çevrilip pozitif sayılıyordu; bu düzeltildi ve “<” işaretli sonuçlar 0 kabul edildi.",
+    "Aynı ZAPE ve aynı gün için birden fazla kayıt varsa tek numunede birleştirildi (herhangi biri pozitifse numune pozitif).",
+    "Hedef değişken: y = 1 ⇔ koliform sonucu > 0 (uygunsuz). Koliform sonucu olan 522 numune kullanıldı (82 pozitif, %15.7).",
+    "Numune türü (rutin izleme / soruşturma), laboratuvar ve kaynak dosya bilgisi META_ önekli sütunlara yazıldı. Bu sütunlar hiçbir modele girmez; yalnızca bölme, filtreleme ve raporlama için kullanılır.",
+    "Günlük hava verisi Open-Meteo geçmiş hava arşivinden (Zippenfenig, 2023; ERA5 tabanlı, Hersbach vd., 2020) üç belediye merkezi için alındı (2007-12-01 – 2025-12-31)."
+   ]
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 2. Veri setinin temel özellikleri",
+   "head": [
+    "",
+    "Rutin",
+    "Soruşturma",
+    "Toplam"
+   ],
+   "rows": [
+    [
+     "Numune sayısı",
+     "390",
+     "132",
+     "522"
+    ],
+    [
+     "Uygunsuz numune",
+     "25",
+     "57",
+     "82"
+    ],
+    [
+     "Uygunsuzluk oranı",
+     "%6.4",
+     "%43.2",
+     "%15.7"
+    ],
+    [
+     "Klor eksik",
+     "0",
+     "15",
+     "15"
+    ],
+    [
+     "Belediye",
+     "3 (Chaves, Montalegre, Boticas)",
+     "1 (yalnız Chaves)",
+     "3"
+    ],
+    [
+     "ZAPE sayısı",
+     "7",
+     "66",
+     "72"
+    ],
+    [
+     "Tarih aralığı",
+     "2008–2024",
+     "2015–2025",
+     "2008-01-17 – 2025-11-13"
+    ]
+   ],
+   "w": [
+    4.5,
+    3.8,
+    3.8,
+    3.8
+   ],
+   "note": null,
+   "small": false
+  },
+  {
+   "t": "p",
+   "x": "Veride üç yapısal durum vardır ve bulguların yorumunu doğrudan etkiler: (i) rutin izleme yalnızca 7 bölgede yapılmaktadır (6 bölge yalnız rutin, 1 bölge karma); geri kalan 65 bölgede yalnızca soruşturma numunesi vardır. Yani bu veride bölgenin kimliği neredeyse numune türünü belirler ve “eğitimde görülmemiş yeni bölge” çoğu zaman bir soruşturma bölgesidir. (ii) Tüm soruşturma numuneleri tek bir belediyeden (Chaves) gelir. (iii) 2025 yılında hiç rutin numune yoktur, yalnızca soruşturma numunesi vardır. Bu durumlar numune türünün yer ve zamanla iç içe geçtiğini gösterir."
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 2b. Bölgelerin numune türüne göre dağılımı",
+   "head": [
+    "Bölge türü",
+    "ZAPE sayısı",
+    "Numune",
+    "Soruşturma numunesi",
+    "Uygunsuz"
+   ],
+   "rows": [
+    [
+     "Yalnız rutin",
+     "6",
+     "288",
+     "0",
+     "19"
+    ],
+    [
+     "Karma",
+     "1",
+     "103",
+     "1",
+     "6"
+    ],
+    [
+     "Yalnız soruşturma",
+     "65",
+     "131",
+     "131",
+     "57"
+    ]
+   ],
+   "w": [
+    4.0,
+    2.8,
+    2.8,
+    3.6,
+    2.8
+   ],
+   "note": null,
+   "small": false
+  },
+  {
+   "t": "h1",
+   "x": "3. Numune anında erişilebilen bilgiler"
+  },
+  {
+   "t": "p",
+   "x": "Bir erken uyarı modeli, numune alındığı anda (laboratuvar sonucu gelmeden önce) elde olan bilgiyle çalışmalıdır. Aşağıdaki tablo her bilgi türünün numune anında bilinip bilinmediğini ve modele nasıl girdiğini gösterir."
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 3. Bilgi kaynakları ve numune anında erişilebilirlik",
+   "head": [
+    "Bilgi",
+    "Kaynak",
+    "Numune anında?",
+    "Modelde kullanım"
+   ],
+   "rows": [
+    [
+     "Serbest klor (bakiye dezenfektan)",
+     "Sahada ölçülür",
+     "Evet",
+     "TABAN"
+    ],
+    [
+     "Ay",
+     "Takvim",
+     "Evet",
+     "TABAN"
+    ],
+    [
+     "Önceki günlerin yağış ve sıcaklığı (D−1 ve öncesi)",
+     "Open-Meteo günlük arşiv",
+     "Evet",
+     "TABAN"
+    ],
+    [
+     "Numune günü en yüksek sıcaklık, yağış, nem",
+     "Yazarların tablosu (gün sonu değeri)",
+     "Kısmen (gün bitmeden tam bilinmez)",
+     "TABAN; duyarlılıkta çıkarıldı"
+    ],
+    [
+     "Klor talebi göstergesi (bulanıklık / (klor+0.05))",
+     "Bulanıklık laboratuvar panelinden",
+     "Belirsiz",
+     "TABAN; duyarlılıkta çıkarıldı"
+    ],
+    [
+     "Aynı bölgenin geçmiş laboratuvar sonuçları",
+     "Laboratuvar, en az 2 gün önce alınmış numuneler",
+     "Evet (2 gün gecikmeyle)",
+     "KALİTE"
+    ],
+    [
+     "Aynı bölgenin geçmiş klor değerleri",
+     "Geçmiş numuneler",
+     "Evet",
+     "KALİTE"
+    ],
+    [
+     "Bölgede kaç numune alındığı, ne sıklıkla, en son ne zaman",
+     "Numune kayıtları",
+     "Evet",
+     "DAVRANIŞ"
+    ],
+    [
+     "Numune türü (rutin/soruşturma)",
+     "Numune kaydı",
+     "Evet, ama model girdisi değil",
+     "Yalnız analiz için"
+    ],
+    [
+     "Bu numunenin koliform sonucu ve diğer laboratuvar sonuçları",
+     "Laboratuvar (24–48 saat)",
+     "Hayır",
+     "Yalnız hedef / hiç kullanılmaz"
+    ]
+   ],
+   "w": [
+    5.0,
+    4.2,
+    3.4,
+    3.4
+   ],
+   "note": null,
+   "small": false
+  },
+  {
+   "t": "p",
+   "x": "Numune türü bilinçli olarak modele verilmemiştir: amaç türü değil riski tahmin etmektir. Buna rağmen bölüm 8.8'de gösterildiği gibi bazı özellikler türü dolaylı olarak taşır. Ayrıca belirsiz iki bilgi (numune günü havası ve klor talebi göstergesi) çıkarılarak bir “katı” özellik setiyle duyarlılık analizi yapılmış, sonuçların değişmediği görülmüştür (bölüm 8.8)."
+  },
+  {
+   "t": "h1",
+   "x": "4. Özellik tanımları"
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 4. TABAN özellikleri (17 adet)",
+   "head": [
+    "Özellik",
+    "Tanım"
+   ],
+   "rows": [
+    [
+     "Desinfetante residual",
+     "Serbest klor (mg/L), numune anında sahada ölçülür"
+    ],
+    [
+     "TEMP MÁX, PRECIPITAÇÃO, UMIDADE MÉDIA",
+     "Numune günü en yüksek sıcaklık (°C), yağış (mm), ortalama nem (%) — yazarların tablosundan"
+    ],
+    [
+     "MES",
+     "Ay (1–12)"
+    ],
+    [
+     "PHI_TERMAL_KLOR",
+     "Sıcaklık / (klor + 0.10): sıcakta klorun hızlı tükenmesini temsil eden oran"
+    ],
+    [
+     "DEMANDA_CLORO_PROXY",
+     "Bulanıklık / (klor + 0.05): klor talebi göstergesi (yazarların tablosu)"
+    ],
+    [
+     "FLAG_CLORO_CRITICO",
+     "Klor < 0.2 mg/L ise 1"
+    ],
+    [
+     "FLAG_CLORO_NULO",
+     "Klor = 0 ise 1 (veride hiç 1 yoktur, bilgi taşımaz)"
+    ],
+    [
+     "RAIN_3D, RAIN_7D, RAIN_14D",
+     "Numuneden önceki 3/7/14 günün toplam yağışı (D−1'den geriye)"
+    ],
+    [
+     "WET_DAYS_7D",
+     "Son 7 günde ≥1 mm yağışlı gün sayısı"
+    ],
+    [
+     "DAYS_SINCE_RAIN",
+     "Son yağışlı günden bu yana geçen gün (en fazla 60)"
+    ],
+    [
+     "TMEAN_7D",
+     "Son 7 günün ortalama sıcaklığı"
+    ],
+    [
+     "RAIN_EWMA, TMAX_EWMA",
+     "Günlük yağış ve en yüksek sıcaklığın üstel ağırlıklı ortalaması (α = 0.5), D−1'e kadar"
+    ]
+   ],
+   "w": [
+    5.2,
+    10.8
+   ],
+   "note": null,
+   "small": false
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 5. Bölge belleği: iki grup",
+   "head": [
+    "Grup",
+    "Özellik",
+    "Tanım"
+   ],
+   "rows": [
+    [
+     "KALİTE (su kalitesi geçmişi)",
+     "HIST_POS_RATE",
+     "Bölgenin bilinen geçmiş uygunsuzluk oranı, yumuşatılmış: (pozitif + 0.1) / (n + 1)"
+    ],
+    [
+     "",
+     "HIST_LAST_POS",
+     "Bilinen son numune uygunsuz muydu (0/1)"
+    ],
+    [
+     "",
+     "HIST_DAYS_LAST_POS",
+     "Bilinen son uygunsuz numuneden bu yana geçen gün (hiç yoksa 730)"
+    ],
+    [
+     "",
+     "HIST_CL_MEAN",
+     "Bölgenin geçmiş numunelerinin ortalama klor değeri"
+    ],
+    [
+     "",
+     "HIST_CL_LAST",
+     "Bölgenin bilinen son numunesindeki klor değeri"
+    ],
+    [
+     "DAVRANIŞ (örnekleme davranışı)",
+     "HIST_N",
+     "Bölgede sonucu bilinen geçmiş numune sayısı"
+    ],
+    [
+     "",
+     "HIST_DAYS_LAST",
+     "Bölgedeki bir önceki numuneden bu yana geçen gün (en fazla 730)"
+    ],
+    [
+     "",
+     "SAMP_90D",
+     "Son 90 günde bölgede alınan numune sayısı"
+    ],
+    [
+     "",
+     "SAMP_365D",
+     "Son 365 günde bölgede alınan numune sayısı"
+    ]
+   ],
+   "w": [
+    4.2,
+    3.8,
+    8.0
+   ],
+   "note": null,
+   "small": false
+  },
+  {
+   "t": "note",
+   "x": "Not: Bir bölgede iki numune arasındaki en kısa süre veride 2 gündür; bu nedenle 2 günlük laboratuvar gecikmesi hiçbir geçmiş numuneyi dışarıda bırakmaz ve “önceki numuneden geçen gün” ile HIST_DAYS_LAST aynı değeri verir. Tekrarı önlemek için yalnızca HIST_DAYS_LAST tutulmuştur."
+  },
+  {
+   "t": "p",
+   "x": "Dört özellik seti karşılaştırılmıştır: TABAN, TABAN + KALİTE, TABAN + DAVRANIŞ ve TABAN + KALİTE + DAVRANIŞ (tam bellek)."
+  },
+  {
+   "t": "h1",
+   "x": "5. Bölge belleğinin kuruluşu; soğuk ve ılık başlangıç"
+  },
+  {
+   "t": "p",
+   "x": "Bellek özellikleri her numune için yalnızca aynı ZAPE'de, numune gününden en az 2 gün önce alınmış numunelerden hesaplanır (src/history.py; LAB_DELAY_DAYS = 2). Koliform sonucu laboratuvardan 24–48 saatte geldiği için daha yakın numunelerin sonucu karar anında bilinmez; aynı günün numuneleri hiçbir zaman kullanılmaz. Geçmişi olmayan numunede HIST_N = 0, diğer bellek alanları boştur (modelde eğitim medyanıyla doldurulur; ağaç modelleri boş değeri kendileri işler)."
+  },
+  {
+   "t": "p",
+   "x": "Bellek, eğitim ve testten bağımsız olarak verinin tamamından, yalnızca zaman sırasına göre kurulur. Bu şu anlama gelir: ZAPE-gruplu doğrulamada test bölgesi eğitimde hiç görülmez, ama o bölgenin daha önceki numunelerinin laboratuvar sonuçları (testin içinde yer alsalar bile) bellek özelliği olarak kullanılır. Bu sonuçlar modeli eğitmek için değil, yalnızca o andaki tahmine girdi olarak kullanılır; model yeniden eğitilmez."
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 6. Soğuk ve ılık başlangıç tanımı",
+   "head": [
+    "Senaryo",
+    "Test bölgesi eğitimde?",
+    "Test bölgesinin geçmiş sonuçları",
+    "Uygulama"
+   ],
+   "rows": [
+    [
+     "Ilık başlangıç",
+     "Hayır",
+     "Kullanılır (yalnız ≥2 gün önceki, sonucu bilinen numuneler)",
+     "Bellek normal hesaplanır"
+    ],
+    [
+     "Soğuk başlangıç",
+     "Hayır",
+     "Kullanılmaz (bölge hiç izlenmemiş gibi)",
+     "Aynı eğitilmiş model; test satırlarında HIST_N, SAMP_90D, SAMP_365D = 0, diğer bellek alanları boş"
+    ],
+    [
+     "Bellek hiç yok",
+     "Hayır",
+     "Kullanılmaz",
+     "Bellek özelliği olmadan eğitilmiş TABAN modeli"
+    ]
+   ],
+   "w": [
+    3.0,
+    3.0,
+    5.0,
+    5.0
+   ],
+   "note": null,
+   "small": false
+  },
+  {
+   "t": "p",
+   "x": "Soğuk ve ılık başlangıç aynı eğitilmiş modelle karşılaştırıldığı için aradaki fark yalnızca test bölgesinin geçmişinin bilinmesinden kaynaklanır."
+  },
+  {
+   "t": "h1",
+   "x": "6. Modeller, hiperparametreler ve kalibrasyon"
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 7. Modeller ve aday hiperparametreler",
+   "head": [
+    "Model",
+    "Sabit ayarlar",
+    "Aday ayarlar (iç doğrulamayla seçilir)"
+   ],
+   "rows": [
+    [
+     "Yalnız klor",
+     "p = 1 / (1 + exp((klor − 0.3) / 0.1)); eksik klor eğitim medyanıyla (eğitimde hiç klor yoksa 0.3) doldurulur. Eğitilmez, her katta aynıdır.",
+     "—"
+    ],
+    [
+     "Lojistik regresyon (LR)",
+     "Medyanla doldurma, standartlaştırma, class_weight = balanced, liblinear",
+     "C ∈ {0.01, 0.1, 1, 10}"
+    ],
+    [
+     "LightGBM",
+     "200 ağaç, öğrenme hızı 0.05, max_depth 4, L2 = 1, scale_pos_weight = negatif/pozitif",
+     "num_leaves ∈ {7, 15} × min_child_samples ∈ {15, 30}"
+    ],
+    [
+     "XGBoost",
+     "200 ağaç, öğrenme hızı 0.05, subsample 0.8, colsample 0.8, L2 = 1, scale_pos_weight = negatif/pozitif",
+     "max_depth ∈ {2, 4} × min_child_weight ∈ {1, 5}"
+    ],
+    [
+     "TabPFN v2",
+     "Önceden eğitilmiş tablo modeli (tabpfn 9.2.0, sınıflandırıcı kontrol noktası), CPU",
+     "n_estimators ∈ {2, 4} × softmax_temperature ∈ {0.9, 0.75}"
+    ],
+    [
+     "Kalibre ağaçlar",
+     "LightGBM/XGBoost + Platt (sigmoid) veya izotonik regresyon; kalibratör, eğitim içindeki ZAPE-gruplu iç katların test-dışı tahminleriyle öğrenilir",
+     "Temel modelin aday ayarları"
+    ]
+   ],
+   "w": [
+    3.2,
+    7.3,
+    5.5
+   ],
+   "note": null,
+   "small": false
+  },
+  {
+   "t": "p",
+   "x": "Model kaynakları: LightGBM (Ke vd., 2017), XGBoost (Chen ve Guestrin, 2016), TabPFN (Hollmann vd., 2025); kalibrasyon için Platt yöntemi (Platt, 1999) ve izotonik regresyon (Zadrozny ve Elkan, 2002)."
+  },
+  {
+   "t": "p",
+   "x": "Ayar seçimi: her dış katın eğitim kısmında 3 katlı iç doğrulama yapılır; iç doğrulama dış doğrulamayı taklit eder (ZAPE-gruplu dışta ZAPE-gruplu, ileri zincirde son yıllar, olay gruplamasında olaylar). Dört aday ayardan iç doğrulama PR-AUC'si en yüksek olan seçilir. F1 ve Recall için karar eşiği de iç doğrulama tahminlerinde F1'i en yüksek yapan eşik olarak belirlenir; test verisi eşik seçiminde hiç kullanılmaz."
+  },
+  {
+   "t": "p",
+   "x": "Sınıf ağırlığı: LR'de “balanced”, ağaçlarda scale_pos_weight kullanıldığı için bu modellerin ham olasılıkları gerçek uygunsuzluk oranından yüksektir. Sıralama ölçütleri (ROC-AUC, PR-AUC) bundan etkilenmez; olasılığın kendisinin anlamlı olması için kalibrasyon ayrıca incelenmiştir (8.6)."
+  },
+  {
+   "t": "h1",
+   "x": "7. Doğrulama protokolleri ve istatistiksel birimler"
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 8. Doğrulama protokolleri",
+   "head": [
+    "Protokol",
+    "Nasıl bölünür",
+    "Neyi ölçer"
+   ],
+   "rows": [
+    [
+     "Tabakalı 5 kat",
+     "Numuneler rastgele 5 parçaya, pozitif oranı korunarak",
+     "İyimser üst sınır (aynı bölge eğitimde de testte de olabilir)"
+    ],
+    [
+     "ZAPE-gruplu 5 kat",
+     "Bölgeler 5 parçaya; bir bölge ya eğitimde ya testte. Ayrıca test ile aynı belediye-gününü paylaşan eğitim numuneleri çıkarılır",
+     "Hiç görülmemiş bölgeye genelleme (ana protokol)"
+    ],
+    [
+     "İleri zincir",
+     "Her test yılı (2015–2025) için yalnızca önceki yıllarla eğitim",
+     "Zaman içinde ileriye genelleme, politika değişimine dayanıklılık"
+    ],
+    [
+     "Olay-gruplu 5 kat (7/14/30 gün)",
+     "Aynı bölgede ardışık numuneler arası süre ≤ W gün ise aynı olay; bir olay ya eğitimde ya testte",
+     "Tekrar numunelerinin başarıyı şişirip şişirmediği"
+    ],
+    [
+     "Ay-bloklu 5 kat (duyarlılık)",
+     "Aynı yıl-aydaki tüm numuneler birlikte",
+     "Yakın tarihli kampanyaların hava “parmak izi” ile ezberlenip ezberlenmediği"
+    ]
+   ],
+   "w": [
+    3.6,
+    7.0,
+    5.4
+   ],
+   "note": null,
+   "small": false
+  },
+  {
+   "t": "p",
+   "x": "Tekrarlar: tabakalı, ZAPE-gruplu, olay-gruplu ve ay-bloklu protokoller 3 farklı rastgele tohumla (0, 1, 2) tekrarlanmıştır. Her numune her tohumda bir kez test edilir; raporlanan nokta tahminleri, numune başına üç tohumun ortalama olasılığı üzerinden hesaplanır. İleri zincir deterministik olduğu için tek tohumla çalıştırılmıştır."
+  },
+  {
+   "t": "p",
+   "x": "İstatistiksel birimler:"
+  },
+  {
+   "t": "bullets",
+   "x": [
+    "Gözlem birimi numunedir: ROC-AUC, PR-AUC, F1 ve Recall numune düzeyinde hesaplanır.",
+    "Belirsizlik birimi ZAPE'dir (gruplu yapıdaki verilerde doğrulama için bkz. Roberts vd., 2017; bootstrap: Efron ve Tibshirani, 1993): aynı bölgenin numuneleri birbirinden bağımsız olmadığı için %95 güven aralıkları bölgeler yeniden örneklenerek (ZAPE düzeyinde bootstrap, 1000 tekrar) hesaplanmıştır.",
+    "İki modelin ya da iki özellik setinin farkı, aynı numuneler üzerinde eşleştirilmiş ZAPE bootstrap'ı (2000 tekrar) ile test edilmiştir. Birden çok karşılaştırma için Holm (1979) düzeltmesi uygulanmıştır (bellek testlerinde her protokol × model × ölçüt ailesi içinde; numune türü testlerinde her protokol × ölçüt içinde; soğuk/ılık testlerinde her karşılaştırma × ölçüt içinde).",
+    "Rutin alt kümenin güven aralıkları yalnızca 7 bölgenin yeniden örneklenmesine dayanır; bu nedenle çok geniştir ve dikkatle okunmalıdır.",
+    "Her tabloda test kümesinin numune sayısı ve pozitif oranı verilmiştir. PR-AUC'nin rastgele tahmindeki değeri pozitif orana eşittir (Saito ve Rehmsmeier, 2015); bu nedenle farklı alt kümelerin PR-AUC'leri doğrudan kıyaslanmamalıdır."
+   ]
+  },
+  {
+   "t": "h1",
+   "x": "8. Bulgular"
+  },
+  {
+   "t": "h2",
+   "x": "8.1 Numune alma yanlılığı: rutin ve soruşturma"
+  },
+  {
+   "t": "p",
+   "x": "Test rutin ve soruşturma olarak ayrıldığında tablo değişmektedir (Şekil 1, Tablo 9). Rutin numunelerde pozitif oran yalnızca %6.4'dir (25 uygunsuz). Bu alt kümede yalnız klor PR-AUC 0.27, ROC-AUC 0.85 verir. ZAPE-gruplu protokolde TABAN özellikleriyle tüm veriyle eğitilen ağaç modelleri rutinde yalnız klorun altında kalır (LightGBM 0.16, XGBoost 0.15); yalnız rutinle eğitmek rutin başarısını biraz artırır ama güven aralıkları çok geniştir ve fark anlamlı değildir."
+  },
+  {
+   "t": "p",
+   "x": "Soruşturma numunelerinde ise tüm veriyle eğitilen ağaçlar belirgin biçimde daha iyidir (LightGBM PR-AUC 0.79, rastgele 0.43). Yalnız rutinle eğitilen modeller soruşturma numunelerine taşındığında (çapraz test) başarı anlamlı biçimde düşer (ör. XGBoost PR-AUC farkı -0.22, Holm sonrası anlamlı). Yani soruşturma numunelerini iyi sıralama becerisi, soruşturma numunelerinden öğrenilmektedir."
+  },
+  {
+   "t": "fig",
+   "path": "results/f_son_asama/sekiller/S1_numune_turu.png",
+   "cap": "Şekil 1. Eğitim ve test numune türüne göre PR-AUC (ZAPE-gruplu, TABAN). Kesikli çizgi: rastgele tahminin PR-AUC'si (test pozitif oranı).",
+   "w": 16
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 9a. Numune türü matrisi — ZAPE-gruplu, TABAN",
+   "head": [
+    "Model",
+    "Eğitim",
+    "Rutin test PR-AUC [%95 GA] (n=390, pozitif %6.4)",
+    "Rutin ROC",
+    "Soruşturma test PR-AUC [%95 GA] (n=132, pozitif %43.2)",
+    "Soruşt. ROC"
+   ],
+   "rows": [
+    [
+     "Yalnız klor",
+     "Tüm veri",
+     "0.27 [0.08–0.50]",
+     "0.85",
+     "0.53 [0.39–0.66]",
+     "0.65"
+    ],
+    [
+     "Yalnız klor",
+     "Yalnız rutin",
+     "0.27 [0.06–0.49]",
+     "0.85",
+     "0.52 [0.39–0.67]",
+     "0.65"
+    ],
+    [
+     "Yalnız klor",
+     "Yalnız soruşturma",
+     "0.27 [0.07–0.50]",
+     "0.85",
+     "0.54 [0.41–0.69]",
+     "0.67"
+    ],
+    [
+     "LR",
+     "Tüm veri",
+     "0.27 [0.10–0.45]",
+     "0.74",
+     "0.68 [0.53–0.85]",
+     "0.77"
+    ],
+    [
+     "LR",
+     "Yalnız rutin",
+     "0.35 [0.08–0.56]",
+     "0.83",
+     "0.52 [0.40–0.69]",
+     "0.67"
+    ],
+    [
+     "LR",
+     "Yalnız soruşturma",
+     "0.13 [0.09–0.22]",
+     "0.65",
+     "0.70 [0.54–0.86]",
+     "0.75"
+    ],
+    [
+     "LightGBM",
+     "Tüm veri",
+     "0.16 [0.07–0.35]",
+     "0.76",
+     "0.79 [0.67–0.89]",
+     "0.84"
+    ],
+    [
+     "LightGBM",
+     "Yalnız rutin",
+     "0.24 [0.07–0.45]",
+     "0.81",
+     "0.56 [0.45–0.70]",
+     "0.68"
+    ],
+    [
+     "LightGBM",
+     "Yalnız soruşturma",
+     "0.15 [0.07–0.30]",
+     "0.72",
+     "0.69 [0.56–0.84]",
+     "0.79"
+    ],
+    [
+     "XGBoost",
+     "Tüm veri",
+     "0.15 [0.04–0.36]",
+     "0.73",
+     "0.77 [0.65–0.89]",
+     "0.84"
+    ],
+    [
+     "XGBoost",
+     "Yalnız rutin",
+     "0.22 [0.06–0.42]",
+     "0.77",
+     "0.55 [0.43–0.71]",
+     "0.71"
+    ],
+    [
+     "XGBoost",
+     "Yalnız soruşturma",
+     "0.15 [0.06–0.35]",
+     "0.72",
+     "0.69 [0.54–0.85]",
+     "0.81"
+    ]
+   ],
+   "w": [
+    2.4,
+    2.8,
+    3.6,
+    1.6,
+    3.9,
+    1.7
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 9b. Numune türü matrisi — ZAPE-gruplu, TABAN + KALİTE + DAVRANIŞ",
+   "head": [
+    "Model",
+    "Eğitim",
+    "Rutin test PR-AUC [%95 GA] (n=390, pozitif %6.4)",
+    "Rutin ROC",
+    "Soruşturma test PR-AUC [%95 GA] (n=132, pozitif %43.2)",
+    "Soruşt. ROC"
+   ],
+   "rows": [
+    [
+     "LR",
+     "Tüm veri",
+     "0.34 [0.04–0.54]",
+     "0.76",
+     "0.64 [0.50–0.79]",
+     "0.74"
+    ],
+    [
+     "LR",
+     "Yalnız rutin",
+     "0.42 [0.08–0.64]",
+     "0.80",
+     "0.62 [0.44–0.81]",
+     "0.69"
+    ],
+    [
+     "LR",
+     "Yalnız soruşturma",
+     "0.21 [0.08–0.47]",
+     "0.70",
+     "0.68 [0.53–0.82]",
+     "0.75"
+    ],
+    [
+     "LightGBM",
+     "Tüm veri",
+     "0.26 [0.09–0.40]",
+     "0.75",
+     "0.73 [0.61–0.87]",
+     "0.82"
+    ],
+    [
+     "LightGBM",
+     "Yalnız rutin",
+     "0.19 [0.04–0.42]",
+     "0.71",
+     "0.61 [0.44–0.76]",
+     "0.70"
+    ],
+    [
+     "LightGBM",
+     "Yalnız soruşturma",
+     "0.19 [0.07–0.42]",
+     "0.76",
+     "0.72 [0.60–0.88]",
+     "0.83"
+    ],
+    [
+     "XGBoost",
+     "Tüm veri",
+     "0.26 [0.11–0.42]",
+     "0.74",
+     "0.72 [0.59–0.86]",
+     "0.80"
+    ],
+    [
+     "XGBoost",
+     "Yalnız rutin",
+     "0.24 [0.04–0.51]",
+     "0.72",
+     "0.58 [0.46–0.74]",
+     "0.73"
+    ],
+    [
+     "XGBoost",
+     "Yalnız soruşturma",
+     "0.21 [0.14–0.35]",
+     "0.77",
+     "0.72 [0.59–0.88]",
+     "0.81"
+    ],
+    [
+     "TabPFN",
+     "Tüm veri",
+     "0.34 [0.06–0.53]",
+     "0.80",
+     "0.66 [0.52–0.81]",
+     "0.79"
+    ],
+    [
+     "TabPFN",
+     "Yalnız rutin",
+     "0.31 [0.04–0.58]",
+     "0.78",
+     "0.55 [0.39–0.74]",
+     "0.63"
+    ],
+    [
+     "TabPFN",
+     "Yalnız soruşturma",
+     "0.17 [0.06–0.35]",
+     "0.77",
+     "0.72 [0.58–0.86]",
+     "0.81"
+    ]
+   ],
+   "w": [
+    2.4,
+    2.8,
+    3.6,
+    1.6,
+    3.9,
+    1.7
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 10a. Numune türü matrisi — İleri zincir, TABAN",
+   "head": [
+    "Model",
+    "Eğitim",
+    "Rutin test PR-AUC [%95 GA] (n=240, pozitif %2.9)",
+    "Rutin ROC",
+    "Soruşturma test PR-AUC [%95 GA] (n=132, pozitif %43.2)",
+    "Soruşt. ROC"
+   ],
+   "rows": [
+    [
+     "Yalnız klor",
+     "Tüm veri",
+     "0.11 [0.02–0.33]",
+     "0.84",
+     "0.55 [0.43–0.69]",
+     "0.67"
+    ],
+    [
+     "Yalnız klor",
+     "Yalnız rutin",
+     "0.11 [0.02–0.33]",
+     "0.84",
+     "0.55 [0.42–0.68]",
+     "0.67"
+    ],
+    [
+     "Yalnız klor",
+     "Yalnız soruşturma",
+     "0.14 [0.03–0.37]",
+     "0.89",
+     "0.52 [0.37–0.65]",
+     "0.67"
+    ],
+    [
+     "LR",
+     "Tüm veri",
+     "0.10 [0.04–0.35]",
+     "0.81",
+     "0.50 [0.38–0.66]",
+     "0.61"
+    ],
+    [
+     "LR",
+     "Yalnız rutin",
+     "0.16 [0.04–0.44]",
+     "0.86",
+     "0.49 [0.39–0.66]",
+     "0.66"
+    ],
+    [
+     "LR",
+     "Yalnız soruşturma",
+     "0.10 [0.07–0.18]",
+     "0.68",
+     "0.36 [0.28–0.48]",
+     "0.41"
+    ],
+    [
+     "LightGBM",
+     "Tüm veri",
+     "0.11 [0.05–0.31]",
+     "0.76",
+     "0.49 [0.37–0.62]",
+     "0.56"
+    ],
+    [
+     "LightGBM",
+     "Yalnız rutin",
+     "0.13 [0.04–0.53]",
+     "0.86",
+     "0.54 [0.41–0.70]",
+     "0.65"
+    ],
+    [
+     "LightGBM",
+     "Yalnız soruşturma",
+     "0.22 [0.01–0.30]",
+     "0.59",
+     "0.40 [0.29–0.56]",
+     "0.48"
+    ],
+    [
+     "XGBoost",
+     "Tüm veri",
+     "0.08 [0.03–0.26]",
+     "0.69",
+     "0.50 [0.39–0.62]",
+     "0.57"
+    ],
+    [
+     "XGBoost",
+     "Yalnız rutin",
+     "0.27 [0.05–0.61]",
+     "0.84",
+     "0.56 [0.44–0.70]",
+     "0.70"
+    ],
+    [
+     "XGBoost",
+     "Yalnız soruşturma",
+     "0.39 [0.30–0.50]",
+     "0.81",
+     "0.45 [0.34–0.59]",
+     "0.60"
+    ]
+   ],
+   "w": [
+    2.4,
+    2.8,
+    3.6,
+    1.6,
+    3.9,
+    1.7
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 10b. Numune türü matrisi — İleri zincir, TABAN + KALİTE + DAVRANIŞ",
+   "head": [
+    "Model",
+    "Eğitim",
+    "Rutin test PR-AUC [%95 GA] (n=240, pozitif %2.9)",
+    "Rutin ROC",
+    "Soruşturma test PR-AUC [%95 GA] (n=132, pozitif %43.2)",
+    "Soruşt. ROC"
+   ],
+   "rows": [
+    [
+     "LR",
+     "Tüm veri",
+     "0.06 [0.02–0.37]",
+     "0.54",
+     "0.68 [0.52–0.80]",
+     "0.66"
+    ],
+    [
+     "LR",
+     "Yalnız rutin",
+     "0.04 [0.01–0.25]",
+     "0.50",
+     "0.61 [0.44–0.79]",
+     "0.68"
+    ],
+    [
+     "LR",
+     "Yalnız soruşturma",
+     "0.37 [0.10–0.44]",
+     "0.83",
+     "0.42 [0.32–0.56]",
+     "0.53"
+    ],
+    [
+     "LightGBM",
+     "Tüm veri",
+     "0.07 [0.04–0.22]",
+     "0.63",
+     "0.52 [0.38–0.66]",
+     "0.59"
+    ],
+    [
+     "LightGBM",
+     "Yalnız rutin",
+     "0.06 [0.03–0.18]",
+     "0.60",
+     "0.50 [0.36–0.65]",
+     "0.64"
+    ],
+    [
+     "LightGBM",
+     "Yalnız soruşturma",
+     "0.03 [0.01–0.08]",
+     "0.49",
+     "0.44 [0.33–0.61]",
+     "0.56"
+    ],
+    [
+     "XGBoost",
+     "Tüm veri",
+     "0.05 [0.01–0.26]",
+     "0.64",
+     "0.49 [0.38–0.64]",
+     "0.58"
+    ],
+    [
+     "XGBoost",
+     "Yalnız rutin",
+     "0.07 [0.02–0.32]",
+     "0.65",
+     "0.55 [0.41–0.71]",
+     "0.72"
+    ],
+    [
+     "XGBoost",
+     "Yalnız soruşturma",
+     "0.43 [0.39–0.66]",
+     "0.82",
+     "0.47 [0.34–0.61]",
+     "0.58"
+    ],
+    [
+     "TabPFN",
+     "Tüm veri",
+     "0.15 [0.03–0.40]",
+     "0.72",
+     "0.44 [0.33–0.57]",
+     "0.55"
+    ],
+    [
+     "TabPFN",
+     "Yalnız rutin",
+     "0.12 [0.02–0.42]",
+     "0.73",
+     "0.53 [0.36–0.71]",
+     "0.62"
+    ],
+    [
+     "TabPFN",
+     "Yalnız soruşturma",
+     "0.06 [0.02–0.14]",
+     "0.69",
+     "0.35 [0.27–0.48]",
+     "0.41"
+    ]
+   ],
+   "w": [
+    2.4,
+    2.8,
+    3.6,
+    1.6,
+    3.9,
+    1.7
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "note",
+   "x": "İleri zincirde test yılları 2015–2025'tir; 2025'te rutin numune olmadığı için rutin test 2015–2024 rutin numunelerinden oluşur. Yalnız klor modeli eğitilmediği için üç eğitim türünde (neredeyse) aynı sonucu verir; küçük farklar eksik klorun eğitim medyanıyla doldurulmasından gelir."
+  },
+  {
+   "t": "p",
+   "x": "Numune türü karşılaştırmalarında Holm düzeltmesinden sonra 21 anlamlı fark bulunmuştur (tam liste: Excel, “Numune türü testleri” sayfası). ZAPE-gruplu protokolde anlamlı farkların tamamı soruşturma testindedir ve hepsi aynı yöndedir: yalnız rutinle eğitilen model soruşturmada daha kötüdür. İleri zincirde ise politika değişimi nedeniyle (8.5) tablo karışıktır; burada tüm veriyle eğitmek rutin testte bazı modellerde zarar vermektedir."
+  },
+  {
+   "t": "h2",
+   "x": "8.2 Bölge belleğinin iki grubu: kazanç nereden geliyor?"
+  },
+  {
+   "t": "p",
+   "x": "Şekil 2 ve Tablo 11, dört özellik setini ZAPE-gruplu protokolde karşılaştırır; Tablo 12 eşleştirilmiş farkları verir."
+  },
+  {
+   "t": "fig",
+   "path": "results/f_son_asama/sekiller/S2_bellek_gruplari.png",
+   "cap": "Şekil 2. Bellek gruplarının katkısı (ZAPE-gruplu, tüm test numuneleri, PR-AUC ve %95 ZAPE bootstrap güven aralığı).",
+   "w": 16
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 11. Özellik setlerine göre başarı (ZAPE-gruplu; n = 522, pozitif oranı %15.7)",
+   "head": [
+    "Model",
+    "Özellik seti",
+    "ROC-AUC [%95 GA]",
+    "PR-AUC [%95 GA]",
+    "F1",
+    "Recall"
+   ],
+   "rows": [
+    [
+     "LR",
+     "TABAN",
+     "0.72 [0.64–0.79]",
+     "0.31 [0.21–0.53]",
+     "0.37",
+     "0.59"
+    ],
+    [
+     "LR",
+     "TABAN + DAVRANIŞ",
+     "0.81 [0.74–0.87]",
+     "0.48 [0.36–0.62]",
+     "0.50",
+     "0.63"
+    ],
+    [
+     "LR",
+     "TABAN + KALİTE",
+     "0.77 [0.68–0.83]",
+     "0.46 [0.31–0.65]",
+     "0.50",
+     "0.48"
+    ],
+    [
+     "LR",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.86 [0.80–0.90]",
+     "0.55 [0.43–0.68]",
+     "0.57",
+     "0.71"
+    ],
+    [
+     "LightGBM",
+     "TABAN",
+     "0.83 [0.76–0.89]",
+     "0.50 [0.34–0.72]",
+     "0.51",
+     "0.67"
+    ],
+    [
+     "LightGBM",
+     "TABAN + DAVRANIŞ",
+     "0.85 [0.79–0.91]",
+     "0.55 [0.42–0.72]",
+     "0.56",
+     "0.66"
+    ],
+    [
+     "LightGBM",
+     "TABAN + KALİTE",
+     "0.87 [0.81–0.91]",
+     "0.60 [0.48–0.76]",
+     "0.58",
+     "0.63"
+    ],
+    [
+     "LightGBM",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.87 [0.81–0.92]",
+     "0.60 [0.48–0.77]",
+     "0.59",
+     "0.65"
+    ],
+    [
+     "XGBoost",
+     "TABAN",
+     "0.81 [0.74–0.88]",
+     "0.47 [0.31–0.73]",
+     "0.46",
+     "0.72"
+    ],
+    [
+     "XGBoost",
+     "TABAN + DAVRANIŞ",
+     "0.86 [0.80–0.91]",
+     "0.59 [0.47–0.73]",
+     "0.59",
+     "0.65"
+    ],
+    [
+     "XGBoost",
+     "TABAN + KALİTE",
+     "0.86 [0.81–0.91]",
+     "0.61 [0.46–0.77]",
+     "0.60",
+     "0.63"
+    ],
+    [
+     "XGBoost",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.87 [0.81–0.91]",
+     "0.60 [0.47–0.75]",
+     "0.63",
+     "0.70"
+    ],
+    [
+     "TabPFN",
+     "TABAN",
+     "0.81 [0.75–0.88]",
+     "0.48 [0.33–0.72]",
+     "0.44",
+     "0.68"
+    ],
+    [
+     "TabPFN",
+     "TABAN + DAVRANIŞ",
+     "0.86 [0.80–0.89]",
+     "0.52 [0.40–0.67]",
+     "0.58",
+     "0.70"
+    ],
+    [
+     "TabPFN",
+     "TABAN + KALİTE",
+     "0.88 [0.83–0.92]",
+     "0.56 [0.44–0.71]",
+     "0.63",
+     "0.71"
+    ],
+    [
+     "TabPFN",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.88 [0.83–0.92]",
+     "0.59 [0.45–0.74]",
+     "0.65",
+     "0.72"
+    ],
+    [
+     "Yalnız klor",
+     "—",
+     "0.72 [0.61–0.79]",
+     "0.28 [0.16–0.47]",
+     "0.39",
+     "0.71"
+    ]
+   ],
+   "w": [
+    2.4,
+    4.6,
+    3.3,
+    3.3,
+    1.2,
+    1.2
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 12. Bellek gruplarının eşleştirilmiş karşılaştırması (PR-AUC farkı, ZAPE bootstrap, Holm düzeltmeli)",
+   "head": [
+    "Protokol",
+    "Model",
+    "Karşılaştırma",
+    "Fark",
+    "%95 GA",
+    "p (Holm)",
+    "Anlamlı"
+   ],
+   "rows": [
+    [
+     "ZAPE-gruplu",
+     "LR",
+     "TABAN + KALİTE − TABAN",
+     "+0.149",
+     "[+0.049, +0.241]",
+     "0.018",
+     "Evet"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LR",
+     "TABAN + DAVRANIŞ − TABAN",
+     "+0.169",
+     "[+0.044, +0.262]",
+     "0.068",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LR",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN",
+     "+0.233",
+     "[+0.079, +0.356]",
+     "0.035",
+     "Evet"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LR",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + KALİTE",
+     "+0.085",
+     "[-0.018, +0.179]",
+     "0.282",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LR",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + DAVRANIŞ",
+     "+0.065",
+     "[-0.012, +0.147]",
+     "0.282",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LR",
+     "TABAN + KALİTE − TABAN + DAVRANIŞ",
+     "-0.020",
+     "[-0.141, +0.104]",
+     "0.799",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LightGBM",
+     "TABAN + KALİTE − TABAN",
+     "+0.094",
+     "[-0.035, +0.202]",
+     "0.536",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LightGBM",
+     "TABAN + DAVRANIŞ − TABAN",
+     "+0.047",
+     "[-0.076, +0.143]",
+     "0.962",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LightGBM",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN",
+     "+0.099",
+     "[-0.025, +0.203]",
+     "0.536",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LightGBM",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + KALİTE",
+     "+0.005",
+     "[-0.031, +0.042]",
+     "0.962",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LightGBM",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + DAVRANIŞ",
+     "+0.052",
+     "[+0.025, +0.081]",
+     "0.000",
+     "Evet"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LightGBM",
+     "TABAN + KALİTE − TABAN + DAVRANIŞ",
+     "+0.047",
+     "[+0.001, +0.094]",
+     "0.230",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "XGBoost",
+     "TABAN + KALİTE − TABAN",
+     "+0.136",
+     "[-0.013, +0.244]",
+     "0.492",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "XGBoost",
+     "TABAN + DAVRANIŞ − TABAN",
+     "+0.116",
+     "[-0.032, +0.208]",
+     "0.500",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "XGBoost",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN",
+     "+0.129",
+     "[-0.020, +0.237]",
+     "0.500",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "XGBoost",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + KALİTE",
+     "-0.007",
+     "[-0.039, +0.027]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "XGBoost",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + DAVRANIŞ",
+     "+0.013",
+     "[-0.035, +0.059]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "XGBoost",
+     "TABAN + KALİTE − TABAN + DAVRANIŞ",
+     "+0.020",
+     "[-0.040, +0.078]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TabPFN",
+     "TABAN + KALİTE − TABAN",
+     "+0.078",
+     "[-0.100, +0.218]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TabPFN",
+     "TABAN + DAVRANIŞ − TABAN",
+     "+0.038",
+     "[-0.136, +0.178]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TabPFN",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN",
+     "+0.101",
+     "[-0.085, +0.249]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TabPFN",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + KALİTE",
+     "+0.023",
+     "[-0.034, +0.072]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TabPFN",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + DAVRANIŞ",
+     "+0.062",
+     "[+0.001, +0.114]",
+     "0.270",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TabPFN",
+     "TABAN + KALİTE − TABAN + DAVRANIŞ",
+     "+0.039",
+     "[-0.035, +0.106]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "LR",
+     "TABAN + KALİTE − TABAN",
+     "+0.118",
+     "[-0.006, +0.232]",
+     "0.146",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "LR",
+     "TABAN + DAVRANIŞ − TABAN",
+     "+0.218",
+     "[+0.037, +0.341]",
+     "0.072",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "LR",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN",
+     "+0.339",
+     "[+0.146, +0.474]",
+     "0.000",
+     "Evet"
+    ],
+    [
+     "İleri zincir",
+     "LR",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + KALİTE",
+     "+0.221",
+     "[+0.073, +0.325]",
+     "0.010",
+     "Evet"
+    ],
+    [
+     "İleri zincir",
+     "LR",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + DAVRANIŞ",
+     "+0.120",
+     "[+0.016, +0.211]",
+     "0.081",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "LR",
+     "TABAN + KALİTE − TABAN + DAVRANIŞ",
+     "-0.101",
+     "[-0.255, +0.090]",
+     "0.334",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "LightGBM",
+     "TABAN + KALİTE − TABAN",
+     "+0.144",
+     "[+0.017, +0.262]",
+     "0.156",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "LightGBM",
+     "TABAN + DAVRANIŞ − TABAN",
+     "+0.081",
+     "[-0.027, +0.168]",
+     "0.296",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "LightGBM",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN",
+     "+0.146",
+     "[+0.017, +0.258]",
+     "0.156",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "LightGBM",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + KALİTE",
+     "+0.002",
+     "[-0.048, +0.043]",
+     "0.975",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "LightGBM",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + DAVRANIŞ",
+     "+0.065",
+     "[+0.003, +0.131]",
+     "0.156",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "LightGBM",
+     "TABAN + KALİTE − TABAN + DAVRANIŞ",
+     "+0.063",
+     "[-0.008, +0.147]",
+     "0.237",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "XGBoost",
+     "TABAN + KALİTE − TABAN",
+     "+0.169",
+     "[+0.036, +0.282]",
+     "0.055",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "XGBoost",
+     "TABAN + DAVRANIŞ − TABAN",
+     "+0.090",
+     "[-0.031, +0.174]",
+     "0.252",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "XGBoost",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN",
+     "+0.133",
+     "[-0.002, +0.242]",
+     "0.216",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "XGBoost",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + KALİTE",
+     "-0.036",
+     "[-0.082, +0.004]",
+     "0.240",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "XGBoost",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + DAVRANIŞ",
+     "+0.043",
+     "[-0.010, +0.101]",
+     "0.252",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "XGBoost",
+     "TABAN + KALİTE − TABAN + DAVRANIŞ",
+     "+0.079",
+     "[+0.020, +0.149]",
+     "0.054",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "TabPFN",
+     "TABAN + KALİTE − TABAN",
+     "+0.136",
+     "[-0.032, +0.250]",
+     "0.534",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "TabPFN",
+     "TABAN + DAVRANIŞ − TABAN",
+     "+0.155",
+     "[-0.026, +0.262]",
+     "0.534",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "TabPFN",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN",
+     "+0.171",
+     "[-0.030, +0.300]",
+     "0.534",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "TabPFN",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + KALİTE",
+     "+0.035",
+     "[-0.025, +0.086]",
+     "0.726",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "TabPFN",
+     "TABAN + KALİTE + DAVRANIŞ − TABAN + DAVRANIŞ",
+     "+0.016",
+     "[-0.045, +0.078]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "TabPFN",
+     "TABAN + KALİTE − TABAN + DAVRANIŞ",
+     "-0.019",
+     "[-0.085, +0.051]",
+     "1.000",
+     "Hayır"
+    ]
+   ],
+   "w": [
+    2.2,
+    1.9,
+    6.2,
+    1.3,
+    2.5,
+    1.3,
+    1.2
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "p",
+   "x": "Yorum:"
+  },
+  {
+   "t": "bullets",
+   "x": [
+    "Ağaç modellerinde (LightGBM, XGBoost) yalnız KALİTE grubu, yalnız DAVRANIŞ grubundan her protokolde daha yüksek PR-AUC verir (ZAPE-gruplu LightGBM farkı +0.047, XGBoost +0.020). KALİTE'nin üzerine DAVRANIŞ eklemek ağaçlarda neredeyse hiçbir şey kazandırmaz (LightGBM +0.005, XGBoost -0.007). Buna karşılık DAVRANIŞ'ın üzerine KALİTE eklemek ZAPE-gruplu LightGBM'de anlamlı kazanç sağlar (+0.052, Holm sonrası anlamlı).",
+    "Lojistik regresyonda iki grup da tek başına TABAN'a göre anlamlı kazanç sağlar ve en iyi sonuç ikisinin birlikte kullanılmasıyla elde edilir (ileri zincirde tam bellek − KALİTE farkı +0.221, anlamlı). Doğrusal model, örnekleme davranışından gelen sinyali ağaçların zaten klor ve eksik veri desenlerinden çıkardığı bilgiyi yerine koymak için kullanmaktadır.",
+    "Ağaç modellerinde bellek − TABAN farkları ZAPE-gruplu protokolde 0.05–0.14 arasındadır, ancak güven aralıkları sıfırı içerir; 72 bölge ile bu büyüklükteki farkları kesin olarak ayırt etmek mümkün değildir."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "8.3 Yeni bölgede soğuk ve ılık başlangıç"
+  },
+  {
+   "t": "fig",
+   "path": "results/f_son_asama/sekiller/S3_soguk_ilik.png",
+   "cap": "Şekil 3. Tam bellekli modelin ılık ve soğuk başlangıçtaki PR-AUC'si; gri: bellek hiç kullanmayan TABAN modeli (ZAPE-gruplu).",
+   "w": 15
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 13. Ilık − soğuk ve soğuk − bellek yok karşılaştırması (PR-AUC, ZAPE-gruplu)",
+   "head": [
+    "Özellik seti",
+    "Model",
+    "Karşılaştırma",
+    "Fark",
+    "%95 GA",
+    "p (Holm)",
+    "Anlamlı"
+   ],
+   "rows": [
+    [
+     "TABAN + KALİTE",
+     "LR",
+     "Ilık - Soğuk",
+     "+0.135",
+     "[+0.029, +0.238]",
+     "0.060",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE",
+     "LR",
+     "Soğuk - Bellek yok (TABAN)",
+     "+0.013",
+     "[-0.007, +0.043]",
+     "0.938",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE",
+     "LightGBM",
+     "Ilık - Soğuk",
+     "+0.167",
+     "[+0.053, +0.256]",
+     "0.055",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE",
+     "LightGBM",
+     "Soğuk - Bellek yok (TABAN)",
+     "-0.072",
+     "[-0.179, +0.013]",
+     "0.832",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE",
+     "XGBoost",
+     "Ilık - Soğuk",
+     "+0.197",
+     "[+0.071, +0.296]",
+     "0.055",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE",
+     "XGBoost",
+     "Soğuk - Bellek yok (TABAN)",
+     "-0.061",
+     "[-0.180, +0.026]",
+     "0.938",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE",
+     "TabPFN",
+     "Ilık - Soğuk",
+     "+0.182",
+     "[+0.024, +0.301]",
+     "0.069",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE",
+     "TabPFN",
+     "Soğuk - Bellek yok (TABAN)",
+     "-0.105",
+     "[-0.267, +0.028]",
+     "0.938",
+     "Hayır"
+    ],
+    [
+     "TABAN + DAVRANIŞ",
+     "LR",
+     "Ilık - Soğuk",
+     "+0.156",
+     "[+0.053, +0.257]",
+     "0.055",
+     "Hayır"
+    ],
+    [
+     "TABAN + DAVRANIŞ",
+     "LR",
+     "Soğuk - Bellek yok (TABAN)",
+     "+0.013",
+     "[-0.066, +0.055]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "TABAN + DAVRANIŞ",
+     "LightGBM",
+     "Ilık - Soğuk",
+     "+0.154",
+     "[+0.021, +0.267]",
+     "0.069",
+     "Hayır"
+    ],
+    [
+     "TABAN + DAVRANIŞ",
+     "LightGBM",
+     "Soğuk - Bellek yok (TABAN)",
+     "-0.107",
+     "[-0.232, -0.007]",
+     "0.429",
+     "Hayır"
+    ],
+    [
+     "TABAN + DAVRANIŞ",
+     "XGBoost",
+     "Ilık - Soğuk",
+     "+0.174",
+     "[+0.050, +0.257]",
+     "0.064",
+     "Hayır"
+    ],
+    [
+     "TABAN + DAVRANIŞ",
+     "XGBoost",
+     "Soğuk - Bellek yok (TABAN)",
+     "-0.058",
+     "[-0.159, +0.016]",
+     "0.938",
+     "Hayır"
+    ],
+    [
+     "TABAN + DAVRANIŞ",
+     "TabPFN",
+     "Ilık - Soğuk",
+     "+0.149",
+     "[-0.002, +0.268]",
+     "0.069",
+     "Hayır"
+    ],
+    [
+     "TABAN + DAVRANIŞ",
+     "TabPFN",
+     "Soğuk - Bellek yok (TABAN)",
+     "-0.111",
+     "[-0.282, +0.040]",
+     "0.938",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "LR",
+     "Ilık - Soğuk",
+     "+0.228",
+     "[+0.090, +0.354]",
+     "0.036",
+     "Evet"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "LR",
+     "Soğuk - Bellek yok (TABAN)",
+     "+0.005",
+     "[-0.086, +0.077]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "LightGBM",
+     "Ilık - Soğuk",
+     "+0.204",
+     "[+0.078, +0.301]",
+     "0.055",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "LightGBM",
+     "Soğuk - Bellek yok (TABAN)",
+     "-0.105",
+     "[-0.223, -0.007]",
+     "0.396",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "XGBoost",
+     "Ilık - Soğuk",
+     "+0.217",
+     "[+0.092, +0.313]",
+     "0.055",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "XGBoost",
+     "Soğuk - Bellek yok (TABAN)",
+     "-0.089",
+     "[-0.201, -0.006]",
+     "0.429",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "TabPFN",
+     "Ilık - Soğuk",
+     "+0.242",
+     "[+0.080, +0.368]",
+     "0.055",
+     "Hayır"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "TabPFN",
+     "Soğuk - Bellek yok (TABAN)",
+     "-0.142",
+     "[-0.319, +0.009]",
+     "0.567",
+     "Hayır"
+    ]
+   ],
+   "w": [
+    4.0,
+    1.8,
+    4.3,
+    1.3,
+    2.6,
+    1.3,
+    1.3
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 14. Test bölgesinin bilinen geçmiş uzunluğuna göre (tam bellek, ZAPE-gruplu, PR-AUC)",
+   "head": [
+    "Model",
+    "Bilinen geçmiş numune",
+    "n",
+    "Uygunsuz",
+    "Soruşturma payı",
+    "Ilık",
+    "Soğuk",
+    "Bellek yok"
+   ],
+   "rows": [
+    [
+     "LR",
+     "0",
+     "72",
+     "32",
+     "%90",
+     "0.58",
+     "0.58",
+     "0.65"
+    ],
+    [
+     "LR",
+     "1-2",
+     "66",
+     "22",
+     "%79",
+     "0.62",
+     "0.51",
+     "0.55"
+    ],
+    [
+     "LR",
+     "3-5",
+     "31",
+     "9",
+     "%32",
+     "0.83",
+     "0.53",
+     "0.68"
+    ],
+    [
+     "LR",
+     "6-10",
+     "39",
+     "10",
+     "%10",
+     "0.56",
+     "0.47",
+     "0.37"
+    ],
+    [
+     "LR",
+     "11+",
+     "314",
+     "9",
+     "%0",
+     "0.05",
+     "0.09",
+     "0.10"
+    ],
+    [
+     "LR",
+     "tum",
+     "522",
+     "82",
+     "%25",
+     "0.55",
+     "0.32",
+     "0.31"
+    ],
+    [
+     "LightGBM",
+     "0",
+     "72",
+     "32",
+     "%90",
+     "0.73",
+     "0.73",
+     "0.82"
+    ],
+    [
+     "LightGBM",
+     "1-2",
+     "66",
+     "22",
+     "%79",
+     "0.62",
+     "0.60",
+     "0.63"
+    ],
+    [
+     "LightGBM",
+     "3-5",
+     "31",
+     "9",
+     "%32",
+     "0.75",
+     "0.84",
+     "0.70"
+    ],
+    [
+     "LightGBM",
+     "6-10",
+     "39",
+     "10",
+     "%10",
+     "0.45",
+     "0.46",
+     "0.36"
+    ],
+    [
+     "LightGBM",
+     "11+",
+     "314",
+     "9",
+     "%0",
+     "0.04",
+     "0.06",
+     "0.09"
+    ],
+    [
+     "LightGBM",
+     "tum",
+     "522",
+     "82",
+     "%25",
+     "0.60",
+     "0.40",
+     "0.50"
+    ],
+    [
+     "XGBoost",
+     "0",
+     "72",
+     "32",
+     "%90",
+     "0.71",
+     "0.71",
+     "0.82"
+    ],
+    [
+     "XGBoost",
+     "1-2",
+     "66",
+     "22",
+     "%79",
+     "0.62",
+     "0.54",
+     "0.58"
+    ],
+    [
+     "XGBoost",
+     "3-5",
+     "31",
+     "9",
+     "%32",
+     "0.77",
+     "0.67",
+     "0.85"
+    ],
+    [
+     "XGBoost",
+     "6-10",
+     "39",
+     "10",
+     "%10",
+     "0.42",
+     "0.46",
+     "0.33"
+    ],
+    [
+     "XGBoost",
+     "11+",
+     "314",
+     "9",
+     "%0",
+     "0.04",
+     "0.05",
+     "0.07"
+    ],
+    [
+     "XGBoost",
+     "tum",
+     "522",
+     "82",
+     "%25",
+     "0.60",
+     "0.38",
+     "0.47"
+    ],
+    [
+     "TabPFN",
+     "0",
+     "72",
+     "32",
+     "%90",
+     "0.60",
+     "0.60",
+     "0.80"
+    ],
+    [
+     "TabPFN",
+     "1-2",
+     "66",
+     "22",
+     "%79",
+     "0.65",
+     "0.69",
+     "0.62"
+    ],
+    [
+     "TabPFN",
+     "3-5",
+     "31",
+     "9",
+     "%32",
+     "0.86",
+     "0.41",
+     "0.81"
+    ],
+    [
+     "TabPFN",
+     "6-10",
+     "39",
+     "10",
+     "%10",
+     "0.57",
+     "0.41",
+     "0.46"
+    ],
+    [
+     "TabPFN",
+     "11+",
+     "314",
+     "9",
+     "%0",
+     "0.08",
+     "0.07",
+     "0.05"
+    ],
+    [
+     "TabPFN",
+     "tum",
+     "522",
+     "82",
+     "%25",
+     "0.59",
+     "0.34",
+     "0.48"
+    ]
+   ],
+   "w": [
+    1.8,
+    2.6,
+    1.2,
+    1.6,
+    2.2,
+    1.5,
+    1.5,
+    1.8
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "p",
+   "x": "Ilık başlangıç her modelde ve her bellek setinde soğuk başlangıçtan daha iyidir: PR-AUC farkı +0.14 ile +0.24 arasındadır ve 11/12 karşılaştırmada eşleştirilmiş %95 güven aralığı sıfırın tamamen üstündedir. Holm düzeltmesi (12 karşılaştırmalık aile) sonrasında tam bellekte ROC-AUC farkı 4/4 modelde anlamlıdır; PR-AUC'de düzeltilmiş p değerleri çoğunlukla 0.04–0.07 arasındadır (tam bellekte yalnız LR 0.05'in altında). Soğuk başlangıçta bellekli ağaç modelleri ve TabPFN, hiç bellek kullanmayan TABAN modelinin gerisinde kalır (PR-AUC farkı yaklaşık −0.06 ile −0.14; Holm sonrası anlamlı değil). Bunun nedeni, eğitimde “geçmişi olmayan numune” durumunun büyük ölçüde soruşturma numunelerine karşılık gelmesidir: bilinen geçmişi 0 olan 72 test numunesinin %90'i soruşturmadır ve 32'si uygunsuzdur. Model “geçmiş yok” bilgisini “riskli soruşturma” olarak öğrenmiştir; soğuk başlangıçta tüm numunelere bu durum yapay olarak verildiğinde sıralama bozulur."
+  },
+  {
+   "t": "p",
+   "x": "Kırılım ayrıca kazancın nerede olduğunu gösterir: 11 ve daha fazla bilinen geçmişi olan 314 numune (neredeyse tamamı rutin, 9 uygunsuz) için ılık başlangıçta bile PR-AUC 0.05 düzeyindedir; yani uzun geçmişli rutin numunelerde uygunsuzluk neredeyse hiç önceden kestirilememektedir. Kazanç esas olarak 1–10 numunelik kısa geçmişi olan, çoğunlukla soruşturma sürecindeki bölgelerde ortaya çıkar: bir bölgede az önce uygunsuzluk bulunmuşsa, takip numunelerinin de uygunsuz çıkma olasılığı yüksektir."
+  },
+  {
+   "t": "h2",
+   "x": "8.4 Tekrarlı numuneler ve olay gruplaması"
+  },
+  {
+   "t": "p",
+   "x": "Ardışık numuneler arasındaki gün farkı numune türüne göre çok farklıdır (Şekil 4, Tablo 15). Rutin numuneler yaklaşık iki ayda bir alınır (medyan 63 gün); rutin numunelerin yalnızca %2.1'i bir önceki numuneden 30 gün içinde alınmıştır. Soruşturma numunelerinin ise %37'i 14 gün, %48'i 30 gün içindedir. Tekrar numuneleri neredeyse tamamen soruşturma sürecine aittir."
+  },
+  {
+   "t": "fig",
+   "path": "results/f_son_asama/sekiller/S4_gun_farki.png",
+   "cap": "Şekil 4. Aynı bölgede ardışık numuneler arasındaki gün farkının dağılımı (logaritmik eksen). Kesikli çizgiler 7, 14 ve 30 gün.",
+   "w": 16
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 15. Gün farkı dağılımı (gün)",
+   "head": [
+    "Alt küme",
+    "n",
+    "Min",
+    "%5",
+    "%25",
+    "Medyan",
+    "%75",
+    "%95",
+    "Maks",
+    "≤7 gün",
+    "≤14 gün",
+    "≤30 gün"
+   ],
+   "rows": [
+    [
+     "Tümü",
+     "450",
+     "2",
+     "14",
+     "56",
+     "63",
+     "63",
+     "241",
+     "3226",
+     "%1.8",
+     "%5.8",
+     "%8.9"
+    ],
+    [
+     "Rutin",
+     "383",
+     "2",
+     "47",
+     "56",
+     "63",
+     "63",
+     "91",
+     "251",
+     "%0.3",
+     "%0.3",
+     "%2.1"
+    ],
+    [
+     "Soruşturma",
+     "67",
+     "5",
+     "5",
+     "13",
+     "41",
+     "274",
+     "1857",
+     "3226",
+     "%10.4",
+     "%37.3",
+     "%47.8"
+    ]
+   ],
+   "w": [
+    2.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.4,
+    1.0,
+    1.0,
+    1.2,
+    1.5,
+    1.5,
+    1.5
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 16. Olay grupları",
+   "head": [
+    "Pencere",
+    "Olay sayısı",
+    "Çok numuneli olay",
+    "En büyük olay",
+    "Çok numuneli olaylardaki numune",
+    "Bunların uygunsuz oranı",
+    "Bunların soruşturma payı"
+   ],
+   "rows": [
+    [
+     "7 gün",
+     "514",
+     "8",
+     "2",
+     "16",
+     "%38",
+     "%88"
+    ],
+    [
+     "14 gün",
+     "496",
+     "20",
+     "5",
+     "46",
+     "%57",
+     "%96"
+    ],
+    [
+     "30 gün",
+     "482",
+     "30",
+     "5",
+     "70",
+     "%43",
+     "%76"
+    ]
+   ],
+   "w": [
+    1.6,
+    1.8,
+    2.2,
+    1.8,
+    3.2,
+    2.6,
+    2.8
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 17. Olay-gruplu doğrulama ile tabakalı doğrulamanın karşılaştırması (PR-AUC [%95 GA])",
+   "head": [
+    "Model",
+    "Özellik seti",
+    "Tabakalı",
+    "Olay-7",
+    "Olay-14",
+    "Olay-30"
+   ],
+   "rows": [
+    [
+     "Yalnız klor",
+     "TABAN",
+     "0.28 [0.17–0.50]",
+     "0.28 [0.17–0.48]",
+     "0.28 [0.16–0.47]",
+     "0.28 [0.17–0.49]"
+    ],
+    [
+     "LR",
+     "TABAN",
+     "0.34 [0.21–0.57]",
+     "0.34 [0.21–0.57]",
+     "0.34 [0.22–0.57]",
+     "0.36 [0.23–0.57]"
+    ],
+    [
+     "LR",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.58 [0.46–0.74]",
+     "0.59 [0.46–0.75]",
+     "0.61 [0.47–0.76]",
+     "0.59 [0.46–0.75]"
+    ],
+    [
+     "LightGBM",
+     "TABAN",
+     "0.56 [0.40–0.78]",
+     "0.57 [0.40–0.78]",
+     "0.60 [0.45–0.78]",
+     "0.58 [0.42–0.78]"
+    ],
+    [
+     "LightGBM",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.66 [0.53–0.82]",
+     "0.68 [0.55–0.84]",
+     "0.69 [0.56–0.84]",
+     "0.65 [0.52–0.81]"
+    ],
+    [
+     "XGBoost",
+     "TABAN",
+     "0.54 [0.38–0.75]",
+     "0.56 [0.39–0.77]",
+     "0.57 [0.41–0.78]",
+     "0.57 [0.41–0.78]"
+    ],
+    [
+     "XGBoost",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.68 [0.54–0.83]",
+     "0.69 [0.56–0.83]",
+     "0.69 [0.54–0.83]",
+     "0.67 [0.54–0.82]"
+    ],
+    [
+     "TabPFN",
+     "TABAN",
+     "0.55 [0.39–0.76]",
+     "–",
+     "–",
+     "–"
+    ],
+    [
+     "TabPFN",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.66 [0.53–0.82]",
+     "0.67 [0.54–0.83]",
+     "0.67 [0.53–0.82]",
+     "0.65 [0.52–0.81]"
+    ]
+   ],
+   "w": [
+    2.2,
+    4.4,
+    2.4,
+    2.4,
+    2.4,
+    2.4
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "p",
+   "x": "Olay gruplaması, aynı bölgeyi eğitimde ve testte bulundurabildiği için ZAPE-gruplu değil tabakalı protokolle karşılaştırılmalıdır. Olay-gruplu sonuçlar tabakalı sonuçlarla aynı düzeydedir; 7, 14 veya 30 günlük pencereyle aynı olayın numunelerini ayırmak başarıyı düşürmemiştir. Bu, tekrar numunelerinin eğitim ve testte birlikte bulunmasından kaynaklanan bir şişme olmadığını gösterir. Bunun nedeni, çok numuneli olay sayısının az olmasıdır (14 günlük pencerede 496 olayın 20'si)."
+  },
+  {
+   "t": "h2",
+   "x": "8.5 Yıllara göre numune alma politikası ve performans"
+  },
+  {
+   "t": "fig",
+   "path": "results/f_son_asama/sekiller/S5_yillik.png",
+   "cap": "Şekil 5. Yıllara göre numune türü dağılımı (üstte) ve uygunsuzluk oranı (altta).",
+   "w": 15
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 18. Yıllık özet",
+   "head": [
+    "Yıl",
+    "n",
+    "Rutin",
+    "Soruşt.",
+    "Soruşt. payı",
+    "Uyg.",
+    "Uyg. oranı",
+    "Rutinde uyg.",
+    "Soruşt.'da uyg.",
+    "Eksik klor",
+    "Eksik özellik",
+    "Klor medyan (Ç1–Ç3)",
+    "ZAPE"
+   ],
+   "rows": [
+    [
+     "2008",
+     "24",
+     "24",
+     "0",
+     "%0",
+     "3",
+     "%12.5",
+     "%12.5",
+     "–",
+     "%0.0",
+     "%3.9",
+     "0.21 (0.10–0.42)",
+     "4"
+    ],
+    [
+     "2009",
+     "24",
+     "24",
+     "0",
+     "%0",
+     "6",
+     "%25.0",
+     "%25.0",
+     "–",
+     "%0.0",
+     "%3.9",
+     "0.21 (0.10–0.34)",
+     "4"
+    ],
+    [
+     "2010",
+     "24",
+     "24",
+     "0",
+     "%0",
+     "5",
+     "%20.8",
+     "%20.8",
+     "–",
+     "%0.0",
+     "%3.9",
+     "0.26 (0.10–0.43)",
+     "4"
+    ],
+    [
+     "2011",
+     "18",
+     "18",
+     "0",
+     "%0",
+     "3",
+     "%16.7",
+     "%16.7",
+     "–",
+     "%0.0",
+     "%3.9",
+     "0.10 (0.10–0.45)",
+     "4"
+    ],
+    [
+     "2012",
+     "18",
+     "18",
+     "0",
+     "%0",
+     "0",
+     "%0.0",
+     "%0.0",
+     "–",
+     "%0.0",
+     "%3.9",
+     "0.10 (0.10–0.38)",
+     "4"
+    ],
+    [
+     "2013",
+     "18",
+     "18",
+     "0",
+     "%0",
+     "0",
+     "%0.0",
+     "%0.0",
+     "–",
+     "%0.0",
+     "%3.9",
+     "0.20 (0.10–0.28)",
+     "4"
+    ],
+    [
+     "2014",
+     "24",
+     "24",
+     "0",
+     "%0",
+     "1",
+     "%4.2",
+     "%4.2",
+     "–",
+     "%0.0",
+     "%3.9",
+     "0.25 (0.20–0.40)",
+     "4"
+    ],
+    [
+     "2015",
+     "32",
+     "24",
+     "8",
+     "%25",
+     "9",
+     "%28.1",
+     "%8.3",
+     "%88",
+     "%25.0",
+     "%7.4",
+     "0.30 (0.17–0.40)",
+     "9"
+    ],
+    [
+     "2016",
+     "25",
+     "24",
+     "1",
+     "%4",
+     "0",
+     "%0.0",
+     "%0.0",
+     "%0",
+     "%0.0",
+     "%4.0",
+     "0.30 (0.10–0.70)",
+     "5"
+    ],
+    [
+     "2017",
+     "35",
+     "24",
+     "11",
+     "%31",
+     "11",
+     "%31.4",
+     "%0.0",
+     "%100",
+     "%0.0",
+     "%4.5",
+     "0.50 (0.29–0.86)",
+     "11"
+    ],
+    [
+     "2018",
+     "30",
+     "24",
+     "6",
+     "%20",
+     "4",
+     "%13.3",
+     "%0.0",
+     "%67",
+     "%0.0",
+     "%4.3",
+     "0.45 (0.20–0.70)",
+     "8"
+    ],
+    [
+     "2019",
+     "29",
+     "24",
+     "5",
+     "%17",
+     "0",
+     "%0.0",
+     "%0.0",
+     "%0",
+     "%0.0",
+     "%4.3",
+     "0.40 (0.30–0.60)",
+     "6"
+    ],
+    [
+     "2020",
+     "36",
+     "24",
+     "12",
+     "%33",
+     "2",
+     "%5.6",
+     "%0.0",
+     "%17",
+     "%2.8",
+     "%4.9",
+     "0.40 (0.27–0.70)",
+     "16"
+    ],
+    [
+     "2021",
+     "26",
+     "24",
+     "2",
+     "%8",
+     "2",
+     "%7.7",
+     "%4.2",
+     "%50",
+     "%3.8",
+     "%4.5",
+     "0.50 (0.38–0.80)",
+     "6"
+    ],
+    [
+     "2022",
+     "29",
+     "24",
+     "5",
+     "%17",
+     "1",
+     "%3.4",
+     "%0.0",
+     "%20",
+     "%3.4",
+     "%4.7",
+     "0.40 (0.20–0.62)",
+     "9"
+    ],
+    [
+     "2023",
+     "26",
+     "24",
+     "2",
+     "%8",
+     "1",
+     "%3.8",
+     "%0.0",
+     "%50",
+     "%0.0",
+     "%3.6",
+     "0.40 (0.30–0.70)",
+     "6"
+    ],
+    [
+     "2024",
+     "66",
+     "24",
+     "42",
+     "%64",
+     "6",
+     "%9.1",
+     "%16.7",
+     "%5",
+     "%3.0",
+     "%5.5",
+     "0.21 (0.10–0.41)",
+     "32"
+    ],
+    [
+     "2025",
+     "38",
+     "0",
+     "38",
+     "%100",
+     "28",
+     "%73.7",
+     "–",
+     "%74",
+     "%5.3",
+     "%6.5",
+     "0.20 (0.20–0.33)",
+     "20"
+    ]
+   ],
+   "w": [
+    0.9,
+    0.8,
+    1.0,
+    1.1,
+    1.2,
+    0.9,
+    1.2,
+    1.2,
+    1.3,
+    1.2,
+    1.3,
+    2.4,
+    0.9
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "note",
+   "x": "Eksik özellik: TABAN özelliklerinde boş hücre oranı. Rutin numune sayısı 2008–2024 boyunca sabittir (yılda 18 veya 24); değişen, soruşturma numunelerinin sayısıdır."
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 19. İleri zincirde yıllık ROC-AUC (KLOR: yalnız klor; diğerleri tam bellek)",
+   "head": [
+    "Test yılı",
+    "n",
+    "Uygunsuz",
+    "Yalnız klor",
+    "LR",
+    "LightGBM",
+    "XGBoost",
+    "TabPFN"
+   ],
+   "rows": [
+    [
+     "2015",
+     "32",
+     "9",
+     "0.65",
+     "0.57",
+     "0.69",
+     "0.80",
+     "0.41"
+    ],
+    [
+     "2017",
+     "35",
+     "11",
+     "0.71",
+     "1.00",
+     "0.92",
+     "0.96",
+     "1.00"
+    ],
+    [
+     "2018",
+     "30",
+     "4",
+     "0.88",
+     "0.96",
+     "0.94",
+     "0.94",
+     "0.96"
+    ],
+    [
+     "2020",
+     "36",
+     "2",
+     "0.82",
+     "1.00",
+     "0.97",
+     "0.97",
+     "1.00"
+    ],
+    [
+     "2021",
+     "26",
+     "2",
+     "0.85",
+     "0.69",
+     "0.75",
+     "0.79",
+     "0.83"
+    ],
+    [
+     "2022",
+     "29",
+     "1",
+     "0.68",
+     "1.00",
+     "1.00",
+     "1.00",
+     "1.00"
+    ],
+    [
+     "2023",
+     "26",
+     "1",
+     "0.98",
+     "0.96",
+     "1.00",
+     "0.96",
+     "1.00"
+    ],
+    [
+     "2024",
+     "66",
+     "6",
+     "0.75",
+     "0.38",
+     "0.44",
+     "0.42",
+     "0.51"
+    ],
+    [
+     "2025",
+     "38",
+     "28",
+     "0.99",
+     "0.88",
+     "0.76",
+     "0.79",
+     "0.81"
+    ]
+   ],
+   "w": [
+    1.8,
+    1.2,
+    1.8,
+    2.2,
+    2.2,
+    2.2,
+    2.2,
+    2.2
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "p",
+   "x": "Rutin numune sayısı on yedi yıl boyunca sabit kalmış, buna karşılık soruşturma numuneleri 2015'ten sonra artmış ve iki kırılma yaşanmıştır:"
+  },
+  {
+   "t": "bullets",
+   "x": [
+    "2015–2023 arasında soruşturma numunelerinin yaklaşık yarısı uygunsuzdur; bir soruşturma, genellikle gerçek bir sorunun ardından açılmaktadır.",
+    "2024'te 42 soruşturma numunesi 29 farklı bölgeden alınmış, ancak yalnızca 2'si uygunsuz çıkmıştır (%4.8). Bu, sorun sonrası takipten çok geniş bir tarama kampanyasına işaret eder. Geçmiş yıllardan “soruşturma ≈ uygunsuz” örüntüsünü öğrenen bellekli modeller 2024'te rastgeleden kötü sıralama yapmıştır (ROC-AUC LR 0.38, LightGBM 0.44, XGBoost 0.42); yalnız klor ise 0.75 ile işini sürdürmüştür.",
+    "2025'te yalnızca soruşturma numunesi vardır ve %74'ü uygunsuzdur. Bu yıl yalnız klor ROC-AUC 0.99 ile tüm makine öğrenmesi modellerinden iyidir."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Yıllık ROC-AUC ile o yılın soruşturma payı arasındaki Spearman sıra korelasyonu ağaç modellerinde negatiftir (LightGBM ρ = -0.42, p = 0.25), (LR ρ = -0.12, p = 0.76), (TabPFN ρ = -0.35, p = 0.36), (XGBoost ρ = -0.42, p = 0.26); yalnız klorda ise yoktur (ρ = +0.02). Yalnızca 9 yıl olduğu için bu korelasyonlar istatistiksel olarak anlamlı değildir; ancak yön tutarlıdır: soruşturma politikası değiştikçe öğrenen modellerin başarısı değişmekte, fiziksel bir eşik olan yalnız klor ise bundan etkilenmemektedir."
+  },
+  {
+   "t": "h2",
+   "x": "8.6 Kalibrasyon: kalibre ağaçlar ve TabPFN"
+  },
+  {
+   "t": "p",
+   "x": "Kalibrasyon, modelin verdiği olasılığın gerçekleşme sıklığıyla ne kadar uyuştuğunu ölçer (ör. %30 risk denen numunelerin yaklaşık %30'u gerçekten uygunsuz mu?). ECE (beklenen kalibrasyon hatası; tahminler eşit sayılı 10 kutuya ayrılarak hesaplanır; Guo vd., 2017) ve Brier skoru ne kadar küçükse, kalibrasyon eğimi ne kadar 1'e yakınsa o kadar iyidir. Yalnız klor bir olasılık modeli değil sabit bir dönüşüm olduğu için kalibrasyon ölçütlerine dahil edilmemiştir."
+  },
+  {
+   "t": "fig",
+   "path": "results/f_son_asama/sekiller/S6_guvenilirlik.png",
+   "cap": "Şekil 6. Güvenilirlik eğrileri (ZAPE-gruplu, tam bellek). Noktalı köşegen: mükemmel kalibrasyon.",
+   "w": 10
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 20. Kalibrasyon ölçütleri (tam bellek; köşeli parantez: %95 ZAPE bootstrap GA)",
+   "head": [
+    "Protokol",
+    "Model",
+    "ECE",
+    "Brier",
+    "Kalibrasyon eğimi",
+    "Ort. tahmin",
+    "Gerçek oran"
+   ],
+   "rows": [
+    [
+     "ZAPE-gruplu",
+     "LR",
+     "0.270 [0.206–0.337]",
+     "0.179 [0.144–0.233]",
+     "1.19 [0.89–1.75]",
+     "0.427",
+     "0.157"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LightGBM",
+     "0.100 [0.071–0.134]",
+     "0.104 [0.083–0.156]",
+     "0.57 [0.43–0.82]",
+     "0.224",
+     "0.157"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LightGBM + Platt",
+     "0.035 [0.028–0.088]",
+     "0.088 [0.066–0.137]",
+     "1.11 [0.82–1.69]",
+     "0.169",
+     "0.157"
+    ],
+    [
+     "ZAPE-gruplu",
+     "LightGBM + izotonik",
+     "0.032 [0.027–0.083]",
+     "0.090 [0.067–0.146]",
+     "0.85 [0.52–1.35]",
+     "0.175",
+     "0.157"
+    ],
+    [
+     "ZAPE-gruplu",
+     "XGBoost",
+     "0.101 [0.077–0.160]",
+     "0.109 [0.085–0.159]",
+     "0.62 [0.50–0.89]",
+     "0.243",
+     "0.157"
+    ],
+    [
+     "ZAPE-gruplu",
+     "XGBoost + Platt",
+     "0.036 [0.029–0.084]",
+     "0.087 [0.065–0.140]",
+     "0.98 [0.76–1.37]",
+     "0.173",
+     "0.157"
+    ],
+    [
+     "ZAPE-gruplu",
+     "XGBoost + izotonik",
+     "0.041 [0.032–0.094]",
+     "0.088 [0.065–0.143]",
+     "0.68 [0.30–1.23]",
+     "0.176",
+     "0.157"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TabPFN",
+     "0.029 [0.024–0.088]",
+     "0.086 [0.063–0.147]",
+     "0.76 [0.56–1.09]",
+     "0.167",
+     "0.157"
+    ],
+    [
+     "Tabakalı",
+     "LR",
+     "0.241 [0.208–0.277]",
+     "0.156 [0.135–0.191]",
+     "1.20 [0.93–1.69]",
+     "0.398",
+     "0.157"
+    ],
+    [
+     "Tabakalı",
+     "LightGBM",
+     "0.059 [0.041–0.090]",
+     "0.082 [0.059–0.127]",
+     "0.63 [0.51–0.80]",
+     "0.189",
+     "0.157"
+    ],
+    [
+     "Tabakalı",
+     "LightGBM + Platt",
+     "0.034 [0.025–0.095]",
+     "0.078 [0.054–0.127]",
+     "1.10 [0.89–1.46]",
+     "0.154",
+     "0.157"
+    ],
+    [
+     "Tabakalı",
+     "LightGBM + izotonik",
+     "0.022 [0.020–0.076]",
+     "0.077 [0.056–0.118]",
+     "0.93 [0.73–1.23]",
+     "0.155",
+     "0.157"
+    ],
+    [
+     "Tabakalı",
+     "XGBoost",
+     "0.060 [0.046–0.094]",
+     "0.082 [0.059–0.132]",
+     "0.72 [0.57–0.93]",
+     "0.205",
+     "0.157"
+    ],
+    [
+     "Tabakalı",
+     "XGBoost + Platt",
+     "0.030 [0.021–0.082]",
+     "0.075 [0.051–0.123]",
+     "1.07 [0.87–1.44]",
+     "0.156",
+     "0.157"
+    ],
+    [
+     "Tabakalı",
+     "XGBoost + izotonik",
+     "0.018 [0.018–0.082]",
+     "0.076 [0.052–0.126]",
+     "0.81 [0.52–1.18]",
+     "0.156",
+     "0.157"
+    ],
+    [
+     "Tabakalı",
+     "TabPFN",
+     "0.029 [0.020–0.081]",
+     "0.074 [0.052–0.122]",
+     "0.85 [0.68–1.13]",
+     "0.150",
+     "0.157"
+    ],
+    [
+     "İleri zincir",
+     "LR",
+     "0.211 [0.163–0.286]",
+     "0.162 [0.121–0.257]",
+     "0.97 [0.63–1.33]",
+     "0.383",
+     "0.172"
+    ],
+    [
+     "İleri zincir",
+     "LightGBM",
+     "0.112 [0.060–0.265]",
+     "0.141 [0.089–0.278]",
+     "0.37 [0.21–0.49]",
+     "0.187",
+     "0.172"
+    ],
+    [
+     "İleri zincir",
+     "LightGBM + Platt",
+     "0.066 [0.030–0.162]",
+     "0.119 [0.074–0.211]",
+     "0.79 [0.51–1.07]",
+     "0.138",
+     "0.172"
+    ],
+    [
+     "İleri zincir",
+     "LightGBM + izotonik",
+     "0.080 [0.040–0.211]",
+     "0.119 [0.076–0.237]",
+     "0.68 [0.38–0.92]",
+     "0.141",
+     "0.172"
+    ],
+    [
+     "İleri zincir",
+     "XGBoost",
+     "0.100 [0.062–0.234]",
+     "0.138 [0.090–0.260]",
+     "0.43 [0.25–0.59]",
+     "0.218",
+     "0.172"
+    ],
+    [
+     "İleri zincir",
+     "XGBoost + Platt",
+     "0.074 [0.030–0.198]",
+     "0.119 [0.074–0.232]",
+     "0.77 [0.42–1.03]",
+     "0.143",
+     "0.172"
+    ],
+    [
+     "İleri zincir",
+     "XGBoost + izotonik",
+     "0.078 [0.032–0.169]",
+     "0.110 [0.065–0.199]",
+     "0.72 [0.45–0.99]",
+     "0.153",
+     "0.172"
+    ],
+    [
+     "İleri zincir",
+     "TabPFN",
+     "0.074 [0.032–0.206]",
+     "0.122 [0.079–0.230]",
+     "0.59 [0.28–0.79]",
+     "0.152",
+     "0.172"
+    ]
+   ],
+   "w": [
+    2.2,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    1.4,
+    1.4
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 21. TabPFN ile diğer modellerin Brier skoru farkı (eşleştirilmiş ZAPE bootstrap; negatif fark TabPFN lehine)",
+   "head": [
+    "Protokol",
+    "Karşılaştırma",
+    "Brier farkı",
+    "%95 GA",
+    "p (Holm)",
+    "Anlamlı"
+   ],
+   "rows": [
+    [
+     "Tabakalı",
+     "TABPFN - LGBM",
+     "-0.0071",
+     "[-0.0155, +0.0051]",
+     "0.925",
+     "Hayır"
+    ],
+    [
+     "Tabakalı",
+     "TABPFN - XGB",
+     "-0.0073",
+     "[-0.0153, +0.0037]",
+     "0.870",
+     "Hayır"
+    ],
+    [
+     "Tabakalı",
+     "TABPFN - LGBM_SIG",
+     "-0.0039",
+     "[-0.0114, +0.0027]",
+     "0.925",
+     "Hayır"
+    ],
+    [
+     "Tabakalı",
+     "TABPFN - LGBM_ISO",
+     "-0.0029",
+     "[-0.0093, +0.0040]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "Tabakalı",
+     "TABPFN - XGB_SIG",
+     "-0.0008",
+     "[-0.0065, +0.0055]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "Tabakalı",
+     "TABPFN - XGB_ISO",
+     "-0.0015",
+     "[-0.0080, +0.0060]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "Tabakalı",
+     "TABPFN - LR",
+     "-0.0812",
+     "[-0.1038, -0.0597]",
+     "0.000",
+     "Evet"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TABPFN - LGBM",
+     "-0.0185",
+     "[-0.0309, -0.0049]",
+     "0.060",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TABPFN - XGB",
+     "-0.0232",
+     "[-0.0406, -0.0102]",
+     "0.000",
+     "Evet"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TABPFN - LGBM_SIG",
+     "-0.0024",
+     "[-0.0122, +0.0093]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TABPFN - LGBM_ISO",
+     "-0.0045",
+     "[-0.0141, +0.0063]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TABPFN - XGB_SIG",
+     "-0.0013",
+     "[-0.0090, +0.0081]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TABPFN - XGB_ISO",
+     "-0.0027",
+     "[-0.0114, +0.0059]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "ZAPE-gruplu",
+     "TABPFN - LR",
+     "-0.0939",
+     "[-0.1303, -0.0557]",
+     "0.000",
+     "Evet"
+    ],
+    [
+     "İleri zincir",
+     "TABPFN - LGBM",
+     "-0.0194",
+     "[-0.0511, -0.0027]",
+     "0.189",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "TABPFN - XGB",
+     "-0.0157",
+     "[-0.0442, +0.0014]",
+     "0.325",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "TABPFN - LGBM_SIG",
+     "+0.0029",
+     "[-0.0153, +0.0255]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "TABPFN - LGBM_ISO",
+     "+0.0027",
+     "[-0.0147, +0.0239]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "TABPFN - XGB_SIG",
+     "+0.0031",
+     "[-0.0121, +0.0220]",
+     "1.000",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "TABPFN - XGB_ISO",
+     "+0.0119",
+     "[-0.0019, +0.0379]",
+     "0.384",
+     "Hayır"
+    ],
+    [
+     "İleri zincir",
+     "TABPFN - LR",
+     "-0.0400",
+     "[-0.0721, +0.0002]",
+     "0.312",
+     "Hayır"
+    ]
+   ],
+   "w": [
+    2.2,
+    6.0,
+    2.0,
+    3.2,
+    1.6,
+    1.4
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "p",
+   "x": "Ham LightGBM ve XGBoost olasılıkları abartılıdır (ZAPE-gruplu ortalama tahmin 0.22 ve 0.24, gerçek oran 0.16; kalibrasyon eğimi 0.57 ve 0.62, yani aşırı uç değerler). LR'nin ortalama tahmini 0.43'dir; sınıf dengeleme nedeniyle tüm olasılıkları yukarı kaymıştır. Platt ve izotonik kalibrasyon ECE'yi 0.10'den 0.032–0.041 aralığına indirir ve ortalama tahmini gerçek orana yaklaştırır; Brier skoru da düşer. TabPFN sınıf ağırlığı kullanmadığı için ek kalibrasyon olmadan ECE 0.029, Brier 0.086, eğim 0.76 verir. ZAPE-gruplu protokolde TabPFN'in Brier skoru XGBoost, LR modellerinden anlamlı olarak düşüktür; kalibre edilmiş ağaçlarla farkı anlamlı değildir (Tablo 21). Yani kalibrasyon açısından TabPFN ile kalibre ağaçlar eşdeğerdir."
+  },
+  {
+   "t": "p",
+   "x": "İleri zincirde tüm modellerin kalibrasyonu bozulur; çünkü 2024 ve 2025'te uygunsuzluk oranı eğitim yıllarından çok farklıdır (sırasıyla %9 ve %74). Kalibrasyon, eğitim dönemindeki numune politikasına bağlıdır ve politika değiştiğinde yeniden yapılmalıdır."
+  },
+  {
+   "t": "h2",
+   "x": "8.7 Alarm bütçeleri"
+  },
+  {
+   "t": "p",
+   "x": "Alarm bütçesi, laboratuvarın öncelikli inceleyebileceği numune oranıdır: %10 bütçe, en riskli görülen %10 numune için alarm verilmesi demektir. Tablo 22, bu alarmların gerçek uygunsuzlukların ne kadarını yakaladığını (yakalama oranı) ve alarmların ne kadarının doğru çıktığını (alarm kesinliği) gösterir. Bütçe, ilgili alt kümenin içinde uygulanmıştır (rutin için rutin numunelerin %10'u)."
+  },
+  {
+   "t": "fig",
+   "path": "results/f_son_asama/sekiller/S7_alarm.png",
+   "cap": "Şekil 7. Alarm bütçesine göre yakalanan uygunsuzluk oranı (ZAPE-gruplu).",
+   "w": 16
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 22. Alarm bütçelerinde yakalama oranı / alarm kesinliği (ZAPE-gruplu; tam bellek, aksi belirtilmedikçe)",
+   "head": [
+    "Alt küme (uygunsuz/n)",
+    "Model",
+    "%5",
+    "%10",
+    "%15",
+    "%20",
+    "%30"
+   ],
+   "rows": [
+    [
+     "Tümü (82/522)",
+     "Yalnız klor",
+     "5% / 15%",
+     "17% / 26%",
+     "23% / 24%",
+     "33% / 26%",
+     "48% / 25%"
+    ],
+    [
+     "Tümü (82/522)",
+     "LightGBM (bellek yok)",
+     "20% / 59%",
+     "38% / 58%",
+     "46% / 48%",
+     "61% / 48%",
+     "73% / 38%"
+    ],
+    [
+     "Tümü (82/522)",
+     "LR",
+     "21% / 63%",
+     "41% / 64%",
+     "55% / 57%",
+     "63% / 50%",
+     "82% / 43%"
+    ],
+    [
+     "Tümü (82/522)",
+     "LightGBM",
+     "26% / 78%",
+     "43% / 66%",
+     "61% / 63%",
+     "68% / 53%",
+     "83% / 43%"
+    ],
+    [
+     "Tümü (82/522)",
+     "XGBoost",
+     "24% / 74%",
+     "40% / 62%",
+     "60% / 62%",
+     "70% / 54%",
+     "83% / 43%"
+    ],
+    [
+     "Tümü (82/522)",
+     "TabPFN",
+     "22% / 67%",
+     "44% / 68%",
+     "59% / 61%",
+     "74% / 58%",
+     "85% / 45%"
+    ],
+    [
+     "Tümü (82/522)",
+     "LightGBM + izotonik",
+     "22% / 67%",
+     "41% / 64%",
+     "61% / 63%",
+     "70% / 54%",
+     "82% / 43%"
+    ],
+    [
+     "Rutin (25/390)",
+     "Yalnız klor",
+     "16% / 20%",
+     "36% / 23%",
+     "56% / 24%",
+     "64% / 21%",
+     "80% / 17%"
+    ],
+    [
+     "Rutin (25/390)",
+     "LightGBM (bellek yok)",
+     "12% / 15%",
+     "24% / 15%",
+     "48% / 20%",
+     "60% / 19%",
+     "72% / 15%"
+    ],
+    [
+     "Rutin (25/390)",
+     "LR",
+     "32% / 40%",
+     "48% / 31%",
+     "60% / 25%",
+     "60% / 19%",
+     "64% / 14%"
+    ],
+    [
+     "Rutin (25/390)",
+     "LightGBM",
+     "32% / 40%",
+     "48% / 31%",
+     "60% / 25%",
+     "60% / 19%",
+     "64% / 14%"
+    ],
+    [
+     "Rutin (25/390)",
+     "XGBoost",
+     "32% / 40%",
+     "48% / 31%",
+     "60% / 25%",
+     "60% / 19%",
+     "60% / 13%"
+    ],
+    [
+     "Rutin (25/390)",
+     "TabPFN",
+     "32% / 40%",
+     "52% / 33%",
+     "60% / 25%",
+     "64% / 21%",
+     "76% / 16%"
+    ],
+    [
+     "Rutin (25/390)",
+     "LightGBM + izotonik",
+     "36% / 45%",
+     "44% / 28%",
+     "56% / 24%",
+     "60% / 19%",
+     "60% / 13%"
+    ],
+    [
+     "Soruşturma (57/132)",
+     "Yalnız klor",
+     "4% / 29%",
+     "9% / 36%",
+     "16% / 45%",
+     "19% / 41%",
+     "35% / 50%"
+    ],
+    [
+     "Soruşturma (57/132)",
+     "LightGBM (bellek yok)",
+     "11% / 86%",
+     "19% / 79%",
+     "28% / 80%",
+     "40% / 85%",
+     "56% / 80%"
+    ],
+    [
+     "Soruşturma (57/132)",
+     "LR",
+     "7% / 57%",
+     "19% / 79%",
+     "23% / 65%",
+     "33% / 70%",
+     "49% / 70%"
+    ],
+    [
+     "Soruşturma (57/132)",
+     "LightGBM",
+     "9% / 71%",
+     "19% / 79%",
+     "30% / 85%",
+     "40% / 85%",
+     "51% / 72%"
+    ],
+    [
+     "Soruşturma (57/132)",
+     "XGBoost",
+     "9% / 71%",
+     "19% / 79%",
+     "30% / 85%",
+     "37% / 78%",
+     "51% / 72%"
+    ],
+    [
+     "Soruşturma (57/132)",
+     "TabPFN",
+     "5% / 43%",
+     "16% / 64%",
+     "26% / 75%",
+     "35% / 74%",
+     "51% / 72%"
+    ],
+    [
+     "Soruşturma (57/132)",
+     "LightGBM + izotonik",
+     "9% / 71%",
+     "21% / 86%",
+     "28% / 80%",
+     "37% / 78%",
+     "51% / 72%"
+    ]
+   ],
+   "w": [
+    3.4,
+    3.6,
+    1.8,
+    1.8,
+    1.8,
+    1.8,
+    1.8
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "p",
+   "x": "Tüm numunelerde bellekli modeller %15 bütçeyle uygunsuzlukların yaklaşık %60'ını yakalarken yalnız klor %23'ünü yakalar. Ancak bu fark alt kümelerde kaybolur: rutin numunelerde %20 ve üzeri bütçelerde yalnız klor bellekli modellere eşit ya da onlardan iyidir. Bellekli modellerin rutinde avantajı yalnızca çok küçük bütçelerde (%5–10) görülür. Genel tablodaki üstünlüğün önemli bir kısmı, modellerin soruşturma numunelerini bütçenin başına yerleştirmesinden kaynaklanır."
+  },
+  {
+   "t": "h2",
+   "x": "8.8 Vekil testi ve duyarlılık analizleri"
+  },
+  {
+   "t": "p",
+   "x": "Numune türü modele verilmese de özellikler onu dolaylı olarak taşıyabilir. Bunu ölçmek için aynı özelliklerle hedef yerine numune türünü (soruşturma mı?) tahmin eden bir LightGBM modeli ZAPE-gruplu doğrulamayla eğitilmiştir (Şekil 8)."
+  },
+  {
+   "t": "fig",
+   "path": "results/f_son_asama/sekiller/S8_vekil.png",
+   "cap": "Şekil 8. Özellik setlerinin numune türünü ayırt etme gücü (ZAPE-gruplu, ROC-AUC). 0.5 = hiç bilgi yok.",
+   "w": 12
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 23. Vekil testi",
+   "head": [
+    "Test",
+    "ROC-AUC",
+    "PR-AUC",
+    "Pozitif oranı"
+   ],
+   "rows": [
+    [
+     "Yalnız numune türü → uygunsuzluk",
+     "0.762",
+     "0.348",
+     "0.157"
+    ],
+    [
+     "TABAN → numune türü",
+     "0.763",
+     "0.539",
+     "0.253"
+    ],
+    [
+     "TABAN + KALİTE → numune türü",
+     "0.881",
+     "0.815",
+     "0.253"
+    ],
+    [
+     "TABAN + DAVRANIŞ → numune türü",
+     "0.995",
+     "0.988",
+     "0.253"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ → numune türü",
+     "0.994",
+     "0.987",
+     "0.253"
+    ],
+    [
+     "KATI → numune türü",
+     "0.678",
+     "0.541",
+     "0.253"
+    ],
+    [
+     "KATI + KALİTE + DAVRANIŞ → numune türü",
+     "0.995",
+     "0.987",
+     "0.253"
+    ]
+   ],
+   "w": [
+    7.5,
+    2.5,
+    2.5,
+    2.5
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "p",
+   "x": "TABAN özellikleri bile numune türünü ROC-AUC 0.76 ile ayırır. Bunun somut bir nedeni bulunmuştur: klor talebi göstergesi (DEMANDA_CLORO_PROXY) yalnızca 132 rutin numunede doludur ve hiçbir soruşturma numunesinde dolu değildir; klor ise yalnızca soruşturma numunelerinde eksiktir (15 numune). Boş değer deseni numune türünü ele vermektedir. Örnekleme davranışı özellikleri eklendiğinde tür neredeyse kusursuz ayırt edilir (ROC-AUC 0.995): soruşturma numuneleri kısa aralıklarla ve az geçmişi olan bölgelerden alınır."
+  },
+  {
+   "t": "h3",
+   "x": "Katı özellik seti"
+  },
+  {
+   "t": "p",
+   "x": "Numune anında kesin bilinmeyen ya da türü ele veren özellikler çıkarılarak bir KATI set oluşturulmuştur: serbest klor, ay, klor < 0.2 bayrağı ve D−1 ve öncesi hava özellikleri (numune günü hava değerleri, PHI_TERMAL_KLOR, DEMANDA_CLORO_PROXY ve bilgi taşımayan FLAG_CLORO_NULO çıkarıldı)."
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 24. KATI set ile TABAN tabanlı setin karşılaştırması (ZAPE-gruplu, 3 tohum)",
+   "head": [
+    "Set",
+    "Model",
+    "Test",
+    "PR-AUC (KATI)",
+    "PR-AUC (TABAN tabanlı)",
+    "ROC-AUC (KATI)",
+    "ROC-AUC (TABAN tabanlı)"
+   ],
+   "rows": [
+    [
+     "KATI",
+     "LR",
+     "Tümü",
+     "0.292",
+     "0.312",
+     "0.713",
+     "0.718"
+    ],
+    [
+     "KATI",
+     "LR",
+     "Rutin",
+     "0.128",
+     "0.272",
+     "0.669",
+     "0.736"
+    ],
+    [
+     "KATI",
+     "LR",
+     "Soruşturma",
+     "0.652",
+     "0.682",
+     "0.747",
+     "0.766"
+    ],
+    [
+     "KATI",
+     "LightGBM",
+     "Tümü",
+     "0.518",
+     "0.504",
+     "0.822",
+     "0.828"
+    ],
+    [
+     "KATI",
+     "LightGBM",
+     "Rutin",
+     "0.189",
+     "0.162",
+     "0.756",
+     "0.759"
+    ],
+    [
+     "KATI",
+     "LightGBM",
+     "Soruşturma",
+     "0.798",
+     "0.788",
+     "0.844",
+     "0.841"
+    ],
+    [
+     "KATI",
+     "XGBoost",
+     "Tümü",
+     "0.514",
+     "0.473",
+     "0.810",
+     "0.810"
+    ],
+    [
+     "KATI",
+     "XGBoost",
+     "Rutin",
+     "0.187",
+     "0.150",
+     "0.746",
+     "0.726"
+    ],
+    [
+     "KATI",
+     "XGBoost",
+     "Soruşturma",
+     "0.787",
+     "0.771",
+     "0.823",
+     "0.840"
+    ],
+    [
+     "KATI + KALİTE + DAVRANIŞ",
+     "LR",
+     "Tümü",
+     "0.571",
+     "0.546",
+     "0.856",
+     "0.857"
+    ],
+    [
+     "KATI + KALİTE + DAVRANIŞ",
+     "LR",
+     "Rutin",
+     "0.312",
+     "0.342",
+     "0.757",
+     "0.759"
+    ],
+    [
+     "KATI + KALİTE + DAVRANIŞ",
+     "LR",
+     "Soruşturma",
+     "0.664",
+     "0.635",
+     "0.737",
+     "0.737"
+    ],
+    [
+     "KATI + KALİTE + DAVRANIŞ",
+     "LightGBM",
+     "Tümü",
+     "0.605",
+     "0.603",
+     "0.865",
+     "0.869"
+    ],
+    [
+     "KATI + KALİTE + DAVRANIŞ",
+     "LightGBM",
+     "Rutin",
+     "0.293",
+     "0.260",
+     "0.746",
+     "0.750"
+    ],
+    [
+     "KATI + KALİTE + DAVRANIŞ",
+     "LightGBM",
+     "Soruşturma",
+     "0.725",
+     "0.734",
+     "0.807",
+     "0.823"
+    ],
+    [
+     "KATI + KALİTE + DAVRANIŞ",
+     "XGBoost",
+     "Tümü",
+     "0.653",
+     "0.602",
+     "0.870",
+     "0.865"
+    ],
+    [
+     "KATI + KALİTE + DAVRANIŞ",
+     "XGBoost",
+     "Rutin",
+     "0.300",
+     "0.257",
+     "0.752",
+     "0.742"
+    ],
+    [
+     "KATI + KALİTE + DAVRANIŞ",
+     "XGBoost",
+     "Soruşturma",
+     "0.777",
+     "0.720",
+     "0.824",
+     "0.804"
+    ]
+   ],
+   "w": [
+    4.0,
+    1.8,
+    2.0,
+    2.0,
+    2.4,
+    2.0,
+    2.4
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "p",
+   "x": "Ağaç modellerinde KATI setle PR-AUC farkları -0.01 ile +0.06 arasındadır ve çoğunlukla KATI set lehinedir. Tek belirgin düşüş, bellek kullanmayan LR'nin rutin testindedir (0.27 → 0.13); bellek eklendiğinde bu fark kapanır. Tür sızıntısı azalır (KATI → tür ROC-AUC 0.68) ama bellek eklendiğinde yeniden 0.995'e çıkar. Bu, raporlanan sonuçların numune günü havasına ya da laboratuvar kaynaklı bulanıklığa dayanmadığını; tür bilgisinin asıl taşıyıcısının bölge belleği olduğunu gösterir."
+  },
+  {
+   "t": "h3",
+   "x": "Ay-bloklu doğrulama"
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 25. Ay-bloklu doğrulama ile ZAPE-gruplu doğrulamanın karşılaştırması",
+   "head": [
+    "Özellik seti",
+    "Model",
+    "Test",
+    "PR-AUC (ay-blok)",
+    "PR-AUC (ZAPE)",
+    "ROC-AUC (ay-blok)",
+    "ROC-AUC (ZAPE)"
+   ],
+   "rows": [
+    [
+     "TABAN",
+     "Yalnız klor",
+     "Tümü",
+     "0.281",
+     "0.278",
+     "0.720",
+     "0.717"
+    ],
+    [
+     "TABAN",
+     "Yalnız klor",
+     "Rutin",
+     "0.270",
+     "0.270",
+     "0.847",
+     "0.847"
+    ],
+    [
+     "TABAN",
+     "Yalnız klor",
+     "Soruşturma",
+     "0.529",
+     "0.526",
+     "0.658",
+     "0.652"
+    ],
+    [
+     "TABAN",
+     "LR",
+     "Tümü",
+     "0.339",
+     "0.312",
+     "0.735",
+     "0.718"
+    ],
+    [
+     "TABAN",
+     "LR",
+     "Rutin",
+     "0.258",
+     "0.272",
+     "0.751",
+     "0.736"
+    ],
+    [
+     "TABAN",
+     "LR",
+     "Soruşturma",
+     "0.712",
+     "0.682",
+     "0.780",
+     "0.766"
+    ],
+    [
+     "TABAN",
+     "LightGBM",
+     "Tümü",
+     "0.504",
+     "0.504",
+     "0.829",
+     "0.828"
+    ],
+    [
+     "TABAN",
+     "LightGBM",
+     "Rutin",
+     "0.184",
+     "0.162",
+     "0.780",
+     "0.759"
+    ],
+    [
+     "TABAN",
+     "LightGBM",
+     "Soruşturma",
+     "0.765",
+     "0.788",
+     "0.836",
+     "0.841"
+    ],
+    [
+     "TABAN",
+     "XGBoost",
+     "Tümü",
+     "0.490",
+     "0.473",
+     "0.823",
+     "0.810"
+    ],
+    [
+     "TABAN",
+     "XGBoost",
+     "Rutin",
+     "0.156",
+     "0.150",
+     "0.762",
+     "0.726"
+    ],
+    [
+     "TABAN",
+     "XGBoost",
+     "Soruşturma",
+     "0.744",
+     "0.771",
+     "0.823",
+     "0.840"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "LR",
+     "Tümü",
+     "0.602",
+     "0.546",
+     "0.885",
+     "0.857"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "LR",
+     "Rutin",
+     "0.372",
+     "0.342",
+     "0.818",
+     "0.759"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "LR",
+     "Soruşturma",
+     "0.710",
+     "0.635",
+     "0.795",
+     "0.737"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "LightGBM",
+     "Tümü",
+     "0.656",
+     "0.603",
+     "0.883",
+     "0.869"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "LightGBM",
+     "Rutin",
+     "0.288",
+     "0.260",
+     "0.790",
+     "0.750"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "LightGBM",
+     "Soruşturma",
+     "0.787",
+     "0.734",
+     "0.826",
+     "0.823"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "XGBoost",
+     "Tümü",
+     "0.660",
+     "0.602",
+     "0.887",
+     "0.865"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "XGBoost",
+     "Rutin",
+     "0.302",
+     "0.257",
+     "0.788",
+     "0.742"
+    ],
+    [
+     "TABAN + KALİTE + DAVRANIŞ",
+     "XGBoost",
+     "Soruşturma",
+     "0.781",
+     "0.720",
+     "0.834",
+     "0.804"
+    ]
+   ],
+   "w": [
+    4.2,
+    1.8,
+    1.9,
+    2.1,
+    2.0,
+    2.2,
+    2.0
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "p",
+   "x": "Soruşturma numuneleri tek belediyede ve yakın tarihlerde toplandığı için, modelin ortak hava değerlerini bir “tarih parmak izi” gibi kullanması olasıydı. Aynı yıl-aydaki tüm numuneleri birlikte tutan ay-bloklu doğrulamada başarı düşmemiştir; bu nedenle sonuçlar yakın tarihli kampanyaların ezberlenmesiyle açıklanamaz."
+  },
+  {
+   "t": "h1",
+   "x": "9. Tartışma: araştırma sorusunun yanıtı"
+  },
+  {
+   "t": "p",
+   "x": "Modeller hem su kalitesi riskini hem de numune alma politikasını öğrenmektedir; ikisi bu veride birbirinden kolayca ayrılamaz. Kanıtları iki gruba ayırmak mümkündür:"
+  },
+  {
+   "t": "p",
+   "x": "Gerçek risk öğrenildiğini gösteren bulgular:"
+  },
+  {
+   "t": "bullets",
+   "x": [
+    "Serbest klor tek başına rutin numunelerde ROC-AUC 0.85 verir; düşük klor gerçek bir fiziksel risk göstergesidir ve 2024'teki politika kırılmasından etkilenmemiştir.",
+    "Bölge belleğinde kazancın çoğu su kalitesi geçmişinden (geçmiş uygunsuzluk, geçmiş klor) gelir; ağaç modellerinde örnekleme davranışı bunun üzerine katkı yapmaz.",
+    "Sonuçlar numune günü hava değerleri ve bulanıklık çıkarıldığında, ayrıca tekrar numuneleri veya aynı aydaki numuneler ayrıldığında değişmez."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Politikanın öğrenildiğini gösteren bulgular:"
+  },
+  {
+   "t": "bullets",
+   "x": [
+    "Numune türü tek başına uygunsuzluğu ROC-AUC 0.76 ile ayırır ve bellek özellikleri türü ROC-AUC 0.99 ile geri üretir. Rutin izleme yalnızca 7 bölgede yapıldığı için bölgenin ne kadar süredir ve ne sıklıkla izlendiği, numunenin rutin mi soruşturma mı olduğunu fiilen söyler.",
+    "Genel başarının büyük kısmı soruşturma numunelerinden gelir; rutin numunelerde hiçbir model yalnız klordan anlamlı biçimde iyi değildir.",
+    "Soğuk başlangıçta bellekli modeller bellek kullanmayan modelin gerisine düşer, çünkü “geçmiş yok” durumunu “soruşturma” olarak öğrenmişlerdir.",
+    "2024'te soruşturma geniş bir taramaya dönüştüğünde bellekli modeller rastgeleden kötü sıralama yapmış, yalnız klor çalışmaya devam etmiştir."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Uygulama açısından sonuç: Bir su idaresi bu sistemi rutin izlemede erken uyarı için kullanacaksa beklenen başarı rutin alt kümedeki başarıdır, tüm verideki değil. Bu senaryoda önerilen kurulum, düşük klor eşiğini temel almak ve bölgenin geçmiş sonuçlarından gelen bilgiyi küçük bir alarm bütçesinde (%5–10) önceliklendirme için eklemektir. Soruşturma sürecindeki takip numuneleri için ise bellekli modeller belirgin biçimde daha yararlıdır. Model olasılıkları kullanılacaksa kalibrasyon zorunludur ve numune politikası değiştiğinde yenilenmelidir."
+  },
+  {
+   "t": "h1",
+   "x": "10. Sınırlılıklar"
+  },
+  {
+   "t": "bullets",
+   "x": [
+    "Veri küçüktür (522 numune, 82 uygunsuz, 72 bölge); rutin alt kümede yalnızca 25 uygunsuz numune vardır. Bu nedenle rutin sonuçların güven aralıkları çok geniştir ve 0.1 düzeyindeki farklar kesin olarak ayırt edilemez.",
+    "Rutin izleme yalnızca 7 bölgede yapılmıştır; rutin sonuçların bölge düzeyindeki genellenebilirliği bu kadar az bölgeyle sınırlıdır.",
+    "Bölgelerin 69'u tek bir belediyededir (Chaves) ve tüm soruşturma numuneleri oradandır; belediyeler arası genelleme ayrıca test edilememiştir.",
+    "Numune türü zamanla iç içedir (2025'te yalnız soruşturma); tür etkisi ile yıl etkisi tam olarak ayrıştırılamaz.",
+    "Soruşturma kararının nedenleri (şikâyet, önceki pozitif, bakım çalışması vb.) veride yoktur; bu nedenle politikanın hangi bölümünün öğrenildiği daha ince ayrıştırılamamıştır.",
+    "Hava verisi belediye merkezleri için yeniden analiz (ERA5) verisidir; bölge düzeyinde yerel ölçüm değildir.",
+    "TabPFN CPU'da çalıştırıldığı için aday ayar sayısı dört ile sınırlı tutulmuştur."
+   ]
+  },
+  {
+   "t": "h1",
+   "x": "11. Yeniden üretim ve kod haritası"
+  },
+  {
+   "t": "p",
+   "x": "Tüm kod GitHub deposunda (AfraORDULU/tech4aqua) bulunur. Ham veri ve işlenmiş veri dosyaları depoya konmamıştır; ham veri Mendeley paketinden indirilip data/raw/01_Data klasörüne konmalı, ardından python -m src.build_dataset çalıştırılmalıdır. Hava verisi Open-Meteo arşivinden indirilip data/external/open_meteo_daily.csv olarak kaydedilmelidir."
+  },
+  {
+   "t": "table",
+   "cap": "Tablo 26. Dosyalar ve görevleri",
+   "head": [
+    "Dosya",
+    "Görevi"
+   ],
+   "rows": [
+    [
+     "src/build_dataset.py",
+     "Ham kayıtlardan etiketi düzeltilmiş veri setini üretir (data/processed/tech4aqua_labeled.csv)"
+    ],
+    [
+     "src/data.py",
+     "Veriyi yükler, hedefi (y) ve analiz sütunlarını tanımlar"
+    ],
+    [
+     "src/weather.py, src/weather_cnn.py",
+     "Open-Meteo günlük verisinden D−1 ve öncesi hava özellikleri"
+    ],
+    [
+     "src/history.py",
+     "Bölge belleği (2 gün laboratuvar gecikmeli geçmiş özellikleri)"
+    ],
+    [
+     "src/validation.py",
+     "ZAPE-gruplu bölme ve aynı belediye-günü temizliği"
+    ],
+    [
+     "src/ablation.py",
+     "TABAN özellikleri, model kurulumları, aday ayarlar, ileri zincir"
+    ],
+    [
+     "src/final.py",
+     "Son aşama: özellik setleri, örnekleme davranışı özellikleri, olay grupları, kalibre modeller, yalnız klor, çalıştırıcı"
+    ],
+    [
+     "experiments/f_son_asama.py",
+     "119 deneyin tamamı (bellek, numune türü, olay, kalibrasyon)"
+    ],
+    [
+     "experiments/f_ozet.py",
+     "Tüm özet tablolar, güven aralıkları, eşleştirilmiş testler, Holm"
+    ],
+    [
+     "experiments/f_vekil.py, f_duyarlilik.py, f_ayblok.py",
+     "Vekil testi, katı set ve ay-bloklu duyarlılık analizleri"
+    ],
+    [
+     "experiments/f_sekiller.py, f_rapor_veri.py",
+     "Şekiller ve bu raporun tablo içeriği"
+    ],
+    [
+     "results/f_son_asama/",
+     "Test-dışı tahminler (oof/), özet tablolar (ozet/), şekiller (sekiller/)"
+    ]
+   ],
+   "w": [
+    6.0,
+    10.0
+   ],
+   "note": null,
+   "small": false
+  },
+  {
+   "t": "p",
+   "x": "Çalıştırma sırası: python -m src.build_dataset → python -m experiments.f_son_asama → python -m experiments.f_vekil → python -m experiments.f_duyarlilik → python -m experiments.f_ayblok → python -m experiments.f_ozet → python -m experiments.f_sekiller. TabPFN için TABPFN_MODEL_PATH ortam değişkeni kontrol noktası dosyasını göstermelidir. Kullanılan sürümler: lightgbm 4.7.0, xgboost 3.4.1, tabpfn 9.2.0, scikit-learn, pandas, numpy."
+  },
+  {
+   "t": "p",
+   "x": "Yapay zekâ araçlarının kullanımı: Kodlama, analiz ve metin düzenleme aşamalarında yapay zekâ tabanlı bir asistandan yararlanılmıştır. Tüm deney tasarımı kararları, sonuçların kontrolü ve yorumu proje ekibine aittir; rapordaki tüm sayılar depodaki kodla yeniden üretilebilir."
+  },
+  {
+   "t": "h1",
+   "x": "Kaynaklar"
+  },
+  {
+   "t": "ref",
+   "x": "Chen, T., Guestrin, C. 2016. “XGBoost: A scalable tree boosting system”, Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785–794. DOI: 10.1145/2939672.2939785."
+  },
+  {
+   "t": "ref",
+   "x": "de Castro Paula, R., Sakurada, L., Varanda, M. J., Leitão, P., Soares, J., Teixeira, C. 2026. “Tech4Aqua: Multiparametric physicochemical and meteorological dataset with domain-driven feature engineering for microbiological water quality early warning in Northern Portuguese reservoirs”, Mendeley Data, sürüm 1. DOI: 10.17632/wsdv84866b.1."
+  },
+  {
+   "t": "ref",
+   "x": "Efron, B., Tibshirani, R. J. 1993. An Introduction to the Bootstrap. Chapman & Hall, New York."
+  },
+  {
+   "t": "ref",
+   "x": "Guo, C., Pleiss, G., Sun, Y., Weinberger, K. Q. 2017. “On calibration of modern neural networks”, Proceedings of the 34th International Conference on Machine Learning, PMLR 70, 1321–1330."
+  },
+  {
+   "t": "ref",
+   "x": "Hersbach, H., Bell, B., Berrisford, P. vd. 2020. “The ERA5 global reanalysis”, Quarterly Journal of the Royal Meteorological Society, 146 (730), 1999–2049. DOI: 10.1002/qj.3803."
+  },
+  {
+   "t": "ref",
+   "x": "Hollmann, N., Müller, S., Purucker, L., Krishnakumar, A., Körfer, M., Hoo, S. B., Schirrmeister, R. T., Hutter, F. 2025. “Accurate predictions on small data with a tabular foundation model”, Nature, 637 (8045), 319–326. DOI: 10.1038/s41586-024-08328-6."
+  },
+  {
+   "t": "ref",
+   "x": "Holm, S. 1979. “A simple sequentially rejective multiple test procedure”, Scandinavian Journal of Statistics, 6 (2), 65–70."
+  },
+  {
+   "t": "ref",
+   "x": "Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., Liu, T.-Y. 2017. “LightGBM: A highly efficient gradient boosting decision tree”, Advances in Neural Information Processing Systems 30, 3146–3154."
+  },
+  {
+   "t": "ref",
+   "x": "Platt, J. 1999. “Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods”, Advances in Large Margin Classifiers (ed. A. J. Smola, P. Bartlett, B. Schölkopf, D. Schuurmans), MIT Press, 61–74."
+  },
+  {
+   "t": "ref",
+   "x": "Roberts, D. R., Bahn, V., Ciuti, S. vd. 2017. “Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure”, Ecography, 40 (8), 913–929. DOI: 10.1111/ecog.02881."
+  },
+  {
+   "t": "ref",
+   "x": "Saito, T., Rehmsmeier, M. 2015. “The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets”, PLOS ONE, 10 (3), e0118432. DOI: 10.1371/journal.pone.0118432."
+  },
+  {
+   "t": "ref",
+   "x": "Zadrozny, B., Elkan, C. 2002. “Transforming classifier scores into accurate multiclass probability estimates”, Proceedings of the Eighth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 694–699. DOI: 10.1145/775047.775151."
+  },
+  {
+   "t": "ref",
+   "x": "Zippenfenig, P. 2023. Open-Meteo.com Weather API [Yazılım]. Zenodo. DOI: 10.5281/zenodo.7970649."
+  },
+  {
+   "t": "pb"
+  },
+  {
+   "t": "h1",
+   "x": "Ek A. Tam sonuç tablosu (tüm test numuneleri)"
+  },
+  {
+   "t": "p",
+   "x": "Aşağıdaki tablo, tüm veriyle eğitilen modellerin her protokol ve özellik seti için sonuçlarını verir. Rutin/soruşturma alt kümeleri, numune türüne göre eğitim, olay gruplaması ve kalibre modeller dahil tüm kombinasyonlar (her biri ROC-AUC, PR-AUC, F1 ve Recall için %95 güven aralıklarıyla) ekteki Excel dosyasındadır."
+  },
+  {
+   "t": "table",
+   "cap": "Tablo A1. ZAPE-gruplu (n = 522, uygunsuz = 82, pozitif oranı %15.7, ZAPE = 72)",
+   "head": [
+    "Model",
+    "Özellik seti",
+    "ROC-AUC",
+    "PR-AUC",
+    "F1",
+    "Recall"
+   ],
+   "rows": [
+    [
+     "Yalnız klor",
+     "TABAN",
+     "0.72 [0.61–0.79]",
+     "0.28 [0.16–0.47]",
+     "0.39 [0.26–0.58]",
+     "0.71 [0.58–0.81]"
+    ],
+    [
+     "LR",
+     "TABAN",
+     "0.72 [0.64–0.79]",
+     "0.31 [0.21–0.53]",
+     "0.37 [0.26–0.53]",
+     "0.59 [0.47–0.70]"
+    ],
+    [
+     "LR",
+     "TABAN + KALİTE",
+     "0.77 [0.68–0.83]",
+     "0.46 [0.31–0.65]",
+     "0.50 [0.35–0.61]",
+     "0.48 [0.33–0.59]"
+    ],
+    [
+     "LR",
+     "TABAN + DAVRANIŞ",
+     "0.81 [0.74–0.87]",
+     "0.48 [0.36–0.62]",
+     "0.50 [0.39–0.62]",
+     "0.63 [0.52–0.75]"
+    ],
+    [
+     "LR",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.86 [0.80–0.90]",
+     "0.55 [0.43–0.68]",
+     "0.57 [0.46–0.66]",
+     "0.71 [0.57–0.84]"
+    ],
+    [
+     "LightGBM",
+     "TABAN",
+     "0.83 [0.76–0.89]",
+     "0.50 [0.34–0.72]",
+     "0.51 [0.38–0.65]",
+     "0.67 [0.56–0.79]"
+    ],
+    [
+     "LightGBM",
+     "TABAN + KALİTE",
+     "0.87 [0.81–0.91]",
+     "0.60 [0.48–0.76]",
+     "0.58 [0.48–0.69]",
+     "0.63 [0.53–0.75]"
+    ],
+    [
+     "LightGBM",
+     "TABAN + DAVRANIŞ",
+     "0.85 [0.79–0.91]",
+     "0.55 [0.42–0.72]",
+     "0.56 [0.44–0.68]",
+     "0.66 [0.50–0.84]"
+    ],
+    [
+     "LightGBM",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.87 [0.81–0.92]",
+     "0.60 [0.48–0.77]",
+     "0.59 [0.48–0.71]",
+     "0.65 [0.51–0.80]"
+    ],
+    [
+     "XGBoost",
+     "TABAN",
+     "0.81 [0.74–0.88]",
+     "0.47 [0.31–0.73]",
+     "0.46 [0.33–0.67]",
+     "0.72 [0.59–0.86]"
+    ],
+    [
+     "XGBoost",
+     "TABAN + KALİTE",
+     "0.86 [0.81–0.91]",
+     "0.61 [0.46–0.77]",
+     "0.60 [0.49–0.71]",
+     "0.63 [0.51–0.75]"
+    ],
+    [
+     "XGBoost",
+     "TABAN + DAVRANIŞ",
+     "0.86 [0.80–0.91]",
+     "0.59 [0.47–0.73]",
+     "0.59 [0.47–0.71]",
+     "0.65 [0.48–0.82]"
+    ],
+    [
+     "XGBoost",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.87 [0.81–0.91]",
+     "0.60 [0.47–0.75]",
+     "0.63 [0.53–0.74]",
+     "0.70 [0.56–0.84]"
+    ],
+    [
+     "TabPFN",
+     "TABAN",
+     "0.81 [0.75–0.88]",
+     "0.48 [0.33–0.72]",
+     "0.44 [0.31–0.64]",
+     "0.68 [0.55–0.81]"
+    ],
+    [
+     "TabPFN",
+     "TABAN + KALİTE",
+     "0.88 [0.83–0.92]",
+     "0.56 [0.44–0.71]",
+     "0.63 [0.52–0.73]",
+     "0.71 [0.58–0.81]"
+    ],
+    [
+     "TabPFN",
+     "TABAN + DAVRANIŞ",
+     "0.86 [0.80–0.89]",
+     "0.52 [0.40–0.67]",
+     "0.58 [0.47–0.70]",
+     "0.70 [0.55–0.84]"
+    ],
+    [
+     "TabPFN",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.88 [0.83–0.92]",
+     "0.59 [0.45–0.74]",
+     "0.65 [0.53–0.75]",
+     "0.72 [0.58–0.87]"
+    ],
+    [
+     "LightGBM + Platt",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.87 [0.81–0.92]",
+     "0.60 [0.48–0.76]",
+     "0.59 [0.45–0.70]",
+     "0.77 [0.62–0.89]"
+    ],
+    [
+     "LightGBM + izotonik",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.86 [0.80–0.91]",
+     "0.57 [0.44–0.73]",
+     "0.57 [0.42–0.71]",
+     "0.73 [0.58–0.87]"
+    ],
+    [
+     "XGBoost + Platt",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.86 [0.81–0.91]",
+     "0.59 [0.46–0.75]",
+     "0.60 [0.49–0.70]",
+     "0.77 [0.63–0.89]"
+    ],
+    [
+     "XGBoost + izotonik",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.86 [0.80–0.91]",
+     "0.60 [0.47–0.74]",
+     "0.62 [0.51–0.72]",
+     "0.73 [0.58–0.87]"
+    ]
+   ],
+   "w": [
+    2.6,
+    4.0,
+    2.4,
+    2.4,
+    2.4,
+    2.4
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "table",
+   "cap": "Tablo A2. Tabakalı (n = 522, uygunsuz = 82, pozitif oranı %15.7, ZAPE = 72)",
+   "head": [
+    "Model",
+    "Özellik seti",
+    "ROC-AUC",
+    "PR-AUC",
+    "F1",
+    "Recall"
+   ],
+   "rows": [
+    [
+     "Yalnız klor",
+     "TABAN",
+     "0.72 [0.62–0.80]",
+     "0.28 [0.17–0.50]",
+     "0.39 [0.26–0.60]",
+     "0.71 [0.59–0.82]"
+    ],
+    [
+     "LR",
+     "TABAN",
+     "0.73 [0.66–0.80]",
+     "0.34 [0.21–0.57]",
+     "0.40 [0.29–0.56]",
+     "0.46 [0.35–0.58]"
+    ],
+    [
+     "LR",
+     "TABAN + KALİTE",
+     "0.79 [0.71–0.85]",
+     "0.48 [0.34–0.68]",
+     "0.51 [0.38–0.64]",
+     "0.54 [0.39–0.65]"
+    ],
+    [
+     "LR",
+     "TABAN + DAVRANIŞ",
+     "0.83 [0.76–0.88]",
+     "0.52 [0.39–0.68]",
+     "0.53 [0.40–0.65]",
+     "0.62 [0.51–0.76]"
+    ],
+    [
+     "LR",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.88 [0.81–0.92]",
+     "0.58 [0.46–0.74]",
+     "0.60 [0.48–0.70]",
+     "0.66 [0.51–0.78]"
+    ],
+    [
+     "LightGBM",
+     "TABAN",
+     "0.86 [0.79–0.91]",
+     "0.56 [0.40–0.78]",
+     "0.55 [0.42–0.72]",
+     "0.65 [0.53–0.78]"
+    ],
+    [
+     "LightGBM",
+     "TABAN + KALİTE",
+     "0.90 [0.85–0.94]",
+     "0.66 [0.51–0.82]",
+     "0.68 [0.57–0.78]",
+     "0.74 [0.63–0.85]"
+    ],
+    [
+     "LightGBM",
+     "TABAN + DAVRANIŞ",
+     "0.89 [0.84–0.93]",
+     "0.64 [0.50–0.80]",
+     "0.59 [0.47–0.72]",
+     "0.67 [0.54–0.83]"
+    ],
+    [
+     "LightGBM",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.90 [0.86–0.94]",
+     "0.66 [0.53–0.82]",
+     "0.68 [0.56–0.80]",
+     "0.70 [0.57–0.82]"
+    ],
+    [
+     "XGBoost",
+     "TABAN",
+     "0.85 [0.79–0.91]",
+     "0.54 [0.38–0.75]",
+     "0.52 [0.39–0.68]",
+     "0.60 [0.48–0.73]"
+    ],
+    [
+     "XGBoost",
+     "TABAN + KALİTE",
+     "0.90 [0.85–0.94]",
+     "0.68 [0.56–0.83]",
+     "0.67 [0.57–0.79]",
+     "0.68 [0.56–0.81]"
+    ],
+    [
+     "XGBoost",
+     "TABAN + DAVRANIŞ",
+     "0.89 [0.84–0.93]",
+     "0.63 [0.49–0.79]",
+     "0.62 [0.49–0.75]",
+     "0.62 [0.49–0.79]"
+    ],
+    [
+     "XGBoost",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.90 [0.85–0.94]",
+     "0.68 [0.54–0.83]",
+     "0.69 [0.59–0.80]",
+     "0.71 [0.59–0.84]"
+    ],
+    [
+     "TabPFN",
+     "TABAN",
+     "0.85 [0.79–0.91]",
+     "0.55 [0.39–0.76]",
+     "0.53 [0.41–0.67]",
+     "0.59 [0.47–0.71]"
+    ],
+    [
+     "TabPFN",
+     "TABAN + KALİTE",
+     "0.90 [0.85–0.94]",
+     "0.65 [0.50–0.82]",
+     "0.69 [0.59–0.78]",
+     "0.72 [0.61–0.83]"
+    ],
+    [
+     "TabPFN",
+     "TABAN + DAVRANIŞ",
+     "0.89 [0.85–0.93]",
+     "0.63 [0.50–0.78]",
+     "0.61 [0.49–0.74]",
+     "0.62 [0.48–0.79]"
+    ],
+    [
+     "TabPFN",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.90 [0.85–0.94]",
+     "0.66 [0.53–0.82]",
+     "0.68 [0.58–0.78]",
+     "0.73 [0.60–0.86]"
+    ],
+    [
+     "LightGBM + Platt",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.90 [0.85–0.93]",
+     "0.65 [0.51–0.80]",
+     "0.69 [0.58–0.79]",
+     "0.71 [0.59–0.83]"
+    ],
+    [
+     "LightGBM + izotonik",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.90 [0.86–0.93]",
+     "0.65 [0.52–0.79]",
+     "0.66 [0.55–0.78]",
+     "0.70 [0.58–0.83]"
+    ],
+    [
+     "XGBoost + Platt",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.90 [0.86–0.94]",
+     "0.67 [0.54–0.82]",
+     "0.67 [0.56–0.79]",
+     "0.67 [0.54–0.82]"
+    ],
+    [
+     "XGBoost + izotonik",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.90 [0.85–0.94]",
+     "0.66 [0.53–0.81]",
+     "0.66 [0.54–0.78]",
+     "0.65 [0.51–0.79]"
+    ]
+   ],
+   "w": [
+    2.6,
+    4.0,
+    2.4,
+    2.4,
+    2.4,
+    2.4
+   ],
+   "note": null,
+   "small": true
+  },
+  {
+   "t": "table",
+   "cap": "Tablo A3. İleri zincir (n = 372, uygunsuz = 64, pozitif oranı %17.2, ZAPE = 69)",
+   "head": [
+    "Model",
+    "Özellik seti",
+    "ROC-AUC",
+    "PR-AUC",
+    "F1",
+    "Recall"
+   ],
+   "rows": [
+    [
+     "Yalnız klor",
+     "TABAN",
+     "0.75 [0.61–0.85]",
+     "0.32 [0.18–0.57]",
+     "0.21 [0.08–0.35]",
+     "0.25 [0.10–0.39]"
+    ],
+    [
+     "LR",
+     "TABAN",
+     "0.68 [0.55–0.79]",
+     "0.27 [0.16–0.51]",
+     "0.34 [0.21–0.56]",
+     "0.73 [0.60–0.85]"
+    ],
+    [
+     "LR",
+     "TABAN + KALİTE",
+     "0.69 [0.55–0.78]",
+     "0.39 [0.23–0.61]",
+     "0.36 [0.22–0.56]",
+     "0.78 [0.67–0.87]"
+    ],
+    [
+     "LR",
+     "TABAN + DAVRANIŞ",
+     "0.79 [0.67–0.86]",
+     "0.49 [0.37–0.63]",
+     "0.35 [0.24–0.48]",
+     "0.50 [0.36–0.66]"
+    ],
+    [
+     "LR",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.83 [0.72–0.88]",
+     "0.61 [0.46–0.76]",
+     "0.51 [0.39–0.63]",
+     "0.67 [0.52–0.82]"
+    ],
+    [
+     "LightGBM",
+     "TABAN",
+     "0.69 [0.57–0.77]",
+     "0.32 [0.20–0.49]",
+     "0.27 [0.17–0.38]",
+     "0.39 [0.27–0.52]"
+    ],
+    [
+     "LightGBM",
+     "TABAN + KALİTE",
+     "0.81 [0.69–0.86]",
+     "0.46 [0.32–0.63]",
+     "0.47 [0.34–0.61]",
+     "0.66 [0.51–0.79]"
+    ],
+    [
+     "LightGBM",
+     "TABAN + DAVRANIŞ",
+     "0.77 [0.60–0.83]",
+     "0.40 [0.29–0.53]",
+     "0.44 [0.31–0.58]",
+     "0.72 [0.57–0.84]"
+    ],
+    [
+     "LightGBM",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.82 [0.69–0.87]",
+     "0.46 [0.33–0.61]",
+     "0.47 [0.33–0.61]",
+     "0.75 [0.61–0.88]"
+    ],
+    [
+     "XGBoost",
+     "TABAN",
+     "0.71 [0.59–0.78]",
+     "0.32 [0.21–0.51]",
+     "0.29 [0.19–0.41]",
+     "0.42 [0.30–0.55]"
+    ],
+    [
+     "XGBoost",
+     "TABAN + KALİTE",
+     "0.84 [0.71–0.89]",
+     "0.49 [0.36–0.65]",
+     "0.51 [0.38–0.62]",
+     "0.70 [0.57–0.82]"
+    ],
+    [
+     "XGBoost",
+     "TABAN + DAVRANIŞ",
+     "0.81 [0.64–0.85]",
+     "0.41 [0.31–0.53]",
+     "0.56 [0.45–0.66]",
+     "0.73 [0.57–0.88]"
+    ],
+    [
+     "XGBoost",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.84 [0.71–0.89]",
+     "0.46 [0.34–0.59]",
+     "0.57 [0.44–0.67]",
+     "0.77 [0.61–0.90]"
+    ],
+    [
+     "TabPFN",
+     "TABAN",
+     "0.60 [0.49–0.70]",
+     "0.24 [0.15–0.46]",
+     "0.25 [0.15–0.44]",
+     "0.47 [0.35–0.60]"
+    ],
+    [
+     "TabPFN",
+     "TABAN + KALİTE",
+     "0.79 [0.62–0.85]",
+     "0.38 [0.26–0.52]",
+     "0.47 [0.31–0.61]",
+     "0.70 [0.54–0.84]"
+    ],
+    [
+     "TabPFN",
+     "TABAN + DAVRANIŞ",
+     "0.82 [0.64–0.88]",
+     "0.39 [0.29–0.51]",
+     "0.49 [0.38–0.61]",
+     "0.78 [0.65–0.91]"
+    ],
+    [
+     "TabPFN",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.84 [0.68–0.89]",
+     "0.41 [0.30–0.55]",
+     "0.43 [0.29–0.56]",
+     "0.70 [0.54–0.83]"
+    ],
+    [
+     "LightGBM + Platt",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.82 [0.67–0.87]",
+     "0.47 [0.33–0.65]",
+     "0.47 [0.33–0.62]",
+     "0.91 [0.82–0.98]"
+    ],
+    [
+     "LightGBM + izotonik",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.83 [0.72–0.87]",
+     "0.49 [0.35–0.64]",
+     "0.46 [0.33–0.59]",
+     "0.67 [0.52–0.81]"
+    ],
+    [
+     "XGBoost + Platt",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.84 [0.71–0.89]",
+     "0.47 [0.35–0.60]",
+     "0.54 [0.42–0.66]",
+     "0.72 [0.56–0.89]"
+    ],
+    [
+     "XGBoost + izotonik",
+     "TABAN + KALİTE + DAVRANIŞ",
+     "0.86 [0.74–0.90]",
+     "0.56 [0.42–0.71]",
+     "0.45 [0.32–0.58]",
+     "0.64 [0.48–0.77]"
+    ]
+   ],
+   "w": [
+    2.6,
+    4.0,
+    2.4,
+    2.4,
+    2.4,
+    2.4
+   ],
+   "note": null,
+   "small": true
+  }
+ ]
+}

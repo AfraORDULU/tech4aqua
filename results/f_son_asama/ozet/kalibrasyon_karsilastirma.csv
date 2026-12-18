@@ -1,0 +1,22 @@
+rejim,karsilastirma,olcut,fark,ci_low,ci_high,p,p_holm,anlamli
+tabakali,TABPFN - LGBM,Brier,-0.00708,-0.01547,0.00511,0.185,0.925,False
+tabakali,TABPFN - XGB,Brier,-0.00735,-0.01526,0.00372,0.145,0.87,False
+tabakali,TABPFN - LGBM_SIG,Brier,-0.0039,-0.01141,0.00271,0.214,0.925,False
+tabakali,TABPFN - LGBM_ISO,Brier,-0.00287,-0.00929,0.00403,0.341,1.0,False
+tabakali,TABPFN - XGB_SIG,Brier,-0.00085,-0.0065,0.00548,0.751,1.0,False
+tabakali,TABPFN - XGB_ISO,Brier,-0.00146,-0.008,0.00604,0.661,1.0,False
+tabakali,TABPFN - LR,Brier,-0.08121,-0.10377,-0.05973,0.0,0.0,True
+zape_gruplu,TABPFN - LGBM,Brier,-0.01846,-0.03091,-0.00493,0.012,0.06,False
+zape_gruplu,TABPFN - XGB,Brier,-0.02318,-0.04059,-0.01016,0.0,0.0,True
+zape_gruplu,TABPFN - LGBM_SIG,Brier,-0.00244,-0.01219,0.00927,0.643,1.0,False
+zape_gruplu,TABPFN - LGBM_ISO,Brier,-0.00453,-0.01409,0.00635,0.39,1.0,False
+zape_gruplu,TABPFN - XGB_SIG,Brier,-0.00127,-0.00901,0.00811,0.792,1.0,False
+zape_gruplu,TABPFN - XGB_ISO,Brier,-0.00267,-0.01144,0.00585,0.555,1.0,False
+zape_gruplu,TABPFN - LR,Brier,-0.09393,-0.13034,-0.05571,0.0,0.0,True
+ileri_zincir,TABPFN - LGBM,Brier,-0.0194,-0.05112,-0.00275,0.027,0.189,False
+ileri_zincir,TABPFN - XGB,Brier,-0.01571,-0.0442,0.0014,0.065,0.325,False
+ileri_zincir,TABPFN - LGBM_SIG,Brier,0.00288,-0.01528,0.02547,0.683,1.0,False
+ileri_zincir,TABPFN - LGBM_ISO,Brier,0.00275,-0.01468,0.02391,0.691,1.0,False
+ileri_zincir,TABPFN - XGB_SIG,Brier,0.0031,-0.01207,0.02196,0.638,1.0,False
+ileri_zincir,TABPFN - XGB_ISO,Brier,0.01189,-0.00189,0.03793,0.096,0.384,False
+ileri_zincir,TABPFN - LR,Brier,-0.04004,-0.07213,0.00019,0.052,0.312,False

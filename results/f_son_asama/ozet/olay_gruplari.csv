@@ -1,0 +1,4 @@
+pencere_gun,olay_sayisi,cok_numuneli_olay,en_buyuk_olay,cok_numuneli_olaylardaki_numune,bu_numunelerin_uygunsuz_orani,bu_numunelerin_sorusturma_payi,uygunsuz_iceren_cok_numuneli_olay
+7,514,8,2,16,0.375,0.875,3
+14,496,20,5,46,0.5652,0.9565,13
+30,482,30,5,70,0.4286,0.7571,15
