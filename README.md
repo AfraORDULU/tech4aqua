@@ -6,7 +6,76 @@ tahmin etmeye çalışan bitirme projesi.
 
 Veri seti: [Tech4Aqua – Mendeley Data](https://data.mendeley.com/datasets/wsdv84866b/1)
 
-## Kurulum
+## Web uygulaması: Su Kalitesi Risk İzleme
+
+Projenin sonuçları, tarayıcıda çalışan bir izleme ve karar destek uygulamasına dönüştürülmüştür
+(`web/` klasörü). Uygulama; numune kaydı ve laboratuvar öncesi risk değerlendirmesi, numune arşivi,
+dağıtım bölgesi profilleri, planlama (rutin, takip ve laboratuvar işleri), hava verisi, numune alma
+politikası ve model/kalibrasyon ekranlarından oluşur. Model tarayıcıda çalışır; sunucu gerekmez.
+
+### Gereksinim
+
+[Node.js](https://nodejs.org) 22 LTS veya üstü (en az 20.19). Kurulu olup olmadığını görmek için:
+
+```bash
+node -v
+```
+
+### Kurulum
+
+Aşağıdaki komutlar macOS, Linux ve Windows'ta (PowerShell veya Komut İstemi) aynıdır.
+
+**1. Projeyi indirin**
+
+```bash
+git clone https://github.com/AfraORDULU/tech4aqua.git
+```
+
+> Git yüklü değilse: GitHub sayfasında yeşil **Code** butonu → **Download ZIP** ile indirip klasörü çıkartın.
+
+**2. Uygulama klasörüne girin**
+
+```bash
+cd tech4aqua/web
+```
+
+**3. Bağımlılıkları kurun**
+
+```bash
+npm install
+```
+
+Bu komut React, TypeScript, Vite ve grafik kütüphanesini `node_modules` klasörüne indirir.
+İnternet bağlantısı gerektirir ve yalnızca ilk seferde yapılır.
+
+### Çalıştırma
+
+```bash
+npm run dev
+```
+
+Uygulama tarayıcıda kendiliğinden açılır. Açılmazsa terminalde görünen adresi tarayıcıya yazın:
+
+```
+  ➜  Local:   http://localhost:5173/
+```
+
+Durdurmak için terminalde **Ctrl + C**'ye basın.
+
+### Doğrulama testi (isteğe bağlı)
+
+```bash
+npm run verify
+```
+
+Tarayıcıdaki özellik ve model hesaplamasının Python'daki hesaplamayla aynı sonucu verdiğini
+522 numunenin tamamında sınar.
+
+Uygulamanın veri ve model dosyaları (`web/public/data/`) depoda hazır gelir; Python kurmak gerekmez.
+Bu dosyaları yeniden üretmek için proje kökünde `python -m experiments.f_web_veri` çalıştırılır.
+Ayrıntılar: [web/README.md](web/README.md).
+
+## Kurulum (araştırma kodu)
 
 ```bash
 python -m venv tech4aquavenv

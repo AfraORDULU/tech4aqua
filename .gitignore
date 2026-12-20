@@ -6,3 +6,6 @@ __pycache__/
 .DS_Store
 results/f_son_asama/veri_seti_son.csv
 docs/son_asama/calisma_rehberi.md
+web/node_modules/
+web/dist/
+!web/public/data/
