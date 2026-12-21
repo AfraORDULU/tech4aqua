@@ -118,7 +118,7 @@ const doc = new Document({
     style: { paragraph: { indent: { left: 500, hanging: 260 } } } }] }] },
   sections: [{
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } }, titlePage: true },
-    headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: runs("Tech4Aqua — Son Aşama Teknik Raporu", { size: 16, color: "7F7F7F" }) })] }) },
+    headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: runs("Tech4Aqua: Son Aşama Teknik Raporu", { size: 16, color: "7F7F7F" }) })] }) },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 16, color: "7F7F7F" })] })] }) },
     children: body,
   }],

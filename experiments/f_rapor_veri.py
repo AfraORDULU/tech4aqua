@@ -87,11 +87,11 @@ k_r = row("bellek", "KLOR", "zape_gruplu", "TABAN", test="rutin")
 k_i = row("bellek", "KLOR", "zape_gruplu", "TABAN", test="sorusturma")
 
 # ======================================================================= KAPAK BILGISI
-META = {"baslik": "Tech4Aqua — Son Aşama Teknik Raporu",
+META = {"baslik": "Tech4Aqua: Son Aşama Teknik Raporu",
         "alt": "İçme suyunda koliform uygunsuzluğu tahmini: numune alma yanlılığı, bölge belleği ve değerlendirme protokolü",
         "yazarlar": "Afra Ordulu, Nilüfer Öden",
         "danisman": "Danışman: Doç. Dr. Muhammet Emin Şahin",
-        "kurum": "İzmir Bakırçay Üniversitesi, Bilgisayar Mühendisliği Bölümü — Bitirme Projesi",
+        "kurum": "İzmir Bakırçay Üniversitesi, Bilgisayar Mühendisliği Bölümü, Bitirme Projesi",
         "tarih": "Aralık 2026"}
 
 # ======================================================================= 0 OZET
@@ -121,11 +121,11 @@ BL([
     "örüntüsünü öğrenen modeller bu yıl rastgeleden kötü sıralama yapmıştır (ROC-AUC 0.38–0.44). Bu, politika değişikliğinin performansı doğrudan etkilediğini gösterir.",
     "Ham ağaç modelleri sınıf ağırlığı nedeniyle olasılıkları abartır; Platt veya izotonik kalibrasyon ZAPE-gruplu testte ECE'yi yaklaşık 0.10'dan 0.03–0.04'e indirir. "
     "TabPFN ek kalibrasyon gerektirmeden aynı düzeydedir (ECE 0.03); kalibre ağaçlarla Brier farkı anlamlı değildir.",
-    "TabPFN, ZAPE-gruplu protokolde ağaç modelleriyle aynı düzeydedir; ileri zincirde (gelecek yıllar) ise bellekli LR'nin belirgin biçimde gerisinde kalır.",
+    "TabPFN, ZAPE-gruplu protokolde ağaç modelleriyle aynı düzeydedir; ileri zincirde (gelecek yıllar) ise bellekli LR'nin gerisinde kalır.",
 ])
-P("Sonuç olarak: modeller su kalitesi riskini bir ölçüde öğrenmektedir (klor ve bölgenin geçmiş sonuçları gerçek bilgi taşır), ancak raporlanan genel "
-  "başarının önemli bir kısmı numune alma ve soruşturma politikasının izlerinden gelmektedir. Bu nedenle sistemin rutin izlemede kullanılacak "
-  "başarısı, tüm veri üzerinden hesaplanan başarıdan belirgin biçimde düşüktür ve bu rapor bunu açıkça ayırarak sunar.")
+P("Buna göre modeller su kalitesi riskini bir ölçüde öğrenmektedir (klor ve bölgenin geçmiş sonuçları gerçek bilgi taşır), ancak raporlanan genel "
+  "başarının büyük kısmı numune alma ve soruşturma politikasının izlerinden gelmektedir. Bu nedenle sistemin rutin izlemede kullanılacak "
+  "başarısı, tüm veri üzerinden hesaplanan başarıdan düşüktür. Rapor bu iki başarıyı ayrı ayrı verir.")
 
 # ======================================================================= 1 ISTEKLER
 H1("1. Araştırma sorusu ve bu aşamada yapılanlar")
@@ -136,7 +136,7 @@ TAB("Tablo 1. İstenen analizler ve rapordaki yerleri",
     [["Numune alma yanlılığı", "Eğitim ve test rutin/soruşturma olarak ayrıldı; tüm veriyle eğitilip rutinde test edilen model ile yalnız rutinle eğitilen model karşılaştırıldı; çapraz testler (rutin→soruşturma, soruşturma→rutin)", "8.1"],
      ["Bölge belleğinin ikiye ayrılması", "KALİTE (geçmiş klor, laboratuvar sonuçları, uygunsuzluk oranı) ve DAVRANIŞ (numune sayısı, sıklık, son numuneden geçen süre) grupları ayrı ayrı ve birlikte", "4, 8.2"],
      ["Soğuk ve ılık başlangıç", "Aynı model, test bölgesinin geçmişi gizlenerek (soğuk) ve bilinerek (ılık) değerlendirildi; geçmiş uzunluğuna göre kırılım", "5, 8.3"],
-     ["Tekrarlı numuneler", "7, 14 ve 30 günlük olay gruplaması; aynı olay hiçbir zaman hem eğitimde hem testte değil; gün farkı dağılımı", "7, 8.4"],
+     ["Tekrarlı numuneler", "7, 14 ve 30 günlük olay gruplaması; bir olayın numuneleri ya tamamen eğitimde ya tamamen testte; gün farkı dağılımı", "7, 8.4"],
      ["Yıllık raporlama", "Her yıl için numune türü, pozitif oran, n, eksik veri, klor dağılımı; yıllık performans ve politika ilişkisi", "8.5"],
      ["Kalibrasyon ve alarm bütçeleri", "Kalibre edilmiş ağaç modelleri ve TabPFN; %5/10/15/20/30 alarm bütçeleri, rutin ve soruşturma ayrı", "8.6, 8.7"],
      ["Tam tablolar", "Tüm model × özellik × doğrulama kombinasyonları; ROC-AUC, PR-AUC, F1, Recall, %95 güven aralıkları, test pozitif oranı; istatistiksel birimler", "7, Ek A, Excel"],
@@ -199,10 +199,10 @@ TAB("Tablo 3. Bilgi kaynakları ve numune anında erişilebilirlik",
      ["Aynı bölgenin geçmiş laboratuvar sonuçları", "Laboratuvar, en az 2 gün önce alınmış numuneler", "Evet (2 gün gecikmeyle)", "KALİTE"],
      ["Aynı bölgenin geçmiş klor değerleri", "Geçmiş numuneler", "Evet", "KALİTE"],
      ["Bölgede kaç numune alındığı, ne sıklıkla, en son ne zaman", "Numune kayıtları", "Evet", "DAVRANIŞ"],
-     ["Numune türü (rutin/soruşturma)", "Numune kaydı", "Evet, ama model girdisi değil", "Yalnız analiz için"],
+     ["Numune türü (rutin/soruşturma)", "Numune kaydı", "Evet; model girdisi yapılmadı", "Yalnız analiz için"],
      ["Bu numunenin koliform sonucu ve diğer laboratuvar sonuçları", "Laboratuvar (24–48 saat)", "Hayır", "Yalnız hedef / hiç kullanılmaz"]],
     [5.0, 4.2, 3.4, 3.4])
-P("Numune türü bilinçli olarak modele verilmemiştir: amaç türü değil riski tahmin etmektir. Buna rağmen bölüm 8.8'de gösterildiği gibi bazı özellikler "
+P("Numune türü bilinçli olarak modele verilmemiştir, çünkü amaç uygunsuzluk riskini tahmin etmektir. Buna rağmen bölüm 8.8'de gösterildiği gibi bazı özellikler "
   "türü dolaylı olarak taşır. Ayrıca belirsiz iki bilgi (numune günü havası ve klor talebi göstergesi) çıkarılarak bir “katı” özellik setiyle "
   "duyarlılık analizi yapılmış, sonuçların değişmediği görülmüştür (bölüm 8.8).")
 
@@ -211,7 +211,7 @@ H1("4. Özellik tanımları")
 TAB("Tablo 4. TABAN özellikleri (17 adet)",
     ["Özellik", "Tanım"],
     [["Desinfetante residual", "Serbest klor (mg/L), numune anında sahada ölçülür"],
-     ["TEMP MÁX, PRECIPITAÇÃO, UMIDADE MÉDIA", "Numune günü en yüksek sıcaklık (°C), yağış (mm), ortalama nem (%) — yazarların tablosundan"],
+     ["TEMP MÁX, PRECIPITAÇÃO, UMIDADE MÉDIA", "Numune günü en yüksek sıcaklık (°C), yağış (mm), ortalama nem (%), yazarların tablosundan"],
      ["MES", "Ay (1–12)"],
      ["PHI_TERMAL_KLOR", "Sıcaklık / (klor + 0.10): sıcakta klorun hızlı tükenmesini temsil eden oran"],
      ["DEMANDA_CLORO_PROXY", "Bulanıklık / (klor + 0.05): klor talebi göstergesi (yazarların tablosu)"],
@@ -247,7 +247,7 @@ P("Bellek özellikleri her numune için yalnızca aynı ZAPE'de, numune gününd
   "ağaç modelleri boş değeri kendileri işler).")
 P("Bellek, eğitim ve testten bağımsız olarak verinin tamamından, yalnızca zaman sırasına göre kurulur. Bu şu anlama gelir: ZAPE-gruplu doğrulamada "
   "test bölgesi eğitimde hiç görülmez, ama o bölgenin daha önceki numunelerinin laboratuvar sonuçları (testin içinde yer alsalar bile) bellek özelliği olarak kullanılır. "
-  "Bu sonuçlar modeli eğitmek için değil, yalnızca o andaki tahmine girdi olarak kullanılır; model yeniden eğitilmez.")
+  "Bu sonuçlar yalnızca o andaki tahmine girdi olarak kullanılır; model bunlarla yeniden eğitilmez.")
 TAB("Tablo 6. Soğuk ve ılık başlangıç tanımı",
     ["Senaryo", "Test bölgesi eğitimde?", "Test bölgesinin geçmiş sonuçları", "Uygulama"],
     [["Ilık başlangıç", "Hayır", "Kullanılır (yalnız ≥2 gün önceki, sonucu bilinen numuneler)", "Bellek normal hesaplanır"],
@@ -260,7 +260,7 @@ P("Soğuk ve ılık başlangıç aynı eğitilmiş modelle karşılaştırıldı
 H1("6. Modeller, hiperparametreler ve kalibrasyon")
 TAB("Tablo 7. Modeller ve aday hiperparametreler",
     ["Model", "Sabit ayarlar", "Aday ayarlar (iç doğrulamayla seçilir)"],
-    [["Yalnız klor", "p = 1 / (1 + exp((klor − 0.3) / 0.1)); eksik klor eğitim medyanıyla (eğitimde hiç klor yoksa 0.3) doldurulur. Eğitilmez, her katta aynıdır.", "—"],
+    [["Yalnız klor", "p = 1 / (1 + exp((klor − 0.3) / 0.1)); eksik klor eğitim medyanıyla (eğitimde hiç klor yoksa 0.3) doldurulur. Eğitilmez, her katta aynıdır.", "-"],
      ["Lojistik regresyon (LR)", "Medyanla doldurma, standartlaştırma, class_weight = balanced, liblinear", "C ∈ {0.01, 0.1, 1, 10}"],
      ["LightGBM", "200 ağaç, öğrenme hızı 0.05, max_depth 4, L2 = 1, scale_pos_weight = negatif/pozitif", "num_leaves ∈ {7, 15} × min_child_samples ∈ {15, 30}"],
      ["XGBoost", "200 ağaç, öğrenme hızı 0.05, subsample 0.8, colsample 0.8, L2 = 1, scale_pos_weight = negatif/pozitif", "max_depth ∈ {2, 4} × min_child_weight ∈ {1, 5}"],
@@ -304,7 +304,7 @@ P(f"Test rutin ve soruşturma olarak ayrıldığında tablo değişmektedir (Şe
   f"({int(k_r.uygunsuz)} uygunsuz). Bu alt kümede yalnız klor PR-AUC {k_r.PR_AUC:.2f}, ROC-AUC {k_r.ROC_AUC:.2f} verir. ZAPE-gruplu protokolde TABAN özellikleriyle "
   f"tüm veriyle eğitilen ağaç modelleri rutinde yalnız klorun altında kalır (LightGBM {row('bellek', 'LGBM', 'zape_gruplu', 'TABAN', test='rutin').PR_AUC:.2f}, "
   f"XGBoost {row('bellek', 'XGB', 'zape_gruplu', 'TABAN', test='rutin').PR_AUC:.2f}); yalnız rutinle eğitmek rutin başarısını biraz artırır ama güven aralıkları çok geniştir ve fark anlamlı değildir.")
-P(f"Soruşturma numunelerinde ise tüm veriyle eğitilen ağaçlar belirgin biçimde daha iyidir (LightGBM PR-AUC {row('bellek', 'LGBM', 'zape_gruplu', 'TABAN', test='sorusturma').PR_AUC:.2f}, "
+P(f"Soruşturma numunelerinde ise tüm veriyle eğitilen ağaçlar daha iyidir (LightGBM PR-AUC {row('bellek', 'LGBM', 'zape_gruplu', 'TABAN', test='sorusturma').PR_AUC:.2f}, "
   f"rastgele {k_i.pozitif_orani:.2f}). Yalnız rutinle eğitilen modeller soruşturma numunelerine taşındığında (çapraz test) başarı anlamlı biçimde düşer "
   f"(ör. XGBoost PR-AUC farkı {tk[(tk.rejim == 'zape_gruplu') & (tk.ozellik_seti == 'TABAN') & (tk.model == 'XGB') & (tk.test == 'sorusturma') & (tk.karsilastirma == 'egitim=rutin - egitim=tum') & (tk.olcut == 'PR-AUC')].fark.iloc[0]:+.2f}, Holm sonrası anlamlı). "
   "Yani soruşturma numunelerini iyi sıralama becerisi, soruşturma numunelerinden öğrenilmektedir.")
@@ -327,7 +327,7 @@ for rejim in ("zape_gruplu", "ileri_zincir"):
     for fs in ("TABAN", FULL):
         ms = ["KLOR", "LR", "LGBM", "XGB"] if fs == "TABAN" else ["LR", "LGBM", "XGB", "TABPFN"]
         a = row("bellek", "KLOR", rejim, "TABAN", test="rutin"); b = row("bellek", "KLOR", rejim, "TABAN", test="sorusturma")
-        TAB(f"Tablo {9 if rejim == 'zape_gruplu' else 10}{'a' if fs == 'TABAN' else 'b'}. Numune türü matrisi — {RN[rejim]}, {SN[fs]}",
+        TAB(f"Tablo {9 if rejim == 'zape_gruplu' else 10}{'a' if fs == 'TABAN' else 'b'}. Numune türü matrisi, {RN[rejim]}, {SN[fs]}",
             ["Model", "Eğitim", f"Rutin test PR-AUC [%95 GA] (n={int(a.n_test)}, pozitif %{a.pozitif_orani * 100:.1f})", "Rutin ROC",
              f"Soruşturma test PR-AUC [%95 GA] (n={int(b.n_test)}, pozitif %{b.pozitif_orani * 100:.1f})", "Soruşt. ROC"],
             tur_rows(rejim, fs, ms), [2.4, 2.8, 3.6, 1.6, 3.9, 1.7], small=True)
@@ -349,7 +349,7 @@ for m in ("LR", "LGBM", "XGB", "TABPFN"):
         if r is not None:
             rr.append([MN[m], SN[fs], ci(r, "ROC_AUC"), ci(r, "PR_AUC"), f2(r.F1), f2(r.Recall)])
 r = z_base["KLOR"]
-rr.append(["Yalnız klor", "—", ci(r, "ROC_AUC"), ci(r, "PR_AUC"), f2(r.F1), f2(r.Recall)])
+rr.append(["Yalnız klor", "-", ci(r, "ROC_AUC"), ci(r, "PR_AUC"), f2(r.F1), f2(r.Recall)])
 TAB(f"Tablo 11. Özellik setlerine göre başarı (ZAPE-gruplu; n = {int(r.n_test)}, pozitif oranı %{r.pozitif_orani * 100:.1f})",
     ["Model", "Özellik seti", "ROC-AUC [%95 GA]", "PR-AUC [%95 GA]", "F1", "Recall"], rr, [2.4, 4.6, 3.3, 3.3, 1.2, 1.2], small=True)
 rr = []
@@ -444,7 +444,7 @@ for m in ("KLOR", "LR", "LGBM", "XGB", "TABPFN"):
         rr.append([MN[m], SN[fs]] + vals)
 TAB("Tablo 17. Olay-gruplu doğrulama ile tabakalı doğrulamanın karşılaştırması (PR-AUC [%95 GA])",
     ["Model", "Özellik seti", "Tabakalı", "Olay-7", "Olay-14", "Olay-30"], rr, [2.2, 4.4, 2.4, 2.4, 2.4, 2.4], small=True)
-P("Olay gruplaması, aynı bölgeyi eğitimde ve testte bulundurabildiği için ZAPE-gruplu değil tabakalı protokolle karşılaştırılmalıdır. Olay-gruplu sonuçlar tabakalı "
+P("Olay gruplaması, aynı bölgeyi eğitimde ve testte bulundurabildiği için tabakalı protokolle karşılaştırılmalıdır. Olay-gruplu sonuçlar tabakalı "
   "sonuçlarla aynı düzeydedir; 7, 14 veya 30 günlük pencereyle aynı olayın numunelerini ayırmak başarıyı düşürmemiştir. Bu, tekrar numunelerinin eğitim ve testte "
   "birlikte bulunmasından kaynaklanan bir şişme olmadığını gösterir. Bunun nedeni, çok numuneli olay sayısının az olmasıdır (14 günlük pencerede 496 olayın 20'si).")
 
@@ -484,7 +484,7 @@ P("Yıllık ROC-AUC ile o yılın soruşturma payı arasındaki Spearman sıra k
 # ---------------- 8.6
 H2("8.6 Kalibrasyon: kalibre ağaçlar ve TabPFN")
 P("Kalibrasyon, modelin verdiği olasılığın gerçekleşme sıklığıyla ne kadar uyuştuğunu ölçer (ör. %30 risk denen numunelerin yaklaşık %30'u gerçekten uygunsuz mu?). "
-  "ECE (beklenen kalibrasyon hatası; tahminler eşit sayılı 10 kutuya ayrılarak hesaplanır; Guo vd., 2017) ve Brier skoru ne kadar küçükse, kalibrasyon eğimi ne kadar 1'e yakınsa o kadar iyidir. Yalnız klor bir olasılık modeli değil "
+  "ECE (beklenen kalibrasyon hatası; tahminler eşit sayılı 10 kutuya ayrılarak hesaplanır; Guo vd., 2017) ve Brier skoru ne kadar küçükse, kalibrasyon eğimi ne kadar 1'e yakınsa o kadar iyidir. Yalnız klor kuralı eğitilen bir olasılık modeli olmayıp "
   "sabit bir dönüşüm olduğu için kalibrasyon ölçütlerine dahil edilmemiştir.")
 FIGR("S6_guvenilirlik.png", "Şekil 6. Güvenilirlik eğrileri (ZAPE-gruplu, tam bellek). Noktalı köşegen: mükemmel kalibrasyon.", 10)
 rr = []
@@ -542,7 +542,7 @@ TAB("Tablo 22. Alarm bütçelerinde yakalama oranı / alarm kesinliği (ZAPE-gru
     ["Alt küme (uygunsuz/n)", "Model", "%5", "%10", "%15", "%20", "%30"], rr, [3.4, 3.6, 1.8, 1.8, 1.8, 1.8, 1.8], small=True)
 P("Tüm numunelerde bellekli modeller %15 bütçeyle uygunsuzlukların yaklaşık %60'ını yakalarken yalnız klor %23'ünü yakalar. Ancak bu fark alt kümelerde "
   "kaybolur: rutin numunelerde %20 ve üzeri bütçelerde yalnız klor bellekli modellere eşit ya da onlardan iyidir. Bellekli modellerin rutinde avantajı yalnızca "
-  "çok küçük bütçelerde (%5–10) görülür. Genel tablodaki üstünlüğün önemli bir kısmı, modellerin soruşturma numunelerini bütçenin başına yerleştirmesinden kaynaklanır.")
+  "çok küçük bütçelerde (%5–10) görülür. Genel tablodaki üstünlüğün büyük kısmı, modellerin soruşturma numunelerini bütçenin başına yerleştirmesinden kaynaklanır.")
 
 # ---------------- 8.8
 H2("8.8 Vekil testi ve duyarlılık analizleri")
@@ -573,7 +573,7 @@ kt = kati.assign(fark=kati.PR_AUC - kati.ref_PR_AUC)
 ktr = kt[kt.model != "LR"]
 lr_r = kt[(kt.model == "LR") & (kt.set == "KATI") & (kt.test == "rutin")].iloc[0]
 P(f"Ağaç modellerinde KATI setle PR-AUC farkları {ktr.fark.min():+.2f} ile {ktr.fark.max():+.2f} arasındadır ve çoğunlukla KATI set lehinedir. "
-  f"Tek belirgin düşüş, bellek kullanmayan LR'nin rutin testindedir ({lr_r.ref_PR_AUC:.2f} → {lr_r.PR_AUC:.2f}); bellek eklendiğinde bu fark kapanır. Tür sızıntısı azalır (KATI → tür ROC-AUC {kv.loc['KATI', 'tur_tahmini_ROC_AUC']:.2f}) ama bellek eklendiğinde yeniden "
+  f"Tek büyük düşüş, bellek kullanmayan LR'nin rutin testindedir ({lr_r.ref_PR_AUC:.2f} → {lr_r.PR_AUC:.2f}); bellek eklendiğinde bu fark kapanır. Tür sızıntısı azalır (KATI → tür ROC-AUC {kv.loc['KATI', 'tur_tahmini_ROC_AUC']:.2f}) ama bellek eklendiğinde yeniden "
   f"{kv.loc['KATI+KALITE+DAVRANIS', 'tur_tahmini_ROC_AUC']:.3f}'e çıkar. Bu, raporlanan sonuçların numune günü havasına ya da laboratuvar kaynaklı bulanıklığa dayanmadığını; "
   "tür bilgisinin asıl taşıyıcısının bölge belleği olduğunu gösterir.")
 H3("Ay-bloklu doğrulama")
@@ -602,9 +602,9 @@ BL([
     "Soğuk başlangıçta bellekli modeller bellek kullanmayan modelin gerisine düşer, çünkü “geçmiş yok” durumunu “soruşturma” olarak öğrenmişlerdir.",
     "2024'te soruşturma geniş bir taramaya dönüştüğünde bellekli modeller rastgeleden kötü sıralama yapmış, yalnız klor çalışmaya devam etmiştir.",
 ])
-P("Uygulama açısından sonuç: Bir su idaresi bu sistemi rutin izlemede erken uyarı için kullanacaksa beklenen başarı rutin alt kümedeki başarıdır, tüm verideki değil. "
+P("Uygulama açısından sonuç: Bir su idaresi bu sistemi rutin izlemede erken uyarı için kullanacaksa beklenen başarı rutin alt kümedeki başarıdır; tüm veri üzerindeki başarı bu kullanım için fazla iyimserdir. "
   "Bu senaryoda önerilen kurulum, düşük klor eşiğini temel almak ve bölgenin geçmiş sonuçlarından gelen bilgiyi küçük bir alarm bütçesinde (%5–10) önceliklendirme için "
-  "eklemektir. Soruşturma sürecindeki takip numuneleri için ise bellekli modeller belirgin biçimde daha yararlıdır. Model olasılıkları kullanılacaksa kalibrasyon "
+  "eklemektir. Soruşturma sürecindeki takip numuneleri için ise bellekli modeller daha yararlıdır. Model olasılıkları kullanılacaksa kalibrasyon "
   "zorunludur ve numune politikası değiştiğinde yenilenmelidir.")
 
 # ======================================================================= 10 SINIRLILIKLAR
@@ -615,7 +615,7 @@ BL([
     "Bölgelerin 69'u tek bir belediyededir (Chaves) ve tüm soruşturma numuneleri oradandır; belediyeler arası genelleme ayrıca test edilememiştir.",
     "Numune türü zamanla iç içedir (2025'te yalnız soruşturma); tür etkisi ile yıl etkisi tam olarak ayrıştırılamaz.",
     "Soruşturma kararının nedenleri (şikâyet, önceki pozitif, bakım çalışması vb.) veride yoktur; bu nedenle politikanın hangi bölümünün öğrenildiği daha ince ayrıştırılamamıştır.",
-    "Hava verisi belediye merkezleri için yeniden analiz (ERA5) verisidir; bölge düzeyinde yerel ölçüm değildir.",
+    "Hava verisi belediye merkezleri için yeniden analiz (ERA5) verisidir; bölge içindeki yerel farkları yansıtmaz.",
     "TabPFN CPU'da çalıştırıldığı için aday ayar sayısı dört ile sınırlı tutulmuştur.",
 ])
 
