@@ -308,7 +308,7 @@ def calibration(df, res):
         if kt not in res:
             continue
         for other in (("bellek", "LGBM"), ("bellek", "XGB"), ("kal", "LGBM_SIG"), ("kal", "LGBM_ISO"),
-                      ("kal", "XGB_SIG"), ("kal", "XGB_ISO"), ("bellek", "LR")):
+                      ("kal", "XGB_SIG"), ("kal", "XGB_ISO"), ("kal", "LR_SIG"), ("kal", "LR_ISO"), ("bellek", "LR")):
             ko = (other[0], other[1], regime, "TABAN+KALITE+DAVRANIS", "tum")
             if ko not in res:
                 continue

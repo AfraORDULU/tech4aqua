@@ -15,7 +15,7 @@ os.makedirs(OUTD, exist_ok=True)
 T = pd.read_csv(O + "tam_sonuc_tablosu.csv")
 MN = {"KLOR": "Yalnız klor", "LR": "LR", "LGBM": "LightGBM", "XGB": "XGBoost",
       "TABPFN": "TabPFN", "LGBM_SIG": "LightGBM + Platt", "LGBM_ISO": "LightGBM + izotonik",
-      "XGB_SIG": "XGBoost + Platt", "XGB_ISO": "XGBoost + izotonik"}
+      "XGB_SIG": "XGBoost + Platt", "XGB_ISO": "XGBoost + izotonik", "LR_SIG": "LR + Platt", "LR_ISO": "LR + izotonik"}
 SN = {"TABAN": "TABAN", "TABAN+KALITE": "TABAN + KALİTE", "TABAN+DAVRANIS": "TABAN + DAVRANIŞ",
       "TABAN+KALITE+DAVRANIS": "TABAN + KALİTE + DAVRANIŞ"}
 RN = {"tabakali": "Tabakalı", "zape_gruplu": "ZAPE-gruplu", "ileri_zincir": "İleri zincir",

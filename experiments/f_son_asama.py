@@ -58,7 +58,7 @@ def jobs():
                 J.append(("olay", m, regime, s, "tum"))
     # kalibre agaclar
     for regime in REGIMES:
-        for m in ("LGBM_SIG", "LGBM_ISO", "XGB_SIG", "XGB_ISO"):
+        for m in ("LGBM_SIG", "LGBM_ISO", "XGB_SIG", "XGB_ISO", "LR_SIG", "LR_ISO"):
             J.append(("kal", m, regime, FULL, "tum"))
     return J
 
