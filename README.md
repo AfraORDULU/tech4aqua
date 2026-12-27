@@ -6,12 +6,11 @@ tahmin etmeye çalışan bitirme projesi.
 
 Veri seti: [Tech4Aqua – Mendeley Data](https://data.mendeley.com/datasets/wsdv84866b/1)
 
-## Web uygulaması: Su Kalitesi Risk İzleme
+## Web uygulaması: Koliform riski izleme ve karar destek
 
-Projenin sonuçları, tarayıcıda çalışan bir izleme ve karar destek uygulamasına dönüştürülmüştür
-(`web/` klasörü). Uygulama; numune kaydı ve laboratuvar öncesi risk değerlendirmesi, numune arşivi,
-dağıtım bölgesi profilleri, planlama (rutin, takip ve laboratuvar işleri), hava verisi, numune alma
-politikası ve model/kalibrasyon ekranlarından oluşur. Model tarayıcıda çalışır; sunucu gerekmez.
+Projenin sonuçları, tarayıcıda çalışan üç ekranlı bir demo uygulamasına dönüştürülmüştür (`web/` klasörü):
+Genel bakış (ayın numuneleri risk sırasıyla), Risk (yeni numune için tahmin ve nedenleri) ve Model
+(güvenilirlik). Model tarayıcıda çalışır; sunucu gerekmez.
 
 ### Gereksinim
 

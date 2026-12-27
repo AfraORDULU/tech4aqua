@@ -100,6 +100,27 @@ for tr, te in GroupKFold(5).split(p_raw, y, df["zape"].values):
     l_ = LogisticRegression(C=1e6).fit(logit(p_raw[tr]).reshape(-1, 1), y[tr])
     p_pl[te] = l_.predict_proba(logit(p_raw[te]).reshape(-1, 1))[:, 1]
 
+# ------------------------------------------------------------------ lojistik regresyon (ikinci gorus)
+import src.ablation as A
+oof_lr_all = pd.read_csv("results/f_son_asama/oof/duy__LR__zape_gruplu__KATI+KALITE+DAVRANIS__tum.csv")
+LR_C = float(oof_lr_all["cfg"].value_counts().index[0].split(":")[1].strip(" }"))
+lr = A.make("LR", {"C": LR_C}, 0, y).fit(X.values, y)
+imp, sc, lrm = lr.named_steps["imp"], lr.named_steps["sc"], lr.named_steps["m"]
+lr_full = lr.predict_proba(X.values)[:, 1]
+q_raw = oof_lr_all.groupby("row")["prob"].mean().reindex(df["orig_row"].values).values
+assert np.isfinite(q_raw).all()
+pl_lr = LogisticRegression(C=1e6).fit(logit(q_raw).reshape(-1, 1), y)
+q_pl = np.zeros(len(y))
+for tr, te in GroupKFold(5).split(q_raw, y, df["zape"].values):
+    l_ = LogisticRegression(C=1e6).fit(logit(q_raw[tr]).reshape(-1, 1), y[tr])
+    q_pl[te] = l_.predict_proba(logit(q_raw[te]).reshape(-1, 1))[:, 1]
+
+# Ornekleme ritmi: rutin ve sorusturma numunelerinde davranis ozelliklerinin medyanlari
+RHYTHM = {}
+for name, m_ in (("rutin", ~df["is_investigation"].astype(bool)), ("sorusturma", df["is_investigation"].astype(bool))):
+    g = df[m_]
+    RHYTHM[name] = {c: float(np.nanmedian(g[c])) for c in ("HIST_N", "SAMP_90D", "SAMP_365D", "HIST_DAYS_LAST")}
+
 # Alarm butcesi esikleri: test-disi ham skorlarin ust yuzdelikleri (siralama
 # kalibrasyondan bagimsiz oldugu icin ham skor kullanilir)
 BUDGETS = [5, 10, 15, 20, 30]
@@ -136,6 +157,7 @@ for i, r in df.iterrows():
         "chlorine": None if pd.isna(r[CL]) else float(r[CL]), "coliform": jnum(r["Bactérias coliformes"], 2),
         "coliformRaw": orig, "y": int(r["y"]),
         "risk": {"raw": jnum(p_raw[i]), "iso": jnum(p_iso[i]), "platt": jnum(p_pl[i])},
+        "riskLr": jnum(q_pl[i]),
     })
 json.dump({"source": "Tech4Aqua (de Castro Paula vd., 2026), Mendeley Data, DOI 10.17632/wsdv84866b, CC BY 4.0",
            "samples": samples}, open(OUT + "samples.json", "w"), ensure_ascii=False, separators=(",", ":"))
@@ -172,6 +194,11 @@ json.dump({
                     "platt": {"a": float(pl.coef_[0][0]), "b": float(pl.intercept_[0])}},
     "budgets": budget_thr,
     "labDelayDays": 2, "chlorineRule": {"center": 0.3, "scale": 0.1, "critical": 0.2},
+    "lr": {"C": LR_C, "median": [float(v) for v in imp.statistics_], "mean": [float(v) for v in sc.mean_],
+           "scale": [float(v) for v in sc.scale_], "coef": [float(v) for v in lrm.coef_[0]],
+           "intercept": float(lrm.intercept_[0]),
+           "platt": {"a": float(pl_lr.coef_[0][0]), "b": float(pl_lr.intercept_[0])}},
+    "rhythm": RHYTHM,
 }, open(OUT + "model.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
 # ------------------------------------------------------------------ metrics.json
@@ -248,14 +275,47 @@ for m, g in df.groupby("municipality"):
                  "rocAuc": jnum(Z.roc_auc(y[idx], p_raw[idx]), 3) if 0 < g.y.sum() < len(g) else None,
                  "prAuc": jnum(Z.pr_auc(y[idx], p_raw[idx]), 3) if 0 < g.y.sum() < len(g) else None,
                  "labs": sorted({str(v) for v in g.META_LAB if str(v) != "-"})})
-json.dump({"performance": perf, "calibration": calib, "policy": policy, "municipalities": muni,
+K = pd.read_csv("results/f_son_asama/ozet/kalibrasyon.csv")
+YB = pd.read_csv("results/f_son_asama/ozet/yillik_basari.csv")
+YO = pd.read_csv("results/f_son_asama/ozet/yillik_ozet.csv")
+FULLS = "TABAN+KALITE+DAVRANIS"
+
+
+def cmp_row(label, dep, m, fs=FULLS):
+    r = {"label": label}
+    for test in ("tum", "rutin", "sorusturma"):
+        x = mrow(dep, m, "zape_gruplu", fs, test)
+        r[test] = {"pr": x["PR_AUC"], "prLo": x["PR_AUC_lo"], "prHi": x["PR_AUC_hi"], "roc": x["ROC_AUC"]}
+    fw = mrow(dep, m, "ileri_zincir", fs, "tum")
+    r["forwardPr"] = fw["PR_AUC"] if fw else None
+    e = K[(K.rejim == "zape_gruplu") & (K.model == m)]
+    r["ece"] = jnum(e.ECE.iloc[0], 3) if len(e) else None
+    return r
+
+
+comparison = [cmp_row("Yalnız klor kuralı", "bellek", "KLOR", "TABAN"),
+              cmp_row("Lojistik regresyon + Platt", "kal", "LR_SIG"),
+              cmp_row("LightGBM + Platt", "kal", "LGBM_SIG"),
+              cmp_row("XGBoost + Platt", "kal", "XGB_SIG"),
+              cmp_row("TabPFN", "bellek", "TABPFN")]
+yearly = []
+for yr, g in YO.groupby("yil"):
+    r = g.iloc[0]
+    def yb(m):
+        x = YB[(YB.yil == yr) & (YB.model == m)]
+        return jnum(x.ROC_AUC.iloc[0], 3) if len(x) else None
+    yearly.append({"year": int(yr), "n": int(r.n), "investigationShare": jnum(r["sorusturma_%"] / 100, 3),
+                   "posRate": jnum(r["uygunsuzluk_%"] / 100, 3), "rocLgbm": yb("LGBM"), "rocKlor": yb("KLOR")})
+app_ece = {"raw": calib["raw"]["ece"], "platt": calib["platt"]["ece"]}
+json.dump({"comparison": comparison, "yearly": yearly, "appEce": app_ece,
+           "performance": perf, "calibration": calib, "policy": policy, "municipalities": muni,
            "validation": "ZAPE-gruplu 5 kat çapraz doğrulama, 3 tohum; güven aralıkları ZAPE düzeyinde bootstrap (1000)"},
           open(OUT + "metrics.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
 # ------------------------------------------------------------------ esitlik testi verisi
 json.dump({"features": FEATS,
            "rows": [{"id": samples[i]["id"], "x": [None if pd.isna(v) else float(v) for v in X.iloc[i].values],
-                     "p": float(raw_full[i])} for i in range(len(df))]},
+                     "p": float(raw_full[i]), "pLr": float(lr_full[i])} for i in range(len(df))]},
           open(FIX + "parity.json", "w"), separators=(",", ":"))
 print("tamam:", len(samples), "numune,", len(trees), "agac; butce esikleri", budget_thr)
 print("ECE ham/platt/iso:", calib["raw"]["ece"], calib["platt"]["ece"], calib["iso"]["ece"])

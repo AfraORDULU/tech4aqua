@@ -1,6 +1,3 @@
-export type ControlType = "CR1" | "CR2" | "CI" | "INV";
-export type CalibrationMethod = "raw" | "platt" | "iso";
-
 export interface RiskTriple {
   raw: number;
   iso: number;
@@ -13,37 +10,13 @@ export interface Sample {
   zape: string;
   municipality: string;
   lab: string | null;
-  control: ControlType;
+  control: string;
   investigation: boolean;
   chlorine: number | null;
-  coliform: number | null; // koliform sonucu (sayı/100 mL); null = sonuç bekleniyor
-  coliformRaw?: string;
-  y: 0 | 1 | null; // null = laboratuvar sonucu henüz yok
-  risk?: RiskTriple; // veri seti için ZAPE-gruplu test-dışı tahmin
-  source: "dataset" | "user";
-  sampler?: string;
-  notes?: string;
-  createdAt?: string;
-  resultDate?: string;
-  prediction?: Prediction; // kullanıcı kaydı: kayıt anında yapılan tahmin
-}
-
-export interface Contribution {
-  feature: string;
-  value: number;
-}
-
-export interface Prediction {
-  raw: number;
-  calibrated: RiskTriple;
-  features: Record<string, number | null>;
-  contributions: Contribution[];
-  baseline: number;
-  memoryN: number;
-  weatherAvailable: boolean;
-  chlorineRule: number;
-  percentile: number; // test-dışı dağılımda ilk %kaç
-  modelVersion: string;
+  coliform: number | null;
+  y: 0 | 1 | null;
+  risk?: RiskTriple; // bölge-gruplu test-dışı LightGBM tahmini
+  riskLr?: number; // bölge-gruplu test-dışı lojistik regresyon tahmini (Platt)
 }
 
 export interface WeatherSeries {
@@ -70,19 +43,31 @@ export interface TreeNode {
   r?: TreeNode;
 }
 
+export interface LrModel {
+  C: number;
+  median: number[];
+  mean: number[];
+  scale: number[];
+  coef: number[];
+  intercept: number;
+  platt: { a: number; b: number };
+}
+
+export type Rhythm = Record<"HIST_N" | "SAMP_90D" | "SAMP_365D" | "HIST_DAYS_LAST", number>;
+
 export interface ModelFile {
   name: string;
   version: string;
   features: string[];
   featureLabels: Record<string, string>;
   featureGroups: Record<string, string>;
-  params: Record<string, number>;
   trainedOn: { n: number; positives: number; from: string; to: string };
   trees: TreeNode[];
   calibration: { iso: { x: number[]; y: number[] }; platt: { a: number; b: number } };
-  budgets: Record<string, number>;
-  labDelayDays: number;
   chlorineRule: { center: number; scale: number; critical: number };
+  labDelayDays: number;
+  lr: LrModel;
+  rhythm: { rutin: Rhythm; sorusturma: Rhythm };
 }
 
 export interface Zone {
@@ -92,58 +77,54 @@ export interface Zone {
   population: number | null;
 }
 
+export interface CmpCell {
+  pr: number;
+  prLo: number;
+  prHi: number;
+  roc: number;
+}
+
+export interface CmpRow {
+  label: string;
+  tum: CmpCell;
+  rutin: CmpCell;
+  sorusturma: CmpCell;
+  forwardPr: number | null;
+  ece: number | null;
+}
+
 export interface MetricRow {
   ROC_AUC: number;
-  ROC_AUC_lo: number;
-  ROC_AUC_hi: number;
   PR_AUC: number;
   PR_AUC_lo: number;
   PR_AUC_hi: number;
-  F1: number;
-  Recall: number;
   pozitif_orani: number;
   n: number;
 }
 
-export interface GapStats {
-  n: number;
-  median: number;
-  q25: number;
-  q75: number;
-  le7: number;
-  le14: number;
-  le30: number;
-}
-
 export interface MetricsFile {
+  comparison: CmpRow[];
+  yearly: { year: number; n: number; investigationShare: number; posRate: number; rocLgbm: number | null; rocKlor: number | null }[];
+  appEce: { raw: number; platt: number };
   performance: Record<"tum" | "rutin" | "sorusturma", { app: MetricRow; klor: MetricRow; noMemory: MetricRow }>;
-  calibration: Record<CalibrationMethod, { curve: { pred: number; obs: number; n: number }[]; ece: number; brier: number; meanPred: number }>;
-  policy: {
-    routineGap: GapStats;
-    investigationGap: GapStats;
-    afterPositiveGap: GapStats;
-    byYear: { year: number; CR1?: number; CR2?: number; CI?: number; INV?: number; n: number; pos: number }[];
-  };
-  municipalities: {
-    municipality: string;
-    n: number;
-    pos: number;
-    investigation: number;
-    zones: number;
-    chlorineMedian: number | null;
-    rocAuc: number | null;
-    prAuc: number | null;
-    labs: string[];
-  }[];
-  validation: string;
+  calibration: Record<"raw" | "platt" | "iso", { curve: { pred: number; obs: number; n: number }[]; ece: number; brier: number; meanPred: number }>;
 }
 
-export interface Settings {
-  workDate: string;
-  calibration: CalibrationMethod;
-  routineIntervalDays: number;
-  followUpDays: number;
-  chlorineMin: number;
-  alarmBudget: number;
-  dueSoonDays: number;
+export interface Reason {
+  feature: string;
+  text: string;
+  value: number; // log-odds katkısı
+}
+
+export interface Prediction {
+  risk: number; // LightGBM + Platt
+  raw: number;
+  lr: number; // lojistik regresyon + Platt
+  klor: number; // yalnız klor kuralı
+  named: Record<string, number>;
+  groups: { group: string; value: number }[];
+  up: Reason[];
+  down: Reason[];
+  memoryN: number;
+  weatherOk: boolean;
 }
