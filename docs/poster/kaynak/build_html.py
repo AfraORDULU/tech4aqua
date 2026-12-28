@@ -13,7 +13,7 @@ BARS = [("Yalnız klor", .28, .27), ("Lojistik\nregresyon", .55, .34), ("LightGB
 
 
 def chart():
-    W, H, L, B, T = 640, 200, 40, 44, 18
+    W, H, L, B, T = 640, 165, 40, 40, 16
     ph = H - B - T
     y = lambda v: T + ph * (1 - v / 0.7)
     g = f'<svg viewBox="0 0 {W} {H}" class="chart" xmlns="http://www.w3.org/2000/svg" font-family="Liberation Sans">'
@@ -97,6 +97,35 @@ def proto_html():
             '<div class="pbox hl">Web uygulaması<br><small>3 ekran, tarayıcıda</small></div></div>')
 
 
+def yearly_chart():
+    Y = [(2015,.25,.686,.655),(2016,.04,None,None),(2017,.314,.917,.708),(2018,.2,.942,.88),(2019,.172,None,None),(2020,.333,.971,.816),
+         (2021,.077,.75,.854),(2022,.172,1.0,.679),(2023,.077,1.0,.98),(2024,.636,.439,.747),(2025,1.0,.757,.986)]
+    W, H, L, B, T = 640, 180, 40, 28, 12
+    ph = H - B - T
+    y = lambda v: T + ph * (1 - v)
+    gw = (W - L - 6) / len(Y)
+    X = lambda i: L + gw * i + gw / 2
+    g = f'<svg viewBox="0 0 {W} {H}" class="chart" xmlns="http://www.w3.org/2000/svg" font-family="Liberation Sans">'
+    for v in (0, .25, .5, .75, 1):
+        g += f'<line x1="{L}" x2="{W-6}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#e3e9ee"/>'
+        g += f'<text x="{L-8}" y="{y(v)+4:.1f}" font-size="11" fill="#66727e" text-anchor="end">{f"{v:.2f}".replace(".", ",")}</text>'
+    g += f'<line x1="{L}" x2="{W-6}" y1="{y(.5):.1f}" y2="{y(.5):.1f}" stroke="#9aa7b3" stroke-dasharray="5 4"/>'
+    for i, (yr, sh, a, k) in enumerate(Y):
+        g += f'<rect x="{X(i)-gw*0.32:.1f}" y="{y(sh):.1f}" width="{gw*0.64:.1f}" height="{y(0)-y(sh):.1f}" rx="2" fill="var(--tl2)"/>'
+        g += f'<text x="{X(i):.1f}" y="{H-10}" font-size="11.5" fill="#15232f" text-anchor="middle">{yr}</text>'
+    for idx, col in ((2, "var(--n)"), (3, "var(--o)")):
+        for i in range(len(Y) - 1):
+            if Y[i][idx] is not None and Y[i+1][idx] is not None:
+                g += f'<line x1="{X(i):.1f}" y1="{y(Y[i][idx]):.1f}" x2="{X(i+1):.1f}" y2="{y(Y[i+1][idx]):.1f}" stroke="{col}" stroke-width="3"/>'
+        for i, row in enumerate(Y):
+            if row[idx] is not None:
+                g += f'<circle cx="{X(i):.1f}" cy="{y(row[idx]):.1f}" r="5" fill="{col}" stroke="#fff" stroke-width="1.5"/>'
+    i24 = 9
+    g += f'<text x="{X(i24)-10:.1f}" y="{y(.439)+22:.1f}" font-size="12" font-weight="700" fill="var(--n)" text-anchor="end">2024: 0,44</text>'
+    g += '</svg>'
+    return g
+
+
 credits = " · ".join(p["credit"] for p in PHOTOS) if PHOTOS else ""
 
 import os
@@ -132,7 +161,7 @@ body {{ font-family: "Liberation Sans", Arial, sans-serif; color: #15232f; backg
 .info div {{ border-left: 3pt solid var(--o); padding-left: 8pt }}
 .info small {{ display: block; font-size: 11.5pt; color: var(--t); font-weight: 700 }}
 .info b {{ font-size: 19pt; color: var(--n) }}
-.grid {{ position: absolute; left: 34pt; right: 34pt; top: 404pt; bottom: 48pt; display: grid; grid-template-columns: 1.65fr 1fr; grid-template-rows: auto auto 1fr; gap: 16pt }}
+.grid {{ position: absolute; left: 34pt; right: 34pt; top: 404pt; bottom: 48pt; display: grid; grid-template-columns: 1.62fr 1fr; grid-template-rows: auto 1fr; gap: 16pt }}
 .card {{ background: var(--card); border-top: 5pt solid var(--t); padding: 13pt 18pt 12pt; display: flex; flex-direction: column; gap: 8pt; min-height: 0 }}
 .card.full {{ grid-column: 1 / span 2 }}
 .r1 {{ grid-column: 1 / span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 16pt }}
@@ -183,7 +212,10 @@ tr.hl td {{ background: var(--tl); font-weight: 700 }}
 .stat b {{ font-size: 22pt; color: var(--n); white-space: nowrap }}
 .stat.o b {{ color: #d4472a }}
 .stat span {{ font-size: 12pt; line-height: 1.25; color: #33424e }}
-.shots {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10pt }}
+.shots {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10pt }}
+.shots figure:first-child {{ grid-column: span 2 }}
+.shots figure:first-child img {{ aspect-ratio: 16 / 5.8; object-fit: cover; object-position: top }}
+.shots figure img {{ aspect-ratio: 16 / 8; object-fit: cover; object-position: top left }}
 .shots figure {{ border: 1pt solid #d5e2e8; border-radius: 5pt; overflow: hidden; background: #fff }}
 .shots .bar {{ height: 12pt; background: #e9eef2; display: flex; gap: 4pt; align-items: center; padding-left: 7pt }}
 .shots .bar i {{ width: 5pt; height: 5pt; border-radius: 50%; background: #c3ccd3 }}
@@ -204,6 +236,9 @@ tr.hl td {{ background: var(--tl); font-weight: 700 }}
 .demo {{ margin-top: auto; display: flex; gap: 12pt; align-items: center; background: var(--tl); border-radius: 6pt; padding: 10pt 14pt }}
 .demo b {{ font-size: 34pt; color: var(--o); line-height: 1 }}
 .demo span {{ font-size: 13pt; line-height: 1.3 }}
+.side {{ display: flex; flex-direction: column; gap: 16pt; min-height: 0 }}
+.grow {{ flex: 1 }}
+.charts2 {{ display: flex; flex-direction: column; gap: 10pt }}
 .foot {{ position: absolute; left: 0; right: 0; bottom: 0; height: 34pt; background: var(--n); border-top: 4pt solid var(--o); color: #fff; font-size: 14pt; display: flex; justify-content: space-between; align-items: center; padding: 0 34pt }}
 {THEME_CSS}
 </style></head><body>
@@ -247,19 +282,16 @@ tr.hl td {{ background: var(--tl); font-weight: 700 }}
 <div class="fn">³ Ke, G. vd. (2017). LightGBM: A highly efficient gradient boosting decision tree. NeurIPS 30, 3146-3154.<br>⁴ Hollmann, N. vd. (2025). Accurate predictions on small data with a tabular foundation model. Nature, 637, 319-326.</div>
 </section>
 </div>
-<section class="card full">
-<div class="hd"><span class="badge">03</span><h2>Tasarım</h2></div>
-<div class="tas3">
-<div class="tpanel"><div class="tt">Bölge-gruplu test düzeni</div>{zones_svg()}<div class="tc">72 dağıtım bölgesi 5 kata ayrıldı. Her katta bölgelerin beşte biri test (turuncu); bu bölgelerin hiçbir numunesi eğitimde yer almaz.</div></div>
-<div class="tpanel"><div class="tt">Bölge belleği ve 2 günlük gecikme</div>{memory_svg()}<div class="tc">Model yalnızca numune gününden en az 2 gün önce alınmış, sonucu belli olmuş numuneleri kullanır.</div></div>
-<div class="tpanel"><div class="tt">Prototip</div>{proto_html()}<div class="tc">Model Python'da eğitilip JSON'a aktarıldı; tarayıcıda çalışan uygulama aynı olasılığı verdiği otomatik bir testle doğrulandı.</div></div>
-</div>
-</section>
-<section class="card">
+<section class="card res4">
 <div class="hd"><span class="badge">04</span><h2>Deneysel Sonuçlar</h2></div>
-<div class="ctitle">PR-AUC: tüm test ve rutin numuneler</div>
-<div class="legend"><span><i style="background:var(--n)"></i>Tüm test</span><span><i style="background:var(--o)"></i>Rutin numuneler</span><span style="color:#5b6b75">Kesikli çizgiler: rastgele tahmin (0,16 ve 0,06)</span></div>
-{chart()}
+<div class="charts2">
+<div><div class="ctitle">Model başarısı: tüm test ve rutin numuneler (PR-AUC)</div>
+<div class="legend"><span><i style="background:var(--n)"></i>Tüm test</span><span><i style="background:var(--o)"></i>Rutin numuneler</span><span style="color:#5b6b75">Kesikli: rastgele tahmin</span></div>
+{chart()}</div>
+<div><div class="ctitle">Yıllara göre başarı ve soruşturma payı (ROC-AUC)</div>
+<div class="legend"><span><i style="background:var(--n)"></i>LightGBM</span><span><i style="background:var(--o)"></i>Yalnız klor</span><span><i style="background:var(--tl2)"></i>Soruşturma payı</span></div>
+{yearly_chart()}</div>
+</div>
 <div class="res">
 <div>
 <table><caption>Tablo: Bölge-gruplu test, tam bellek</caption>
@@ -272,34 +304,41 @@ tr.hl td {{ background: var(--tl); font-weight: 700 }}
 <tr><td>XGBoost</td><td>0,87</td><td>0,60</td><td>0,26</td><td>0,10</td></tr>
 <tr><td>TabPFN</td><td>0,88</td><td>0,59</td><td>0,34</td><td>0,03</td></tr>
 </tbody></table>
-<p class="note">Rutin numunelerde hiçbir model yalnız klor kuralını anlamlı biçimde geçemedi. Kalibrasyon, olasılık hatasını (ECE) 0,10'dan 0,03–0,04'e indirdi.</p>
+<p class="note">Rastgele tahminin PR-AUC değeri tüm testte 0,16, rutin numunelerde 0,06.</p>
 </div>
 <div class="stats">
-<div class="stat"><b>%6,4 → %43,2</b><span>Uygunsuzluk oranı: rutin ve soruşturma numuneleri. Numune türü tek başına ROC-AUC 0,76 veriyor.</span></div>
-<div class="stat"><b>0,995</b><span>Örnekleme davranışı özellikleri numune türünü bu ROC-AUC ile tahmin ediyor.</span></div>
-<div class="stat o"><b>0,44 &lt; 0,75</b><span>2024'te 42 soruşturmanın 2'si uygunsuz çıktı; modeller klor kuralının altına düştü.</span></div>
+<div class="stat"><b>%6,4 → %43,2</b><span>Uygunsuzluk oranı rutin numunelerde %6,4, soruşturma numunelerinde %43,2. Numune türü tek başına ROC-AUC 0,76 veriyor.</span></div>
+<div class="stat"><b>0,995</b><span>Örnekleme davranışı özellikleri numune türünü ROC-AUC 0,995 ile tahmin ediyor.</span></div>
+<div class="stat o"><b>0,44 &lt; 0,75</b><span>2024'te 42 soruşturmanın yalnızca 2'si uygunsuz çıktı; LightGBM klor kuralının altına düştü.</span></div>
 </div>
 </div>
-</section>
-
-
-
-<section class="card">
-<div class="hd"><span class="badge">05</span><h2>Sonuç</h2></div>
-<p class="key">Modeller su kalitesi riskinin bir kısmını öğreniyor, ancak yüksek görünen başarının büyük kısmı numune alma politikasından geliyor.</p>
 <ul class="b">
-<li>Rutin izlemede beklenecek başarı yalnız klor kuralı düzeyinde; bellekli modeller soruşturma sürecindeki takip numunelerini önceliklendirmede daha yararlı.</li>
-<li><b>Zorluklar:</b> Veri küçük, rutin izleme yalnızca 7 bölgede. Soruşturma nedenleri kayıtlı değil.</li>
-<li><b>Gelecek çalışmalar:</b> Daha çok belediye, soruşturma nedenlerinin kaydı, şebeke bilgileri ve bir su idaresinde pilot uygulama.</li>
+<li>Rutin numunelerde hiçbir model yalnız klor kuralını anlamlı biçimde geçemedi. Kalibrasyon, olasılık hatasını (ECE) 0,10'dan 0,03–0,04'e indirdi.</li>
 </ul>
-<div class="tt" style="margin-top:4pt">Sonuçların aktarıldığı karar destek uygulaması</div>
+</section>
+<div class="side">
+<section class="card">
+<div class="hd"><span class="badge">03</span><h2>Tasarım</h2></div>
+<ul class="b">
+<li>Model, tarayıcıda çalışan bir risk izleme ve karar destek uygulamasına (React, TypeScript) aktarıldı; Python ile aynı olasılığı verdiği otomatik bir testle doğrulandı.</li>
+<li>3 ekran: Genel bakış, Risk ve Model. Her tahminde riski artıran ve azaltan bilgiler gösteriliyor.</li>
+</ul>
 <div class="shots">
 <figure><div class="bar"><i></i><i></i><i></i></div><img src="data:image/jpeg;base64,{b64('s_genel.jpg')}" alt="Genel bakış ekranı"><figcaption>Genel bakış</figcaption></figure>
 <figure><div class="bar"><i></i><i></i><i></i></div><img src="data:image/jpeg;base64,{b64('s_risk.jpg')}" alt="Risk ekranı"><figcaption>Risk</figcaption></figure>
 <figure><div class="bar"><i></i><i></i><i></i></div><img src="data:image/jpeg;base64,{b64('s_model.jpg')}" alt="Model ekranı"><figcaption>Model</figcaption></figure>
 </div>
-<div class="demo"><b>1.</b><span>Ekim 2024'ün 7 numunesi arasında tek uygunsuz numune, uygulamanın risk sıralamasında ilk sırada. Su idaresi laboratuvara önce bu numuneyi gönderir.</span></div>
 </section>
+<section class="card grow">
+<div class="hd"><span class="badge">05</span><h2>Sonuç</h2></div>
+<p class="key">Modeller su kalitesi riskinin bir kısmını öğreniyor, ancak yüksek görünen başarının büyük kısmı numune alma politikasından geliyor.</p>
+<ul class="b">
+<li>Rutin izlemede beklenecek başarı yalnız klor kuralı düzeyinde; bellekli modeller soruşturma sürecindeki takip numunelerini önceliklendirmede daha yararlı. Politika değişirse (2024) model yeniden değerlendirilmeli.</li>
+<li><b>Zorluklar:</b> Veri küçük, rutin izleme yalnızca 7 bölgede; soruşturma nedenleri kayıtlı değil.</li>
+<li><b>Gelecek çalışmalar:</b> Daha çok belediye, soruşturma nedenlerinin kaydı, şebeke bilgileri ve bir su idaresinde pilot uygulama.</li>
+</ul>
+</section>
+</div>
 </div>
 <div class="foot"><span>Bilgisayar Mühendisliği Bölümü, İzmir Bakırçay Üniversitesi</span><span>2026-2027 Güz Dönemi, BIL 4102 Bitirme Projesi, 29 Aralık 2026</span></div>
 </body></html>"""

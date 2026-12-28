@@ -1,77 +1,62 @@
-"""Kapak sayfası (50 x 70 cm): damla biçiminde Chaves fotoğrafı ve modelin kullandığı bilgiler."""
-import base64, pathlib
+"""Kapak sayfası (50 x 70 cm). Üstte Alto Rabagão gölü, ortada başlık,
+altta veri setinin 522 numunesi: her nokta bir numune, turuncu olanlar uygunsuz."""
+import base64, pathlib, random
+from PIL import Image, ImageOps
+
 D = pathlib.Path("/tmp/pv")
 b64 = lambda f: base64.b64encode((D / f).read_bytes()).decode()
-
 W, H = 1417.5, 1984.5
-# damla: tepe (708, 470), alt yay merkezi (708, 1180), yarıçap 420
-cx, top, cy, r = 708.75, 455, 1180, 430
-drop = (f"M{cx},{top} C{cx+150},{top+250} {cx+r},{cy-330} {cx+r},{cy} "
-        f"A{r},{r} 0 0 1 {cx-r},{cy} C{cx-r},{cy-330} {cx-150},{top+250} {cx},{top}Z")
 
-# (etiket, kısa açıklama, damla üzerindeki nokta, etiketin yeri, renk)
-CALLS = [
-    ("Serbest klor", "numune anındaki ölçüm", (520, 930), (50, 760), "#0aa5b8"),
-    ("Son günlerin hava durumu", "yağış ve sıcaklık", (860, 800), (1000, 640), "#0aa5b8"),
-    ("Bölgenin geçmiş sonuçları", "en az 2 gün önceki sonuçlar", (470, 1290), (50, 1150), "#f26b4f"),
-    ("Örnekleme sıklığı", "numune türünü ele veriyor", (980, 1240), (1000, 1100), "#f26b4f"),
-]
+# fotoğraf: filigranın kaldığı alt kısmı kesilir (kaynak dipnotta verilir)
+im = ImageOps.exif_transpose(Image.open("/mnt/user-data/uploads/a98587ca-image.jpg")).convert("RGB")
+w, h = im.size
+im.crop((0, 0, w, int(h * 0.80))).save(D / "kapak_foto.jpg", quality=90)
 
 
-def callouts():
+def dots(n, pos, cols, x0, y0, step=24, r=8.5, seed=3):
+    rnd = random.Random(seed)
+    idx = set(rnd.sample(range(n), pos))
     s = ""
-    for t, d, (px, py), (lx, ly), c in CALLS:
-        right = lx > cx
-        from PIL import ImageFont
-        fb = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 29)
-        fr = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", 21)
-        bw, bh = max(fb.getlength(t), fr.getlength(d)) + 120, 92
-        if right: lx = W - 50 - bw
-        ax = lx if right else lx + bw
-        ay = ly + bh / 2
-        s += f'<path d="M{px},{py} L{ax + (-30 if right else 30)},{ay} L{ax},{ay}" fill="none" stroke="{c}" stroke-width="3"/>'
-        s += f'<circle cx="{px}" cy="{py}" r="13" fill="#fff" stroke="{c}" stroke-width="6"/>'
-        s += f'<rect x="{lx}" y="{ly}" width="{bw}" height="{bh}" rx="46" fill="#fff" stroke="{c}" stroke-width="3"/>'
-        s += f'<circle cx="{lx+46}" cy="{ay}" r="28" fill="{c}"/>'
-        s += (f'<path d="M{lx+46},{ay-16} C{lx+52},{ay-6} {lx+60},{ay+1} {lx+60},{ay+7} A14,14 0 0 1 {lx+32},{ay+7} '
-              f'C{lx+32},{ay+1} {lx+40},{ay-6} {lx+46},{ay-16}Z" fill="#fff"/>')
-        s += f'<text x="{lx+88}" y="{ay-4}" font-size="29" font-weight="700" fill="#0e3a52">{t}</text>'
-        s += f'<text x="{lx+88}" y="{ay+28}" font-size="21" fill="#4a5a66">{d}</text>'
+    for k in range(n):
+        x = x0 + (k % cols) * step
+        y = y0 + (k // cols) * step
+        c = "#f26b4f" if k in idx else "#0aa5b8"
+        op = "1" if k in idx else ".55"
+        s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{c}" fill-opacity="{op}"/>'
     return s
 
 
+rut_cols, inv_cols = 26, 11
+rx0, ix0, dy0 = 110, 860, 1330
 svg = f'''<svg viewBox="0 0 {W} {H}" width="{W}pt" height="{H}pt" xmlns="http://www.w3.org/2000/svg" font-family="Liberation Sans">
-<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f5f7"/><stop offset=".55" stop-color="#f4fbfc"/><stop offset="1" stop-color="#fff3ec"/></linearGradient>
-<radialGradient id="glow" cx=".85" cy=".12" r=".45"><stop offset="0" stop-color="#ffd9cc" stop-opacity=".8"/><stop offset="1" stop-color="#ffd9cc" stop-opacity="0"/></radialGradient>
-<clipPath id="dc"><path d="{drop}"/></clipPath>
-</defs>
-<rect width="{W}" height="{H}" fill="url(#bg)"/>
-<rect width="{W}" height="{H}" fill="url(#glow)"/>
-<g fill="none" stroke="#0aa5b8" stroke-opacity=".16" stroke-width="2.5">
-<path d="M0 1650 C250 1610 470 1610 720 1650 S1180 1690 1417 1640"/>
-<path d="M0 1690 C250 1650 470 1650 720 1690 S1180 1730 1417 1680"/>
-<path d="M0 1730 C250 1690 470 1690 720 1730 S1180 1770 1417 1720"/>
-</g>
-<text x="{cx}" y="150" font-size="76" font-weight="700" fill="#0e3a52" text-anchor="middle">İçme Suyunda Koliform Riskinin</text>
-<text x="{cx}" y="240" font-size="76" font-weight="700" fill="#0e3a52" text-anchor="middle">Makine Öğrenmesiyle Tahmini</text>
-<text x="{cx}" y="330" font-size="58" font-weight="700" fill="#f26b4f" text-anchor="middle">ve Numune Alma Politikasının Etkisi</text>
-<path d="{drop}" fill="#0aa5b8" transform="translate(16 20)" opacity=".18"/>
-<image href="data:image/jpeg;base64,{b64('foto_chaves_full.jpg')}" x="{cx-r-160}" y="{top}" width="{2*r+320}" height="{cy+r-top}" preserveAspectRatio="xMidYMid slice" clip-path="url(#dc)"/>
-<path d="{drop}" fill="none" stroke="#fff" stroke-width="10"/>
-{callouts()}
-<g transform="translate({cx} 1745)">
-<rect x="-330" y="-62" width="660" height="124" rx="62" fill="#0aa5b8"/>
-<text x="0" y="-8" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">Laboratuvar sonucu gelmeden</text>
-<text x="0" y="36" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">uygunsuzluk riski tahmini</text>
-</g>
-<text x="{cx}" y="1660" font-size="22" fill="#4a5a66" text-anchor="middle">Chaves, Montalegre ve Boticas (Portekiz) · 522 numune · 72 dağıtım bölgesi · 2008–2025</text>
-<rect x="0" y="{H-150}" width="{W}" height="150" fill="#ffffff"/>
-<rect x="0" y="{H-150}" width="{W}" height="6" fill="#f26b4f"/>
-<image href="data:image/png;base64,{b64('logo.png')}" x="60" y="{H-110}" height="70" width="337"/>
-<text x="{W-60}" y="{H-92}" font-size="21" fill="#0aa5b8" font-weight="700" text-anchor="end">Afra ORDULU · Nilüfer ÖDEN</text>
-<text x="{W-60}" y="{H-60}" font-size="21" fill="#4a5a66" text-anchor="end">Danışman: Doç. Dr. Muhammet Emin ŞAHİN</text>
-<text x="{W-60}" y="{H-30}" font-size="16" fill="#6a7884" text-anchor="end">Fotoğraf: Tâmega Nehri, Chaves · Vitor Oliveira, CC BY-SA 2.0, Wikimedia Commons</text>
+<defs><clipPath id="top"><path d="M0 0 H{W} V760 C{W*0.78} 820 {W*0.55} 700 {W*0.33} 760 S{W*0.08} 830 0 790 Z"/></clipPath>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".35" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>
+<rect width="{W}" height="{H}" fill="#f7fbfc"/>
+<image href="data:image/jpeg;base64,{b64('kapak_foto.jpg')}" x="0" y="0" width="{W}" height="830" preserveAspectRatio="xMidYMid slice" clip-path="url(#top)"/>
+<rect width="{W}" height="830" fill="url(#sky)" clip-path="url(#top)"/>
+<path d="M0 790 C{W*0.08} 830 {W*0.2} 790 {W*0.33} 760 S{W*0.78} 820 {W} 760" fill="none" stroke="#0aa5b8" stroke-width="8"/>
+<path d="M0 812 C{W*0.1} 850 {W*0.22} 812 {W*0.35} 784 S{W*0.8} 842 {W} 784" fill="none" stroke="#f26b4f" stroke-width="4"/>
+<text x="90" y="92" font-size="25" font-weight="700" fill="#0e3a52" letter-spacing="1">BİTİRME PROJESİ · 2026–2027 GÜZ</text>
+<text x="90" y="128" font-size="22" fill="#0e3a52">İzmir Bakırçay Üniversitesi · Bilgisayar Mühendisliği Bölümü</text>
+<text x="90" y="960" font-size="74" font-weight="700" fill="#0e3a52">İçme Suyunda Koliform Riskinin</text>
+<text x="90" y="1050" font-size="74" font-weight="700" fill="#0e3a52">Makine Öğrenmesiyle Tahmini</text>
+<text x="90" y="1130" font-size="54" font-weight="700" fill="#f26b4f">ve Numune Alma Politikasının Etkisi</text>
+<text x="90" y="1215" font-size="25" fill="#3d4e5a">Portekiz'in kuzeyinde üç belediye · 72 dağıtım bölgesi · 2008–2025</text>
+<text x="{rx0-8}" y="1290" font-size="50" font-weight="700" fill="#0e3a52">%6,4</text>
+<text x="{rx0+125}" y="1290" font-size="25" fill="#3d4e5a">rutin izleme · 390 numune</text>
+<text x="{ix0-8}" y="1290" font-size="50" font-weight="700" fill="#f26b4f">%43,2</text>
+<text x="{ix0+160}" y="1290" font-size="25" fill="#3d4e5a">soruşturma · 132 numune</text>
+{dots(390, 25, rut_cols, rx0, dy0)}
+{dots(132, 57, inv_cols, ix0, dy0, seed=5)}
+<line x1="{ix0-45}" x2="{ix0-45}" y1="1250" y2="1700" stroke="#c9d6dc" stroke-width="2"/>
+<text x="90" y="1755" font-size="24" fill="#3d4e5a">Her nokta bir numune; turuncu olanlar laboratuvarda uygunsuz çıktı. Sorun şüphesiyle alınan soruşturma</text>
+<text x="90" y="1789" font-size="24" fill="#3d4e5a">numunelerinde uygunsuzluk yaklaşık 7 kat fazla. Modeller bu farkı da öğreniyor.</text>
+<rect x="0" y="{H-140}" width="{W}" height="140" fill="#ffffff"/>
+<rect x="0" y="{H-140}" width="{W}" height="5" fill="#0aa5b8"/>
+<image href="data:image/png;base64,{b64('logo.png')}" x="90" y="{H-104}" height="64" width="308"/>
+<text x="{W-90}" y="{H-86}" font-size="24" font-weight="700" fill="#0e3a52" text-anchor="end">Afra ORDULU · Nilüfer ÖDEN</text>
+<text x="{W-90}" y="{H-54}" font-size="21" fill="#3d4e5a" text-anchor="end">Danışman: Doç. Dr. Muhammet Emin ŞAHİN</text>
+<text x="{W-90}" y="{H-24}" font-size="15" fill="#6a7884" text-anchor="end">Fotoğraf: Alto Rabagão Barajı, Montalegre · Vitor Oliveira (Portuguese_eyes), CC BY-SA 2.0, Wikimedia Commons</text>
 </svg>'''
 html = f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Kapak</title><style>
 @page {{ size: 500mm 700mm; margin: 0 }} html,body {{ margin:0; width:{W}pt; height:{H}pt; overflow:hidden }}
