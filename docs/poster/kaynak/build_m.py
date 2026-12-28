@@ -62,27 +62,26 @@ DENEY = f"""{hd("04", "Deneysel Sonuçlar")}
 SHOTS = "".join(f'<figure class="{k}"><div class="bar"><i></i><i></i><i></i></div><img src="data:image/jpeg;base64,{b64(f)}" alt="{c} ekranı"><figcaption>{c}</figcaption></figure>'
                 for f, c, k in (("s_genel.jpg", "Genel bakış", "big"), ("s_risk.jpg", "Risk", ""), ("s_model.jpg", "Model", "")))
 TASARIM = f"""{hd("03", "Tasarım")}
-<ul class="b"><li>Model, tarayıcıda çalışan bir karar destek uygulamasına (React, TypeScript) aktarıldı; Python ile aynı olasılığı veriyor.</li>
-<li>Her tahminde riski artıran ve azaltan bilgiler gösteriliyor.</li></ul>
+<ul class="b"><li>Model, tarayıcıda çalışan bir karar destek uygulamasına (React, TypeScript) aktarıldı; her tahminde riski artıran ve azaltan bilgiler gösteriliyor.</li></ul>
 <div class="shots2">{SHOTS}</div>"""
 
 SONUC = f"""{hd("05", "Sonuç")}
 <p class="key">Modeller su kalitesi riskinin bir kısmını öğreniyor, ancak yüksek görünen başarının büyük kısmı numune alma politikasından geliyor.</p>
 <ul class="b">
-<li>Rutin izlemede beklenecek başarı yalnız klor kuralı düzeyinde; bellekli modeller soruşturma sürecindeki takip numunelerini önceliklendirmede daha yararlı.</li>
+<li>Rutin izlemede beklenecek başarı yalnız klor kuralı düzeyinde; bellekli modeller takip numunelerini önceliklendirmede daha yararlı.</li>
 <li><b>Zorluklar:</b> Veri küçük, rutin izleme yalnızca 7 bölgede; soruşturma nedenleri kayıtlı değil.</li>
 <li><b>Gelecek çalışmalar:</b> Daha çok belediye, soruşturma nedenlerinin kaydı, şebeke bilgileri ve bir su idaresinde pilot uygulama.</li>
 </ul>"""
 
 THEME = f"""
 body {{ background: radial-gradient(circle at 1pt 1pt, rgba(12,42,64,.07) 1.2pt, transparent 1.6pt) 0 0 / 22pt 22pt,
-  linear-gradient(180deg, #fdf1e7 0%, #fbe7da 45%, #f7dccd 100%) }}
+  linear-gradient(180deg, #e4eef8 0%, #eaf2fa 55%, #e2edf7 100%) }}
 .hero .ph, .hcap {{ display: none }}
 .hero {{ background: linear-gradient(100deg, {NAVY} 0%, #0e3550 55%, #11506b 100%) }}
 .hero h1 {{ left: 44pt; right: auto; text-align: left; top: 18pt }}
 .hero {{ height: 212pt !important }} .hero .drop {{ top: -14pt !important }} .info {{ top: 292pt !important }}
 .hero .drop {{ left: auto; right: 70pt }}
-.card {{ border-top: 0; padding-top: 0; overflow: hidden; border-radius: 16pt; box-shadow: 0 8pt 22pt rgba(80,40,20,.12) }}
+.card {{ border-top: 0; padding-top: 0; overflow: hidden; border-radius: 16pt; box-shadow: 0 8pt 22pt rgba(12,42,64,.12) }}
 .card > .hd {{ margin: 0 -22pt 6pt; padding: 10pt 22pt; background: {NAVY} }}
 .card .hd h2 {{ color: #fff }} .card .hd .badge {{ background: {ORANGE}; color: #fff }}
 .yon > .hd {{ background: {ORANGE} }} .yon .hd .badge {{ background: #fff; color: {ORANGE} }}
@@ -92,11 +91,11 @@ body {{ background: radial-gradient(circle at 1pt 1pt, rgba(12,42,64,.07) 1.2pt,
 .yon {{ background: #fff }}
 .rowB {{ top: 368pt; height: 566pt; grid-template-columns: 1fr 1.05fr }}
 .gtop {{ display: grid; grid-template-columns: 1fr 190pt; gap: 14pt; align-items: start }}
-.mapb {{ background: #fff4ec; border-radius: 12pt; padding: 8pt; text-align: center }}
+.mapb {{ background: #eef4fa; border-radius: 12pt; padding: 8pt; text-align: center }}
 .mapb svg {{ width: 100%; height: auto; display: block }}
 .mapb span {{ font-size: 11pt; color: #5b6b75; line-height: 1.25 }}
 .photos {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; margin-top: auto }}
-.photos figure {{ border-radius: 12pt; overflow: hidden; position: relative; box-shadow: 0 6pt 16pt rgba(0,0,0,.18) }}
+.photos figure {{ border-radius: 12pt; overflow: hidden; position: relative; box-shadow: 0 6pt 16pt rgba(12,42,64,.22) }}
 .photos img {{ width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 35%; display: block }}
 .photos figcaption {{ position: absolute; left: 0; right: 0; bottom: 0; padding: 18pt 10pt 7pt; color: #fff; font-weight: 700; font-size: 12.5pt;
   background: linear-gradient(180deg, transparent, rgba(8,28,44,.8)) }}
@@ -105,11 +104,11 @@ body {{ background: radial-gradient(circle at 1pt 1pt, rgba(12,42,64,.07) 1.2pt,
 .fg .t {{ background: {TEAL} }} .fg .n {{ background: {NAVY} }} .fg .o {{ background: {ORANGE} }}
 .fg b {{ font-family: ITD; font-weight: 800; font-size: 20pt; letter-spacing: .4pt }}
 .fg span {{ font-size: 12.5pt; line-height: 1.22 }} .fg small {{ font-size: 11pt; opacity: .88 }}
-.flow {{ margin-top: auto; background: #fff4ec; border-radius: 12pt; padding: 10pt 8pt 8pt }}
-.rowC {{ position: absolute; left: 34pt; right: 34pt; top: 950pt; height: 966pt; display: grid; grid-template-columns: 1.45fr 1fr; gap: 20pt }}
+.flow {{ margin-top: auto; background: #f1f5fa; border-radius: 12pt; padding: 10pt 8pt 8pt }}
+.rowC {{ position: absolute; left: 34pt; right: 34pt; top: 950pt; height: 966pt; display: grid; grid-template-columns: 1.25fr 1fr; gap: 20pt }}
 .col {{ display: flex; flex-direction: column; gap: 20pt; min-height: 0 }}
 .res {{ background: #fff }}
-.res .panel {{ background: #fbf6f2; box-shadow: none }}
+.res .panel {{ background: #f4f8fb; box-shadow: none }}
 .tc {{ display: grid; grid-template-columns: 1.08fr 1fr; gap: 12pt }}
 .chips {{ grid-template-columns: 1fr; gap: 8pt }}
 .chip {{ border: 0; border-radius: 11pt; color: #fff; padding: 8pt 12pt }}
@@ -117,17 +116,17 @@ body {{ background: radial-gradient(circle at 1pt 1pt, rgba(12,42,64,.07) 1.2pt,
 .chip.c1 {{ background: {TEAL} }} .chip.c2 {{ background: {NAVY} }} .chip.c3 {{ background: {ORANGE} }}
 .chip.c2 b {{ color: #8fe0ea !important }}
 .tas {{ position: relative !important; left: auto !important; right: auto !important; top: auto !important; height: auto !important; width: auto !important; flex-direction: column !important; gap: 9pt !important; background: #fff; flex: 1 }}
-.shots2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin-top: auto }}
-.shots2 figure {{ border-radius: 9pt; overflow: hidden; background: #fff; border: 1pt solid #e3d8cf; box-shadow: 0 5pt 14pt rgba(80,40,20,.12) }}
+.shots2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; margin: auto -10pt 0; padding: 12pt; border-radius: 14pt; background: linear-gradient(150deg, #0e3550 0%, #165273 100%) }}
+.shots2 figure {{ border-radius: 9pt; overflow: hidden; background: #fff; box-shadow: 0 10pt 24pt rgba(0,0,0,.45) }}
 .shots2 .big {{ grid-column: span 2 }}
-.shots2 .bar {{ height: 12pt; background: #f1ebe6; display: flex; gap: 4pt; align-items: center; padding-left: 8pt }}
+.shots2 .bar {{ height: 12pt; background: #e9eef3; display: flex; gap: 4pt; align-items: center; padding-left: 8pt }}
 .shots2 .bar i {{ width: 5pt; height: 5pt; border-radius: 50%; background: #c9bfb6 }} .shots2 .bar i:first-child {{ background: #f28b76 }}
-.shots2 img {{ width: 100%; display: block; aspect-ratio: 16 / 7.9; object-fit: cover; object-position: top left }}
-.shots2 .big img {{ aspect-ratio: 16 / 6.3; object-position: top }}
-.shots2 figcaption {{ text-align: center; font-size: 12pt; font-weight: 700; color: {TEAL}; padding: 3pt 0 4pt }}
+.shots2 img {{ width: 100%; display: block; aspect-ratio: 16 / 8.6; object-fit: cover; object-position: top left }}
+.shots2 .big img {{ aspect-ratio: 16 / 6.7; object-position: top }}
+.shots2 figcaption {{ text-align: center; font-size: 13pt; font-weight: 800; color: #fff; background: {ORANGE}; padding: 3pt 0 4pt }}
 .son {{ background: linear-gradient(170deg, #fff, #fff2ea) }}
 .son .key {{ font-weight: 700; font-size: 16.5pt; line-height: 1.3; color: {NAVY}; border-left: 4pt solid {ORANGE}; padding-left: 12pt }}
-.son ul.b {{ font-size: 15pt }}
+.son ul.b {{ font-size: 15.5pt; line-height: 1.3 }} .son ul.b > li {{ margin-bottom: 6pt !important }} .son .key {{ margin: 2pt 0 4pt !important }}
 .son ul.b > li::before {{ background: {ORANGE}; border-radius: 50% }}
 .foot {{ border-top-color: {ORANGE} }}
 """
