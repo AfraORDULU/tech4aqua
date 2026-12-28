@@ -13,7 +13,7 @@ BARS = [("Yalnız klor", .28, .27), ("Lojistik\nregresyon", .55, .34), ("LightGB
 
 
 def chart():
-    W, H, L, B, T = 640, 215, 40, 44, 18
+    W, H, L, B, T = 640, 200, 40, 44, 18
     ph = H - B - T
     y = lambda v: T + ph * (1 - v / 0.7)
     g = f'<svg viewBox="0 0 {W} {H}" class="chart" xmlns="http://www.w3.org/2000/svg" font-family="Liberation Sans">'
@@ -24,13 +24,13 @@ def chart():
     bw = gw * 0.34
     for i, (name, a, r) in enumerate(BARS):
         x = L + gw * i + gw / 2
-        for j, (v, c) in enumerate(((a, "#0b253a"), (r, "#f05a3c"))):
+        for j, (v, c) in enumerate(((a, "var(--n)"), (r, "var(--o)"))):
             bx = x - bw - 2 + j * (bw + 4)
             g += f'<rect x="{bx:.1f}" y="{y(v):.1f}" width="{bw:.1f}" height="{y(0)-y(v):.1f}" rx="3" fill="{c}"/>'
             g += f'<text x="{bx+bw/2:.1f}" y="{y(v)-6:.1f}" font-size="13" font-weight="700" fill="#15232f" text-anchor="middle">{f"{v:.2f}".replace(".", ",")}</text>'
         for k, line in enumerate(name.split("\n")):
             g += f'<text x="{x:.1f}" y="{y(0)+18+k*14:.1f}" font-size="12.5" fill="#15232f" text-anchor="middle">{line}</text>'
-    for v, lab, c in ((.16, "rastgele, tüm test 0,16", "#0b253a"), (.06, "rastgele, rutin 0,06", "#f05a3c")):
+    for v, lab, c in ((.16, "rastgele, tüm test 0,16", "var(--n)"), (.06, "rastgele, rutin 0,06", "var(--o)")):
         g += f'<line x1="{L}" x2="{W-6}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="{c}" stroke-width="1.4" stroke-dasharray="5 4" opacity=".7"/>'
     g += "</svg>"
     return g
@@ -56,13 +56,69 @@ def photo(i, label):
     return f'<figure class="ph-fig"><div class="slot">Fotoğraf: {label}</div><figcaption>{label}</figcaption></figure>'
 
 
+def zones_svg():
+    import random
+    rnd = random.Random(7)
+    ids = list(range(72)); rnd.shuffle(ids); test = set(ids[:14])
+    W, H, n, cols = 330, 120, 72, 18
+    cw = W / cols
+    g = f'<svg viewBox="0 0 {W} {H}" class="tsvg" xmlns="http://www.w3.org/2000/svg" font-family="Liberation Sans">'
+    for k in range(n):
+        x = (k % cols) * cw; y = (k // cols) * 24
+        c = "var(--o)" if k in test else "var(--t)"
+        g += f'<rect x="{x+2:.1f}" y="{y+2}" width="{cw-4:.1f}" height="20" rx="3" fill="{c}"/>'
+    g += f'<rect x="2" y="104" width="12" height="12" rx="2" fill="var(--t)"/><text x="18" y="114" font-size="12" fill="#33424e">eğitim bölgesi (58)</text>'
+    g += f'<rect x="170" y="104" width="12" height="12" rx="2" fill="var(--o)"/><text x="186" y="114" font-size="12" fill="#33424e">test bölgesi (14)</text>'
+    return g + "</svg>"
+
+
+def memory_svg():
+    W, H = 330, 120
+    g = f'<svg viewBox="0 0 {W} {H}" class="tsvg" xmlns="http://www.w3.org/2000/svg" font-family="Liberation Sans">'
+    y = 56
+    g += f'<line x1="10" x2="318" y1="{y}" y2="{y}" stroke="#9aa9b3" stroke-width="2"/>'
+    g += f'<rect x="248" y="{y-30}" width="56" height="60" fill="var(--o)" opacity=".14"/>'
+    pts = [(30, 1), (70, 0), (112, 0), (150, 1), (196, 0), (228, 0), (262, None), (284, None)]
+    for x, v in pts:
+        c = "#b8c3ca" if v is None else ("var(--o)" if v == 1 else "var(--t)")
+        g += f'<circle cx="{x}" cy="{y}" r="8" fill="{c}" stroke="#fff" stroke-width="2"/>'
+    g += f'<line x1="304" x2="304" y1="{y-34}" y2="{y+30}" stroke="var(--n)" stroke-width="2.5"/>'
+    g += f'<text x="318" y="{y-38}" font-size="12" font-weight="700" fill="var(--n)" text-anchor="end">numune günü</text>'
+    g += f'<text x="276" y="{y+44}" font-size="11.5" fill="#33424e" text-anchor="middle">son 2 gün:</text><text x="276" y="{y+58}" font-size="11.5" fill="#33424e" text-anchor="middle">sonuç yok</text>'
+    g += f'<text x="120" y="{y+30}" font-size="12" fill="#33424e" text-anchor="middle">bölgenin bilinen geçmişi</text>'
+    g += f'<circle cx="16" cy="16" r="6" fill="var(--t)"/><text x="26" y="20" font-size="12" fill="#33424e">uygun</text>'
+    g += f'<circle cx="86" cy="16" r="6" fill="var(--o)"/><text x="96" y="20" font-size="12" fill="#33424e">uygunsuz</text>'
+    return g + "</svg>"
+
+
+def proto_html():
+    return ('<div class="proto"><div class="pbox">Python<br><small>eğitim, kalibrasyon</small></div><span>→</span>'
+            '<div class="pbox">model.json<br><small>200 ağaç, Platt</small></div><span>→</span>'
+            '<div class="pbox hl">Web uygulaması<br><small>3 ekran, tarayıcıda</small></div></div>')
+
+
 credits = " · ".join(p["credit"] for p in PHOTOS) if PHOTOS else ""
 
+import os
+THEME = os.environ.get("THEME", "a")
+THEMES = {
+ "a": ":root { --n:#0b253a; --t:#0b96a8; --o:#f05a3c; --tl:#e4f3f5; --tl2:#d6ecf0; --bg:#eef1f3; --card:#ffffff }",
+ "b": ":root { --n:#0b3954; --t:#0aa5b8; --o:#ff6b4a; --tl:#d9f3f6; --tl2:#c3ebf0; --bg:#d9f1f4; --card:#ffffff }"
+      " .card { border-top: 0; border-radius: 10pt; overflow: hidden; padding-top: 0 }"
+      " .hd { margin: 0 -18pt 2pt; padding: 9pt 18pt; background: var(--t) } .hd h2 { color: #fff } .badge { background: #fff; color: var(--t) }"
+      " .card:nth-of-type(even) .hd { background: var(--o) } .card:nth-of-type(even) .badge { color: var(--o) }",
+ "c": ":root { --n:#0e4a5c; --t:#14a3a0; --o:#f26b4f; --tl:#e2f5f3; --tl2:#cdeeea; --bg:#fff4ec; --card:#ffffff }"
+      " .card { border-top: 0; border-left: 7pt solid var(--t); border-radius: 0 10pt 10pt 0 }"
+      " .card:nth-of-type(even) { border-left-color: var(--o) } .card:nth-of-type(even) .badge { background: var(--t) }"
+      " .hd h2 { color: var(--n) } body { background: linear-gradient(180deg, #fff4ec 0%, #e6f6f4 100%) }",
+}
+THEME_CSS = THEMES[THEME]
 html = f"""<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Poster</title><style>
+
 @page {{ size: 500mm 700mm; margin: 0 }}
 * {{ box-sizing: border-box; margin: 0; padding: 0 }}
 html, body {{ width: 1417.5pt; height: 1984.5pt }}
-body {{ font-family: "Liberation Sans", Arial, sans-serif; color: #15232f; background: #eef1f3; font-size: 16.5pt; line-height: 1.22; -webkit-print-color-adjust: exact; print-color-adjust: exact; position: relative; overflow: hidden }}
+body {{ font-family: "Liberation Sans", Arial, sans-serif; color: #15232f; background: var(--bg); font-size: 16.5pt; line-height: 1.22; -webkit-print-color-adjust: exact; print-color-adjust: exact; position: relative; overflow: hidden }}
 .top {{ height: 80pt; background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 0 34pt 0 28pt }}
 .top img {{ height: 46pt }}
 .uni {{ text-align: right; font-size: 19pt; line-height: 1.2; color: #171f26 }}
@@ -73,23 +129,23 @@ body {{ font-family: "Liberation Sans", Arial, sans-serif; color: #15232f; backg
 .drop {{ position: absolute; right: 56pt; top: 16pt; width: 272pt; height: 272pt }}
 .waves {{ position: absolute; left: 0; bottom: 0; width: 100%; height: 46pt }}
 .info {{ background: #fff; height: 58pt; display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 0 34pt; align-items: center }}
-.info div {{ border-left: 3pt solid #f05a3c; padding-left: 8pt }}
-.info small {{ display: block; font-size: 11.5pt; color: #0b96a8; font-weight: 700 }}
-.info b {{ font-size: 19pt; color: #0b253a }}
+.info div {{ border-left: 3pt solid var(--o); padding-left: 8pt }}
+.info small {{ display: block; font-size: 11.5pt; color: var(--t); font-weight: 700 }}
+.info b {{ font-size: 19pt; color: var(--n) }}
 .grid {{ position: absolute; left: 34pt; right: 34pt; top: 404pt; bottom: 48pt; display: grid; grid-template-columns: 1.65fr 1fr; grid-template-rows: auto auto 1fr; gap: 16pt }}
-.card {{ background: #fff; border-top: 5pt solid #0b96a8; padding: 13pt 18pt 12pt; display: flex; flex-direction: column; gap: 8pt; min-height: 0 }}
+.card {{ background: var(--card); border-top: 5pt solid var(--t); padding: 13pt 18pt 12pt; display: flex; flex-direction: column; gap: 8pt; min-height: 0 }}
 .card.full {{ grid-column: 1 / span 2 }}
 .r1 {{ grid-column: 1 / span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 16pt }}
 .tas {{ display: grid; grid-template-columns: 1.15fr 1fr; gap: 18pt; align-items: center }}
 .hd {{ display: flex; align-items: center; gap: 12pt }}
-.badge {{ width: 34pt; height: 34pt; border-radius: 50%; background: #f05a3c; color: #fff; font-weight: 700; font-size: 15pt; display: grid; place-items: center }}
-.hd h2 {{ font-size: 30pt; color: #0b253a }}
+.badge {{ width: 34pt; height: 34pt; border-radius: 50%; background: var(--o); color: #fff; font-weight: 700; font-size: 15pt; display: grid; place-items: center }}
+.hd h2 {{ font-size: 30pt; color: var(--n) }}
 ul.b {{ list-style: none }}
 ul.b > li {{ position: relative; padding-left: 16pt; margin-bottom: 4pt }}
-ul.b > li::before {{ content: ""; position: absolute; left: 0; top: 5pt; width: 8pt; height: 8pt; background: #0b96a8 }}
+ul.b > li::before {{ content: ""; position: absolute; left: 0; top: 5pt; width: 8pt; height: 8pt; background: var(--t) }}
 ul.sub {{ list-style: none; margin-top: 2pt }}
 ul.sub li {{ padding-left: 16pt; position: relative; margin: 1pt 0 }}
-ul.sub li::before {{ content: "–"; position: absolute; left: 2pt; color: #0b96a8 }}
+ul.sub li::before {{ content: "–"; position: absolute; left: 2pt; color: var(--t) }}
 .fn {{ margin-top: auto; border-top: 1pt solid #c9d3da; padding-top: 6pt; font-size: 10pt; color: #5b6b75; line-height: 1.3 }}
 .region {{ display: grid; grid-template-columns: 0.8fr 1fr 1fr 1fr; gap: 10pt; align-items: end }}
 .region .maps {{ display: flex; flex-direction: column; gap: 6pt }}
@@ -97,12 +153,12 @@ ul.sub li::before {{ content: "–"; position: absolute; left: 2pt; color: #0b96
 .zoom {{ width: 100%; height: auto }}
 .cap {{ font-size: 11pt; color: #5b6b75 }}
 .ph-fig img, .slot {{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4pt; display: block }}
-.slot {{ background: repeating-linear-gradient(135deg, #e4f3f5 0 10pt, #d6ecf0 10pt 20pt); color: #3f6b78; font-size: 11pt; display: grid; place-items: center; text-align: center; padding: 8pt }}
+.slot {{ background: repeating-linear-gradient(135deg, var(--tl) 0 10pt, var(--tl2) 10pt 20pt); color: #3f6b78; font-size: 11pt; display: grid; place-items: center; text-align: center; padding: 8pt }}
 .ph-fig figcaption {{ font-size: 11pt; color: #5b6b75; margin-top: 4pt }}
 .flow {{ margin-top: 6pt }}
 .phases {{ display: flex; gap: 8pt; margin-bottom: 14pt }}
 .ph {{ color: #fff; font-size: 10.5pt; font-weight: 700; text-align: center; padding: 3pt 0; border-radius: 3pt }}
-.ph.t, .dot.t {{ background: #0b96a8 }} .ph.n, .dot.n {{ background: #0b253a }} .ph.o, .dot.o {{ background: #f05a3c }}
+.ph.t, .dot.t {{ background: var(--t) }} .ph.n, .dot.n {{ background: var(--n) }} .ph.o, .dot.o {{ background: var(--o) }}
 .steps {{ display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); position: relative }}
 .steps::before {{ content: ""; position: absolute; left: 7%; right: 7%; top: 15pt; height: 2pt; background: #bccdd4 }}
 .step {{ text-align: center; position: relative }}
@@ -112,19 +168,19 @@ ul.sub li::before {{ content: "–"; position: absolute; left: 2pt; color: #0b96
 .res {{ display: grid; grid-template-columns: 1.25fr 1fr; gap: 18pt; align-items: start }}
 table {{ width: 100%; border-collapse: collapse; font-size: 13.5pt }}
 caption {{ text-align: left; font-size: 13pt; font-weight: 700; margin-bottom: 5pt }}
-th {{ background: #0b96a8; color: #fff; text-align: right; padding: 4pt 8pt; font-size: 12.5pt }}
+th {{ background: var(--t); color: #fff; text-align: right; padding: 4pt 8pt; font-size: 12.5pt }}
 th:first-child, td:first-child {{ text-align: left }}
 td {{ padding: 4pt 8pt; text-align: right; border-bottom: 1pt solid #e3e9ee }}
-tr.hl td {{ background: #eef6f8; font-weight: 700 }}
+tr.hl td {{ background: var(--tl); font-weight: 700 }}
 .note {{ font-size: 11.5pt; color: #5b6b75; margin-top: 5pt }}
 .ctitle {{ font-size: 14pt; font-weight: 700; text-align: center }}
 .legend {{ display: flex; justify-content: center; gap: 18pt; font-size: 12pt; margin: 4pt 0 0 }}
 .legend i {{ display: inline-block; width: 11pt; height: 11pt; margin-right: 5pt; vertical-align: -1pt }}
 .chart {{ width: 100%; height: auto }}
-.stats {{ display: flex; flex-direction: column; gap: 9pt; margin-top: 18pt }}
-.stat {{ border: 1pt solid #d5e2e8; border-left: 5pt solid #0b96a8; padding: 7pt 11pt; display: flex; flex-direction: column; gap: 2pt }}
-.stat.o {{ border-left-color: #f05a3c }}
-.stat b {{ font-size: 22pt; color: #0b253a; white-space: nowrap }}
+.stats {{ display: flex; flex-direction: column; gap: 7pt; margin-top: 16pt }}
+.stat {{ border: 1pt solid #d5e2e8; border-left: 5pt solid var(--t); padding: 7pt 11pt; display: flex; flex-direction: column; gap: 2pt }}
+.stat.o {{ border-left-color: var(--o) }}
+.stat b {{ font-size: 22pt; color: var(--n); white-space: nowrap }}
 .stat.o b {{ color: #d4472a }}
 .stat span {{ font-size: 12pt; line-height: 1.25; color: #33424e }}
 .shots {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10pt }}
@@ -132,9 +188,24 @@ tr.hl td {{ background: #eef6f8; font-weight: 700 }}
 .shots .bar {{ height: 12pt; background: #e9eef2; display: flex; gap: 4pt; align-items: center; padding-left: 7pt }}
 .shots .bar i {{ width: 5pt; height: 5pt; border-radius: 50%; background: #c3ccd3 }}
 .shots img {{ width: 100%; display: block }}
-.shots figcaption {{ text-align: center; font-size: 11.5pt; font-weight: 700; color: #0b96a8; padding: 4pt 0 }}
-.key {{ border-left: 5pt solid #f05a3c; padding: 2pt 0 2pt 12pt; font-weight: 700; color: #0b253a }}
-.foot {{ position: absolute; left: 0; right: 0; bottom: 0; height: 34pt; background: #0b253a; border-top: 4pt solid #f05a3c; color: #fff; font-size: 14pt; display: flex; justify-content: space-between; align-items: center; padding: 0 34pt }}
+.shots figcaption {{ text-align: center; font-size: 11.5pt; font-weight: 700; color: var(--t); padding: 4pt 0 }}
+.key {{ border-left: 5pt solid var(--o); padding: 2pt 0 2pt 12pt; font-weight: 700; color: var(--n) }}
+.tas3 {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22pt }}
+.tpanel {{ display: flex; flex-direction: column; gap: 6pt }}
+.tt {{ font-weight: 700; font-size: 14pt; color: var(--n) }}
+.tc {{ font-size: 12.5pt; color: #33424e; line-height: 1.28 }}
+.tsvg {{ width: 100%; max-width: 300pt; height: auto }}
+.proto {{ display: flex; align-items: center; gap: 6pt; height: 120pt }}
+.proto span {{ color: var(--t); font-size: 20pt; font-weight: 700 }}
+.pbox {{ flex: 1; border: 1.5pt solid var(--t); border-radius: 6pt; padding: 12pt 6pt; text-align: center; font-weight: 700; font-size: 13pt; color: var(--n); background: var(--tl) }}
+.pbox small {{ font-weight: 400; font-size: 10.5pt; color: #33424e }}
+.pbox.hl {{ background: var(--o); border-color: var(--o); color: #fff }}
+.pbox.hl small {{ color: #fff }}
+.demo {{ margin-top: auto; display: flex; gap: 12pt; align-items: center; background: var(--tl); border-radius: 6pt; padding: 10pt 14pt }}
+.demo b {{ font-size: 34pt; color: var(--o); line-height: 1 }}
+.demo span {{ font-size: 13pt; line-height: 1.3 }}
+.foot {{ position: absolute; left: 0; right: 0; bottom: 0; height: 34pt; background: var(--n); border-top: 4pt solid var(--o); color: #fff; font-size: 14pt; display: flex; justify-content: space-between; align-items: center; padding: 0 34pt }}
+{THEME_CSS}
 </style></head><body>
 <div class="top"><img src="data:image/png;base64,{b64('logo.png')}" alt="İzmir Bakırçay Üniversitesi logosu"><div class="uni"><b>İzmir Bakırçay Üniversitesi</b>Mühendislik ve Mimarlık Fakültesi<br>Bilgisayar Mühendisliği Bölümü</div></div>
 <div class="hero">
@@ -178,22 +249,16 @@ tr.hl td {{ background: #eef6f8; font-weight: 700 }}
 </div>
 <section class="card full">
 <div class="hd"><span class="badge">03</span><h2>Tasarım</h2></div>
-<div class="tas"><ul class="b">
-<li>Sonuçlar, tarayıcıda çalışan bir risk izleme ve karar destek uygulamasına dönüştürüldü (React, TypeScript).</li>
-<li>Eğitilen LightGBM modeli tarayıcıda çalışıyor; Python ile aynı olasılığı verdiği otomatik bir testle doğrulandı.</li>
-<li>Uygulamada 3 ekran var: Genel bakış (ayın numuneleri risk sırasıyla), Risk (yeni numune için tahmin ve nedenleri) ve Model (güvenilirlik). Her tahminde riski artıran ve azaltan bilgiler gösteriliyor.</li>
-</ul>
-<div class="shots">
-<figure><div class="bar"><i></i><i></i><i></i></div><img src="data:image/jpeg;base64,{b64('s_genel.jpg')}" alt="Genel bakış ekranı"><figcaption>Genel bakış</figcaption></figure>
-<figure><div class="bar"><i></i><i></i><i></i></div><img src="data:image/jpeg;base64,{b64('s_risk.jpg')}" alt="Risk ekranı"><figcaption>Risk</figcaption></figure>
-<figure><div class="bar"><i></i><i></i><i></i></div><img src="data:image/jpeg;base64,{b64('s_model.jpg')}" alt="Model ekranı"><figcaption>Model</figcaption></figure>
-</div>
+<div class="tas3">
+<div class="tpanel"><div class="tt">Bölge-gruplu test düzeni</div>{zones_svg()}<div class="tc">72 dağıtım bölgesi 5 kata ayrıldı. Her katta bölgelerin beşte biri test (turuncu); bu bölgelerin hiçbir numunesi eğitimde yer almaz.</div></div>
+<div class="tpanel"><div class="tt">Bölge belleği ve 2 günlük gecikme</div>{memory_svg()}<div class="tc">Model yalnızca numune gününden en az 2 gün önce alınmış, sonucu belli olmuş numuneleri kullanır.</div></div>
+<div class="tpanel"><div class="tt">Prototip</div>{proto_html()}<div class="tc">Model Python'da eğitilip JSON'a aktarıldı; tarayıcıda çalışan uygulama aynı olasılığı verdiği otomatik bir testle doğrulandı.</div></div>
 </div>
 </section>
 <section class="card">
 <div class="hd"><span class="badge">04</span><h2>Deneysel Sonuçlar</h2></div>
 <div class="ctitle">PR-AUC: tüm test ve rutin numuneler</div>
-<div class="legend"><span><i style="background:#0b253a"></i>Tüm test</span><span><i style="background:#f05a3c"></i>Rutin numuneler</span><span style="color:#5b6b75">Kesikli çizgiler: rastgele tahmin (0,16 ve 0,06)</span></div>
+<div class="legend"><span><i style="background:var(--n)"></i>Tüm test</span><span><i style="background:var(--o)"></i>Rutin numuneler</span><span style="color:#5b6b75">Kesikli çizgiler: rastgele tahmin (0,16 ve 0,06)</span></div>
 {chart()}
 <div class="res">
 <div>
@@ -223,13 +288,20 @@ tr.hl td {{ background: #eef6f8; font-weight: 700 }}
 <div class="hd"><span class="badge">05</span><h2>Sonuç</h2></div>
 <p class="key">Modeller su kalitesi riskinin bir kısmını öğreniyor, ancak yüksek görünen başarının büyük kısmı numune alma politikasından geliyor.</p>
 <ul class="b">
-<li>Rutin izlemede beklenecek başarı, yalnız klor kuralının sağladığı düzeyde. Bellekli modeller soruşturma sürecindeki takip numunelerini önceliklendirmede daha yararlı.</li>
-<li><b>Karşılaşılan zorluklar:</b> Veri küçük ve rutin izleme yalnızca 7 bölgede yapılmış. Soruşturma nedenleri kayıtlı değil. Hava verisi bölge yerine belediye merkezi için alınmış.</li>
-<li><b>Gelecek çalışmalar:</b> Daha çok belediyeden veri, soruşturma nedenlerinin kaydı, basınç, arıza ve bakım gibi şebeke bilgileri ve bir su idaresinde pilot uygulama.</li>
+<li>Rutin izlemede beklenecek başarı yalnız klor kuralı düzeyinde; bellekli modeller soruşturma sürecindeki takip numunelerini önceliklendirmede daha yararlı.</li>
+<li><b>Zorluklar:</b> Veri küçük, rutin izleme yalnızca 7 bölgede. Soruşturma nedenleri kayıtlı değil.</li>
+<li><b>Gelecek çalışmalar:</b> Daha çok belediye, soruşturma nedenlerinin kaydı, şebeke bilgileri ve bir su idaresinde pilot uygulama.</li>
 </ul>
+<div class="tt" style="margin-top:4pt">Sonuçların aktarıldığı karar destek uygulaması</div>
+<div class="shots">
+<figure><div class="bar"><i></i><i></i><i></i></div><img src="data:image/jpeg;base64,{b64('s_genel.jpg')}" alt="Genel bakış ekranı"><figcaption>Genel bakış</figcaption></figure>
+<figure><div class="bar"><i></i><i></i><i></i></div><img src="data:image/jpeg;base64,{b64('s_risk.jpg')}" alt="Risk ekranı"><figcaption>Risk</figcaption></figure>
+<figure><div class="bar"><i></i><i></i><i></i></div><img src="data:image/jpeg;base64,{b64('s_model.jpg')}" alt="Model ekranı"><figcaption>Model</figcaption></figure>
+</div>
+<div class="demo"><b>1.</b><span>Ekim 2024'ün 7 numunesi arasında tek uygunsuz numune, uygulamanın risk sıralamasında ilk sırada. Su idaresi laboratuvara önce bu numuneyi gönderir.</span></div>
 </section>
 </div>
 <div class="foot"><span>Bilgisayar Mühendisliği Bölümü, İzmir Bakırçay Üniversitesi</span><span>2026-2027 Güz Dönemi, BIL 4102 Bitirme Projesi, 29 Aralık 2026</span></div>
 </body></html>"""
-(D / "poster.html").write_text(html)
+(D / f"poster_{THEME}.html").write_text(html)
 print("ok", len(html))
