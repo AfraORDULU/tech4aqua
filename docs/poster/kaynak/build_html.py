@@ -13,11 +13,11 @@ BARS = [("Yalnız klor", .28, .27), ("Lojistik\nregresyon", .55, .34), ("LightGB
 
 
 def chart():
-    W, H, L, B, T = 640, 165, 40, 40, 16
+    W, H, L, B, T = 640, 126, 40, 40, 16
     ph = H - B - T
     y = lambda v: T + ph * (1 - v / 0.7)
     g = f'<svg viewBox="0 0 {W} {H}" class="chart" xmlns="http://www.w3.org/2000/svg" font-family="Liberation Sans">'
-    for v in (0, .1, .2, .3, .4, .5, .6, .7):
+    for v in (0, .2, .4, .6):
         g += f'<line x1="{L}" x2="{W-6}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#e3e9ee" stroke-width="1"/>'
         g += f'<text x="{L-8}" y="{y(v)+4:.1f}" font-size="11" fill="#66727e" text-anchor="end">{f"{v:.1f}".replace(".", ",")}</text>'
     gw = (W - L - 6) / len(BARS)
@@ -100,7 +100,7 @@ def proto_html():
 def yearly_chart():
     Y = [(2015,.25,.686,.655),(2016,.04,None,None),(2017,.314,.917,.708),(2018,.2,.942,.88),(2019,.172,None,None),(2020,.333,.971,.816),
          (2021,.077,.75,.854),(2022,.172,1.0,.679),(2023,.077,1.0,.98),(2024,.636,.439,.747),(2025,1.0,.757,.986)]
-    W, H, L, B, T = 640, 180, 40, 28, 12
+    W, H, L, B, T = 640, 138, 40, 28, 12
     ph = H - B - T
     y = lambda v: T + ph * (1 - v)
     gw = (W - L - 6) / len(Y)
@@ -161,7 +161,7 @@ body {{ font-family: "Liberation Sans", Arial, sans-serif; color: #15232f; backg
 .info div {{ border-left: 3pt solid var(--o); padding-left: 8pt }}
 .info small {{ display: block; font-size: 11.5pt; color: var(--t); font-weight: 700 }}
 .info b {{ font-size: 19pt; color: var(--n) }}
-.grid {{ position: absolute; left: 34pt; right: 34pt; top: 404pt; bottom: 48pt; display: grid; grid-template-columns: 1.62fr 1fr; grid-template-rows: auto 1fr; gap: 16pt }}
+.grid {{ position: absolute; left: 34pt; right: 34pt; top: 404pt; bottom: 48pt; display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: auto 1fr auto; gap: 16pt }}
 .card {{ background: var(--card); border-top: 5pt solid var(--t); padding: 13pt 18pt 12pt; display: flex; flex-direction: column; gap: 8pt; min-height: 0 }}
 .card.full {{ grid-column: 1 / span 2 }}
 .r1 {{ grid-column: 1 / span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 16pt }}
@@ -181,7 +181,7 @@ ul.sub li::before {{ content: "–"; position: absolute; left: 2pt; color: var(-
 .map {{ width: 100%; height: auto }}
 .zoom {{ width: 100%; height: auto }}
 .cap {{ font-size: 11pt; color: #5b6b75 }}
-.ph-fig img, .slot {{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4pt; display: block }}
+.ph-fig img, .slot {{ width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4pt; display: block }}
 .slot {{ background: repeating-linear-gradient(135deg, var(--tl) 0 10pt, var(--tl2) 10pt 20pt); color: #3f6b78; font-size: 11pt; display: grid; place-items: center; text-align: center; padding: 8pt }}
 .ph-fig figcaption {{ font-size: 11pt; color: #5b6b75; margin-top: 4pt }}
 .flow {{ margin-top: 6pt }}
@@ -214,8 +214,8 @@ tr.hl td {{ background: var(--tl); font-weight: 700 }}
 .stat span {{ font-size: 12pt; line-height: 1.25; color: #33424e }}
 .shots {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10pt }}
 .shots figure:first-child {{ grid-column: span 2 }}
-.shots figure:first-child img {{ aspect-ratio: 16 / 5.8; object-fit: cover; object-position: top }}
-.shots figure img {{ aspect-ratio: 16 / 8; object-fit: cover; object-position: top left }}
+.shots figure:first-child img {{ aspect-ratio: 16 / 10; object-fit: cover; object-position: top }}
+.shots figure img {{ aspect-ratio: 16 / 8.2; object-fit: cover; object-position: top left }}
 .shots figure {{ border: 1pt solid #d5e2e8; border-radius: 5pt; overflow: hidden; background: #fff }}
 .shots .bar {{ height: 12pt; background: #e9eef2; display: flex; gap: 4pt; align-items: center; padding-left: 7pt }}
 .shots .bar i {{ width: 5pt; height: 5pt; border-radius: 50%; background: #c3ccd3 }}
@@ -239,6 +239,8 @@ tr.hl td {{ background: var(--tl); font-weight: 700 }}
 .side {{ display: flex; flex-direction: column; gap: 16pt; min-height: 0 }}
 .grow {{ flex: 1 }}
 .charts2 {{ display: flex; flex-direction: column; gap: 10pt }}
+.son2 {{ display: grid; grid-template-columns: 1fr 1.25fr; gap: 26pt; align-items: start }}
+.tasc .shots {{ margin-top: auto }}
 .foot {{ position: absolute; left: 0; right: 0; bottom: 0; height: 34pt; background: var(--n); border-top: 4pt solid var(--o); color: #fff; font-size: 14pt; display: flex; justify-content: space-between; align-items: center; padding: 0 34pt }}
 {THEME_CSS}
 </style></head><body>
@@ -307,17 +309,13 @@ tr.hl td {{ background: var(--tl); font-weight: 700 }}
 <p class="note">Rastgele tahminin PR-AUC değeri tüm testte 0,16, rutin numunelerde 0,06.</p>
 </div>
 <div class="stats">
-<div class="stat"><b>%6,4 → %43,2</b><span>Uygunsuzluk oranı rutin numunelerde %6,4, soruşturma numunelerinde %43,2. Numune türü tek başına ROC-AUC 0,76 veriyor.</span></div>
-<div class="stat"><b>0,995</b><span>Örnekleme davranışı özellikleri numune türünü ROC-AUC 0,995 ile tahmin ediyor.</span></div>
-<div class="stat o"><b>0,44 &lt; 0,75</b><span>2024'te 42 soruşturmanın yalnızca 2'si uygunsuz çıktı; LightGBM klor kuralının altına düştü.</span></div>
+<div class="stat"><b>%6,4 → %43,2</b><span>Uygunsuzluk: rutin → soruşturma numuneleri</span></div>
+<div class="stat"><b>0,995</b><span>Davranış özellikleri numune türünü bu ROC-AUC ile ele veriyor</span></div>
+<div class="stat o"><b>0,44 &lt; 0,75</b><span>2024: LightGBM, yalnız klor kuralının altında</span></div>
 </div>
 </div>
-<ul class="b">
-<li>Rutin numunelerde hiçbir model yalnız klor kuralını anlamlı biçimde geçemedi. Kalibrasyon, olasılık hatasını (ECE) 0,10'dan 0,03–0,04'e indirdi.</li>
-</ul>
 </section>
-<div class="side">
-<section class="card">
+<section class="card tasc">
 <div class="hd"><span class="badge">03</span><h2>Tasarım</h2></div>
 <ul class="b">
 <li>Model, tarayıcıda çalışan bir risk izleme ve karar destek uygulamasına (React, TypeScript) aktarıldı; Python ile aynı olasılığı verdiği otomatik bir testle doğrulandı.</li>
@@ -329,16 +327,18 @@ tr.hl td {{ background: var(--tl); font-weight: 700 }}
 <figure><div class="bar"><i></i><i></i><i></i></div><img src="data:image/jpeg;base64,{b64('s_model.jpg')}" alt="Model ekranı"><figcaption>Model</figcaption></figure>
 </div>
 </section>
-<section class="card grow">
+<section class="card full sonuc">
 <div class="hd"><span class="badge">05</span><h2>Sonuç</h2></div>
-<p class="key">Modeller su kalitesi riskinin bir kısmını öğreniyor, ancak yüksek görünen başarının büyük kısmı numune alma politikasından geliyor.</p>
+<div class="son2">
+<div><p class="key">Modeller su kalitesi riskinin bir kısmını öğreniyor, ancak yüksek görünen başarının büyük kısmı numune alma politikasından geliyor.</p>
+<p class="note" style="margin-top:8pt;font-size:13pt">Rutin numunelerde hiçbir model yalnız klor kuralını anlamlı biçimde geçemedi. Kalibrasyon, olasılık hatasını (ECE) 0,10'dan 0,03–0,04'e indirdi.</p></div>
 <ul class="b">
 <li>Rutin izlemede beklenecek başarı yalnız klor kuralı düzeyinde; bellekli modeller soruşturma sürecindeki takip numunelerini önceliklendirmede daha yararlı. Politika değişirse (2024) model yeniden değerlendirilmeli.</li>
 <li><b>Zorluklar:</b> Veri küçük, rutin izleme yalnızca 7 bölgede; soruşturma nedenleri kayıtlı değil.</li>
 <li><b>Gelecek çalışmalar:</b> Daha çok belediye, soruşturma nedenlerinin kaydı, şebeke bilgileri ve bir su idaresinde pilot uygulama.</li>
 </ul>
-</section>
 </div>
+</section>
 </div>
 <div class="foot"><span>Bilgisayar Mühendisliği Bölümü, İzmir Bakırçay Üniversitesi</span><span>2026-2027 Güz Dönemi, BIL 4102 Bitirme Projesi, 29 Aralık 2026</span></div>
 </body></html>"""
